@@ -79,3 +79,7 @@ org.gradle.jvmargs=-Xmx3G
 [1.12]:https://agricraft.github.io/versions/1.12/status.svg
 [1.16]:https://agricraft.github.io/versions/1.16/status.svg
 [1.18]:https://agricraft.github.io/versions/1.18/status.svg
+
+## Zentrale KI-Entwicklungsinfrastruktur
+
+Die gemeinsame [Graphify-Dokumentation](https://github.com/illedrabomb/Minecraft-AI-Development-Infrastructure/blob/main/docs/GRAPHIFY_SETUP.md) beschreibt lokale Einrichtung, exakte Symbolsuche, Aufrufbeziehungen, Quellcode-Ausschnitte und begrenzte Kontextabfragen. Die Werkzeuge werden zentral gepflegt; keine Kopien in diesem Repository. Zugriff auf das private Infrastruktur-Repository ist erforderlich. Graphdaten sind Hinweise, aktueller Quellcode bleibt maßgeblich. Automatische Agenten- und Tracker-Anbindung sind noch nicht umgesetzt.
