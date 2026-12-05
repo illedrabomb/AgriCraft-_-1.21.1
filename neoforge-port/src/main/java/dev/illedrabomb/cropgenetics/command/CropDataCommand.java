@@ -62,6 +62,10 @@ public final class CropDataCommand {
                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                 .executes(ctx -> gourd(ctx.getSource(), registry,
                                         BlockPosArgument.getLoadedBlockPos(ctx, "pos")))))
+                .then(Commands.literal("genome")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(ctx -> genome(ctx.getSource(),
+                                        BlockPosArgument.getLoadedBlockPos(ctx, "pos")))))
                 .then(Commands.literal("tags")
                         .executes(ctx -> tags(ctx.getSource(), registry, 1))
                         .then(Commands.argument("page", IntegerArgumentType.integer(1))
@@ -177,6 +181,23 @@ public final class CropDataCommand {
                     + snapshot.ambiguousSeedItems().size());
         tell(source, "Use /cropgenetics data errors [page], all [page], or tags [page].");
         return report.entries().size();
+    }
+
+    /** Read the exact stored genome of one loaded planted Crop Sticks block. */
+    private static int genome(CommandSourceStack source, BlockPos pos) {
+        if (!(source.getLevel().getBlockEntity(pos) instanceof CropSticksBlockEntity crop)) {
+            tell(source, "No Crop Sticks block entity at " + pos.toShortString());
+            return 0;
+        }
+        Genome genome = crop.genome();
+        if (genome == null) {
+            tell(source, "Crop Sticks at " + pos.toShortString() + " are empty.");
+            return 0;
+        }
+        tell(source, "Genome at " + pos.toShortString() + ": plantId="
+                + genome.plantId() + ", growth=" + genome.growth()
+                + ", gain=" + genome.gain() + ", strength=" + genome.strength());
+        return 1;
     }
 
     /**
