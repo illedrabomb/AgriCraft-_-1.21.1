@@ -1,5 +1,10 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Manueller v1.7-Export (06.12.2026, 19:37):** 42 pass, 2 fail, 5 blocked laut
+Nutzerexport. Offen: Karottensamen-Stapeln und verständliche Zuchtanzeigen;
+zusätzliche Wünsche: Analysator-Stapel und Buch direkt öffnen. GE-12-Übersicht
+ersetzt keine offenen Unterfälle. [Originalresultate, Bilder und Einordnung](test-results/manual-2026-12-06-v17-export2/README.md).
+
 **Verständliche Spieltests (06.12.2026):** [Vollständige v1.7 mit 49 Einträgen](test-tracker/AgriCraft-Spieltest-einfach-2026-12-06-v1.7.json)
 erklärt alle 48 Restfälle plus Ernten mit Gegenständen in Alltagssprache;
 aktuelle Fix-Nachtests integriert, Multiplayer ausgelassen. Vorherigen GUI-Lauf

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "agricraft-spieltest-einfach-vollstaendig-20261206-v1.7",
+  "suiteFingerprint": "crc32-0b6dd73b",
+  "suiteTitle": "Crop Genetics 0.2.15-alpha – alle 49 Resttests verständlich erklärt",
+  "exportedAt": "2026-12-06T18:37:53.437Z",
+  "tester": "",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.15-alpha",
+    "testDate": "2026-12-06"
+  },
+  "results": {
+    "GE-01": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-02": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-03": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-04": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-11": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-13": {
+      "status": "fail",
+      "comment": "die normale karotte, die in den analyzer geelgt wurde lässt sich nicht mit dem normalen analysierten carrotseed stapeln.\n\nAußerdem lassen sich immernoch nicht merhere ungescannte oder gescannte objekte gleichezeitg in den analyser packen",
+      "screenshots": []
+    },
+    "ER-12": {
+      "status": "pass",
+      "comment": "1 : 30 drop (auf 30)\n2: 34 drop (auf 30)\n5: 51 drop (auf 30)\n8: 70 drop (auf 30)\n10: 74 drop (auf 30)",
+      "screenshots": []
+    },
+    "YIELD-CARROT-01": {
+      "status": "pass",
+      "comment": "70 carooten auf (30 klick)",
+      "screenshots": []
+    },
+    "ER-01-HELD": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-07": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-05": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-10": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-14": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-11a": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-11b": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "TG-04": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-05": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "ER-15": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-08": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-15": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-11e": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-11f": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-06": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-08": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-09": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-10": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-12a": {
+      "status": "fail",
+      "comment": "im buch sollten die rezepte angezeigt werden, wie man aus zwei verschiedenen arten Züchtet, wenn man die frucht schon einmal eingescannt hat. In JEI soll es immer angezeigt werden. siehe screenshot \n\ncaroot und potato machen keine andern Kinder..... wie gesgat es fehlt die Doku, wie man das macht\n",
+      "screenshots": [
+        {
+          "id": "shot-1796581595933-u0dwnc50krk",
+          "file": "screenshots/GE-12a/shot-1796581595933-u0dwnc50krk.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796581613477-qt9ymoffww8",
+          "file": "screenshots/GE-12a/shot-1796581613477-qt9ymoffww8.png",
+          "caption": ""
+        }
+      ]
+    },
+    "GE-12b": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-12c": {
+      "status": "blocked",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-12d": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-12e": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-12f": {
+      "status": "pass",
+      "comment": "kartoffel bleibt 555 karoote geht teilweise runter auf 575. also bestanden",
+      "screenshots": []
+    },
+    "ER-05": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "ER-06": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "ER-07": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "ER-09": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "ER-10": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "ER-11": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-04": {
+      "status": "pass",
+      "comment": "es soll außerdem eine Taste im analyzer geben, der das Buch öffnet ohne, dass man es rausholen muss",
+      "screenshots": []
+    },
+    "UI-11c": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-11g": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-11h": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-11i": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "BAL-02": {
+      "status": "blocked",
+      "comment": "",
+      "screenshots": []
+    },
+    "BAL-01": {
+      "status": "blocked",
+      "comment": "",
+      "screenshots": []
+    },
+    "MOD-01": {
+      "status": "blocked",
+      "comment": "",
+      "screenshots": []
+    },
+    "MOD-02": {
+      "status": "blocked",
+      "comment": "",
+      "screenshots": []
+    },
+    "GE-12": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-11": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    }
+  }
+}

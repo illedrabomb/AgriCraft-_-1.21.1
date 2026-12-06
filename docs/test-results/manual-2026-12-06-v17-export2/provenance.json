@@ -1,0 +1,14 @@
+{
+  "originalArchive": "C:\\Users\\tinob\\Downloads\\test-results-2026-12-06 (2).zip",
+  "archiveSha256": "5d2bc11b14872de270cd6808e801b369c3aa6284f0f3da80c49ceaf8507cb0ea",
+  "suiteId": "agricraft-spieltest-einfach-vollstaendig-20261206-v1.7",
+  "exportedAt": "2026-12-06T18:37:53.437Z",
+  "suiteMatchesRepositoryJson": true,
+  "reviewCommit": "0666ac83a6f19d9e9bfa51a1c9ac31e0f012ef0e",
+  "files": {
+    "results.json": "1acd6df84fb06e8ba41b699012e5c05a0bd444923764672cb80fed5cbf869588",
+    "suite.json": "69d34990175be3845ada0fdf7b6dc0b4759c66cdfb29d3ab5c513188f4a3e516",
+    "screenshots/GE-12a/shot-1796581595933-u0dwnc50krk.png": "a41584531526c82f55ca1293f34746e73c98ae757356f413659b49fee21c9d72",
+    "screenshots/GE-12a/shot-1796581613477-qt9ymoffww8.png": "af7ccb8648dcc0ed74b84faa2e0d5bac2c76c03596ec56d05c733c30ac678094"
+  }
+}
