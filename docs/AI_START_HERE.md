@@ -1,5 +1,12 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Installation/Versionssperre (06.12.2026):** 0.2.15-alpha auf beendeten Server
+und Client installiert, eingebettete Version/Dateiname/SHA auf beiden Seiten
+bestätigt; Neustart/Live-Abnahme offen. AGENTS.md schreibt Versionswechsel bei
+geänderter Auslieferung verbindlich vor. Tester-Guard blockiert gleiche Version
+bei anderem Hash; neun Regressionstests einschließlich Installerpfaden bestanden.
+[Stand](V1_BUILD_VERSION_0215_2026-12-06.md).
+
 **Sichtbare Version 0.2.15-alpha (06.12.2026):** Versionsfeld nachgezogen; :jar erfolgreich, gegenüber 230/230-Kandidat nur Mod-TOML geändert, 156 Klassen und Spielressourcen bytegleich. Noch nicht installiert, Server wieder aktiv. [Version/Hash/Austausch](V1_BUILD_VERSION_0215_2026-12-06.md) · [Fünf GUI-Nachtests v1.6](test-tracker/AgriCraft-V1-Fix-Nachtest-2026-12-06-v1.6.json).
 
 **V1-Erntebedienung (06.12.2026):** gewöhnliches Item in Haupt-/Nebenhand erlaubt reife Ernte; aktive Items und abgelehnte Behandlungen bleiben ohne Ersatzernte. 230/230 Coretests und :build erfolgreich, Live-Nachtest offen. [Umfang](V1_HELD_ITEM_HARVEST_2026-12-06.md) · [Fünf GUI-Nachtests v1.5](test-tracker/AgriCraft-V1-Fix-Nachtest-2026-12-06-v1.5.json). Neuer gesonderter Kandidat, alter Vier-Fix-Kandidat unverändert.

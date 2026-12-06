@@ -18,6 +18,14 @@
 - Niemals `Test geschrieben` mit `Test bestanden` gleichsetzen. Teststatus nur mit Commit, Datum, Umgebung, Ergebnis und Beleg als bestanden markieren.
 - Hauptmod zunächst separat verifizieren; Add-ons erst nach vereinbartem Hauptmod-Gate testen.
 - Keine ungefragten Löschungen oder Überschreibungen lokaler Test-Mods, Saves oder Testergebnisse.
+- **Versionsregel (Nutzerkorrektur 06.12.2026):** Geänderte Mod-JARs niemals unter
+  unveränderter eingebetteter Modversion ausliefern. Vor Auslieferung
+  `mod_version` erhöhen und Dateiname, echtes `META-INF/neoforge.mods.toml` sowie
+  SHA prüfen. Im Tester muss `minecraft_mod_version_guard.check_upgrade` vor
+  jedem Zielaustausch erfolgreich sein; gleicher Versionsstring bei anderem
+  Hash ist gesperrt, reines Umbenennen genügt nicht. Client/Server konsistent
+  aktualisieren, Originalsicherungen und einen einzigen aktiven Hauptmod-JAR
+  pro Instanz prüfen. Identische Datei ist ein No-op, keine neue Auslieferung.
 
 ## Code-Review und NBT-Datenintegrität
 - Nach größeren Arbeitspaketen das **statische** Review gemäß `docs/CODE_REVIEW_NBT_GUIDELINES.md` durchführen; bei Persistenz-/ItemStack-/Netzwerk-/Rezeptänderungen zusätzlich den NBT-/Data-Component-Abschnitt.
