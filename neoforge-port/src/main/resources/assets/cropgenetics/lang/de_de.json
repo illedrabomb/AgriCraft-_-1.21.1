@@ -136,7 +136,12 @@
   "screen.cropgenetics.journal.return_analyzer": "Zum Analysator",
   "screen.cropgenetics.journal.pictures": "Deine Werkzeuge",
   "screen.cropgenetics.journal.select_plant": "Pflanzen und Zucht",
-  "screen.cropgenetics.journal.select_help": "Wähle links eine erforschte Pflanze. Ihre Seite zeigt ein Bild und die bekannten Zuchtwege. Ein entdecktes Kind reicht, um sein Rezept zu sehen.",
+  "screen.cropgenetics.journal.select_help": "Wähle eine entdeckte Pflanze: Alle Kinderrezepte sind zählbar; unbekannte Kombinationen erscheinen als Pflanze + ??? → ???.",
   "screen.cropgenetics.journal.recipe_setup": "Reife Eltern in einfachen Stäben direkt neben leere doppelte Stäbe setzen. Auf zufälligen Nachwuchs warten. Samen des Kindes analysieren. Neue Arten starten mit höchstens 4 je Gen.",
-  "screen.cropgenetics.journal.site_note": "Standortregeln gelten weiterhin."
+  "screen.cropgenetics.journal.site_note": "Standortregeln gelten weiterhin.",
+  "screen.cropgenetics.journal.offspring_count": "Kinderrezepte: %s",
+  "screen.cropgenetics.journal.offspring_pending": "Kinderrezepte: …",
+  "screen.cropgenetics.journal.hidden_species": "???",
+  "screen.cropgenetics.journal.return_plant": "Zur Pflanze",
+  "screen.cropgenetics.journal.hidden_help": "Die Anzahl ist sofort sichtbar. Anderes Elternteil und Kind bleiben verborgen, bis du die Kindart im Journal entdeckt hast."
 }

@@ -136,7 +136,12 @@
   "screen.cropgenetics.journal.return_analyzer": "Back to analyzer",
   "screen.cropgenetics.journal.pictures": "Your tools",
   "screen.cropgenetics.journal.select_plant": "Plants and breeding",
-  "screen.cropgenetics.journal.select_help": "Select a discovered plant on the left. Its page shows an illustration and known breeding links. Discovering the child unlocks its recipe.",
+  "screen.cropgenetics.journal.select_help": "Select a discovered plant: all offspring recipes are counted; unknown combinations appear as plant + ??? → ???.",
   "screen.cropgenetics.journal.recipe_setup": "Place mature parents in single sticks directly beside empty double sticks. Wait for random offspring. Analyze its seed. A new species starts with no more than 4 per gene.",
-  "screen.cropgenetics.journal.site_note": "Site requirements still apply."
+  "screen.cropgenetics.journal.site_note": "Site requirements still apply.",
+  "screen.cropgenetics.journal.offspring_count": "Offspring recipes: %s",
+  "screen.cropgenetics.journal.offspring_pending": "Offspring recipes: …",
+  "screen.cropgenetics.journal.hidden_species": "???",
+  "screen.cropgenetics.journal.return_plant": "Back to plant",
+  "screen.cropgenetics.journal.hidden_help": "The count is visible immediately. The other parent and child stay hidden until this journal discovers the child species."
 }

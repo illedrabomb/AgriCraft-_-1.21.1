@@ -26,6 +26,9 @@ public final class SeedJournalScreen extends Screen {
     private static final int MUTATIONS_PER_PAGE = 2;
     private List<String> discovered;
     private List<SeedJournalItem.MutationHint> mutations = List.of();
+    private List<JournalRecipeView.OffspringRecipe> selectedOffspring = List.of();
+    private List<JournalRecipeView.OffspringRecipe> offspring = List.of();
+    private String recipeParent;
     private PlantConditionsView lastRules;
     private final Runnable embeddedClose;
     private JournalLayout layout;
@@ -61,7 +64,8 @@ public final class SeedJournalScreen extends Screen {
 
     private int discoveryPages() { return Math.max(1, (discovered.size() + 6) / 7); }
     private int totalPages() {
-        return GUIDE_PAGES + discoveryPages() + Math.max(1, (mutations.size() + 1) / 2);
+        int recipes = recipeParent == null ? mutations.size() : offspring.size();
+        return GUIDE_PAGES + discoveryPages() + Math.max(1, (recipes + 1) / 2);
     }
 
     private void refreshRecipes() {
@@ -69,6 +73,8 @@ public final class SeedJournalScreen extends Screen {
         if (rules != lastRules || lastRules == null) {
             lastRules = rules;
             mutations = JournalRecipeView.forBook(discovered, rules);
+            if (recipeParent != null && !discovered.contains(recipeParent)) recipeParent = null;
+            offspring = JournalRecipeView.forParent(recipeParent, discovered, rules);
             page = Math.min(page, totalPages() - 1);
             updateButtons();
         }
@@ -85,7 +91,7 @@ public final class SeedJournalScreen extends Screen {
         next = addRenderableWidget(Button.builder(Component.literal(">"), b -> changePage(1))
                 .bounds(layout.left() + layout.width() - 50, bottom, 36, 20).build());
         back = addRenderableWidget(Button.builder(Component.translatable("screen.cropgenetics.journal_back"),
-                b -> { selectedSpecies = null; updateButtons(); })
+                b -> returnToPlant())
                 .bounds(layout.firstX(), layout.top() + layout.height() - 66, layout.pageWidth(), 18).build());
         overlayKeyButton = addRenderableWidget(Button.builder(Component.empty(),
                 b -> { awaitingOverlayKey = true; updateButtons(); })
@@ -105,23 +111,38 @@ public final class SeedJournalScreen extends Screen {
         awaitingOverlayKey = false;
         selectedSpecies = null;
         page = Math.max(0, Math.min(totalPages() - 1, page + direction));
+        if (page < GUIDE_PAGES + discoveryPages()) {
+            recipeParent = null;
+            offspring = List.of();
+        }
         updateButtons();
     }
 
-    private boolean relates(SeedJournalItem.MutationHint hint) {
-        return selectedSpecies != null && (selectedSpecies.equals(hint.parentA())
-                || selectedSpecies.equals(hint.parentB()) || selectedSpecies.equals(hint.child()));
+    private void returnToPlant() {
+        if (recipeParent != null) {
+            selectedSpecies = recipeParent;
+            recipeParent = null;
+            offspring = List.of();
+            page = GUIDE_PAGES + Math.max(0, discovered.indexOf(selectedSpecies)) / ENTRIES_PER_PAGE;
+        } else selectedSpecies = null;
+        updateButtons();
     }
 
     private void updateButtons() {
         if (previous != null) previous.active = page > 0;
         if (next != null) next.active = page + 1 < totalPages();
-        if (back != null) back.visible = selectedSpecies != null;
+        selectedOffspring = JournalRecipeView.forParent(selectedSpecies, discovered, lastRules);
+        if (back != null) {
+            back.visible = selectedSpecies != null || recipeParent != null;
+            back.setMessage(Component.translatable(recipeParent == null ? "screen.cropgenetics.journal_back"
+                    : "screen.cropgenetics.journal.return_plant"));
+        }
         if (mutationLinksButton != null) {
-            long related = mutations.stream().filter(this::relates).count();
             mutationLinksButton.visible = selectedSpecies != null;
-            mutationLinksButton.active = related > 0;
-            mutationLinksButton.setMessage(Component.translatable("screen.cropgenetics.journal_related_mutations", related));
+            mutationLinksButton.active = !selectedOffspring.isEmpty();
+            mutationLinksButton.setMessage(lastRules == null
+                    ? Component.translatable("screen.cropgenetics.journal.offspring_pending")
+                    : Component.translatable("screen.cropgenetics.journal.offspring_count", selectedOffspring.size()));
             // In compact mode leave the return-to-list action above this one.
             if (layout != null && !layout.spread())
                 mutationLinksButton.setY(layout.top() + layout.height() - 88);
@@ -136,13 +157,12 @@ public final class SeedJournalScreen extends Screen {
     }
 
     private void openSelectedMutationLinks() {
-        for (int i = 0; i < mutations.size(); i++) {
-            if (!relates(mutations.get(i))) continue;
-            page = GUIDE_PAGES + discoveryPages() + i / MUTATIONS_PER_PAGE;
-            selectedSpecies = null;
-            updateButtons();
-            return;
-        }
+        if (selectedSpecies == null || selectedOffspring.isEmpty()) return;
+        recipeParent = selectedSpecies;
+        offspring = selectedOffspring;
+        page = GUIDE_PAGES + discoveryPages();
+        selectedSpecies = null;
+        updateButtons();
     }
 
     @Override public void onClose() {
@@ -251,9 +271,11 @@ public final class SeedJournalScreen extends Screen {
         paragraph(g, Component.translatable("screen.cropgenetics.journal_seed_values"), layout.firstX(),
                 layout.top() + 113, layout.pageWidth(), layout.top() + 138);
         if (layout.spread()) {
-            heading(g, Component.translatable("screen.cropgenetics.journal_mutations"), layout.secondX());
-            var related = mutations.stream().filter(this::relates).limit(2).toList();
-            if (related.isEmpty()) paragraph(g, Component.translatable("screen.cropgenetics.journal_no_mutations"),
+            heading(g, lastRules == null ? Component.translatable("screen.cropgenetics.journal.offspring_pending")
+                    : Component.translatable("screen.cropgenetics.journal.offspring_count", selectedOffspring.size()), layout.secondX());
+            var related = selectedOffspring.stream().limit(2).toList();
+            if (related.isEmpty()) paragraph(g, Component.translatable(lastRules == null
+                    ? "jei.cropgenetics.conditions.pending" : "screen.cropgenetics.journal_no_mutations"),
                     layout.secondX(), layout.top() + 45, layout.pageWidth(), layout.top() + 150);
             for (int i = 0; i < related.size(); i++) recipeCard(g, related.get(i), layout.secondX(),
                     layout.top() + 37 + i * 59, layout.pageWidth(), mouseX, mouseY);
@@ -262,37 +284,57 @@ public final class SeedJournalScreen extends Screen {
 
     private void renderMutations(GuiGraphics g, int mouseX, int mouseY) {
         int x = layout.secondX();
-        heading(g, Component.translatable("screen.cropgenetics.journal_mutations"), x);
-        if (mutations.isEmpty()) {
+        boolean parentView = recipeParent != null;
+        int recipeCount = parentView ? offspring.size() : mutations.size();
+        heading(g, parentView && lastRules == null ? Component.translatable("screen.cropgenetics.journal.offspring_pending")
+                : parentView ? Component.translatable("screen.cropgenetics.journal.offspring_count", recipeCount)
+                : Component.translatable("screen.cropgenetics.journal_mutations"), x);
+        if (recipeCount == 0) {
             paragraph(g, Component.translatable(lastRules == null ? "jei.cropgenetics.conditions.pending"
                     : "screen.cropgenetics.journal_no_mutations"), x, layout.top() + 45,
                     layout.pageWidth(), layout.top() + 160);
         }
         int first = (page - GUIDE_PAGES - discoveryPages()) * MUTATIONS_PER_PAGE;
-        for (int row = 0; row < MUTATIONS_PER_PAGE && first + row < mutations.size(); row++)
-            recipeCard(g, mutations.get(first + row), x, layout.top() + 37 + row * 62,
-                    layout.pageWidth(), mouseX, mouseY);
+        for (int row = 0; row < MUTATIONS_PER_PAGE && first + row < recipeCount; row++) {
+            int y = layout.top() + 37 + row * 62;
+            if (parentView) recipeCard(g, offspring.get(first + row), x, y, layout.pageWidth(), mouseX, mouseY);
+            else recipeCard(g, mutations.get(first + row), x, y, layout.pageWidth(), mouseX, mouseY);
+        }
         if (layout.spread()) {
             heading(g, Component.translatable("screen.cropgenetics.journal_crossing"), layout.firstX());
-            icon(g, CropItems.CROP_STICKS.get().getDefaultInstance(), layout.firstX() + 4, layout.top() + 42, 2);
-            paragraph(g, Component.translatable("screen.cropgenetics.journal.recipe_setup"),
-                    layout.firstX(), layout.top() + 84, layout.pageWidth(), layout.top() + 167);
+            icon(g, parentView ? iconFor(recipeParent) : CropItems.CROP_STICKS.get().getDefaultInstance(),
+                    layout.firstX() + 4, layout.top() + 42, 2);
+            paragraph(g, Component.translatable(parentView ? "screen.cropgenetics.journal.hidden_help"
+                            : "screen.cropgenetics.journal.recipe_setup"),
+                    layout.firstX(), layout.top() + 84, layout.pageWidth(),
+                    layout.top() + layout.height() - (parentView ? 70 : 59));
         }
-        g.drawString(font, font.plainSubstrByWidth(Component.translatable(
+        if (!parentView || layout.spread()) g.drawString(font, font.plainSubstrByWidth(Component.translatable(
                 "screen.cropgenetics.journal.site_note").getString(), layout.pageWidth()),
                 x, layout.top() + layout.height() - 58, 0x796342, false);
     }
 
     private void recipeCard(GuiGraphics g, SeedJournalItem.MutationHint hint, int x, int y, int w,
                             int mouseX, int mouseY) {
+        recipeCard(g, new String[]{hint.parentA(), hint.parentB(), hint.child()}, x, y, w, mouseX, mouseY);
+    }
+
+    private void recipeCard(GuiGraphics g, JournalRecipeView.OffspringRecipe hint, int x, int y, int w,
+                            int mouseX, int mouseY) {
+        recipeCard(g, new String[]{hint.parent(), hint.otherParent(), hint.child()}, x, y, w, mouseX, mouseY);
+    }
+
+    private void recipeCard(GuiGraphics g, String[] species, int x, int y, int w,
+                            int mouseX, int mouseY) {
         g.fill(x, y, x + w, y + 56, 0xFFE1D0AD);
         g.fill(x + 1, y + 1, x + w - 1, y + 55, 0xFFF8EFD9);
-        String[] species = {hint.parentA(), hint.parentB(), hint.child()};
         for (int i = 0; i < 3; i++) {
             int center = x + w * (2 * i + 1) / 6;
             g.fill(center - 11, y + 5, center + 11, y + 27, i == 2 ? 0xFFD8E1B7 : 0xFFE8D9BC);
-            g.renderItem(iconFor(species[i]), center - 8, y + 8);
-            Component name = CropSpeciesNames.label(species[i]);
+            if (species[i] != null) g.renderItem(iconFor(species[i]), center - 8, y + 8);
+            else g.drawCenteredString(font, "?", center, y + 10, 0x796342);
+            Component name = species[i] == null ? Component.translatable("screen.cropgenetics.journal.hidden_species")
+                    : CropSpeciesNames.label(species[i]);
             String clipped = font.plainSubstrByWidth(name.getString(), w / 3 - 6);
             g.drawString(font, clipped, center - font.width(clipped) / 2, y + 34,
                     i == 2 ? 0x34502A : 0x49301C, false);

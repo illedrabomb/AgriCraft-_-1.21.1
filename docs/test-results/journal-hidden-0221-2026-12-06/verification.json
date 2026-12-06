@@ -1,0 +1,39 @@
+{
+  "baseCommit": "0cec33ba13aaa6cee9fb9597765beb6596bd1fda",
+  "date": "2026-12-06",
+  "coreTests": {
+    "tests": 256,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pamTests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "installedByThisTask": false,
+  "gameplayTestsPerformed": false,
+  "guiValidation": "Original TestGUI validate(data): OK, v1.14, 13 unique cases",
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\journal-hidden-0.2.21-alpha-2026-12-06\\cropgenetics-0.2.21-alpha.jar",
+      "modId": "cropgenetics",
+      "version": "0.2.21-alpha",
+      "sha256": "2a4ed1a4d4995eb56499b137ad0978bbaf82244dd52073a4bb5485fa798b260b"
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\journal-hidden-0.2.21-alpha-2026-12-06\\cropgenetics_pam-0.2.21-alpha.jar",
+      "modId": "cropgenetics_pam",
+      "version": "0.2.21-alpha",
+      "sha256": "a5ed996e4b470b34a7b6a7bf46c301aa7f7935ed68f6decf3551c07811ee394d"
+    }
+  ],
+  "standardOffspringCounts": {
+    "wheatCoreOnly": 4,
+    "wheatWithPam": 7,
+    "bean": 3,
+    "agave": 0
+  }
+}

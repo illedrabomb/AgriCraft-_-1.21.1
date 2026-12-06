@@ -1,5 +1,10 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Journal 0.2.21-alpha:** Kinderrezeptzahl für bekannte Eltern sofort sichtbar,
+Partner/Kind bis zur Kindentdeckung verdeckt. Hauptmod 256/256, Pam 20/20 und
+beide Builds grün. Keine Spielabnahme. [Nachweis](JOURNAL_HIDDEN_RECIPES_0221_2026-12-06.md)
+· [Gemeinsame v1.14](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-06-v1.14.json).
+
 **Pam-Zweitprüfung 0.2.20-alpha:** 20/20 Add-on-Tests und Build grün;
 Suspendierungsanzeige korrigiert, Bodenanforderungen dokumentiert. Hauptmod
 0.2.18 bleibt unverändert. Keine Spielabnahme. [Review](PAM_REVIEW_0220_2026-12-06.md)

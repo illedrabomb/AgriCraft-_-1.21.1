@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T21:32:22.508Z" hostname="DESKTOP-WORKSTA" time="0.077">
+  <properties/>
+  <testcase name="reloadWorldLossAndUnknownSelectedParentDoNotInventCounts()" classname="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" time="0.06"/>
+  <testcase name="layoutFitsMinimumAndCommonScaledWindows()" classname="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" time="0.002"/>
+  <testcase name="childDiscoveryRevealsAllFieldsForBothParentDirectionsAndDoesNotChangeBook()" classname="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" time="0.003"/>
+  <testcase name="reloadOrWorldLossRemovesStaleRecipesWithoutReinsertingBook()" classname="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" time="0.002"/>
+  <testcase name="knownParentSeesCountButNeitherOtherParentNorChildEvenWhenOtherParentIsKnown()" classname="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" time="0.004"/>
+  <testcase name="childDiscoveryRevealsIllustratedRecipeWithoutMutatingBookDiscoveries()" classname="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" time="0.002"/>
+  <testcase name="crossModRecipesUseExactlyTheSameMaskingAndUnlockRules()" classname="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" time="0.001"/>
+  <testcase name="uniqueCombinationsCountOnceButDifferentMaskedCombinationsRemainSeparate()" classname="dev.illedrabomb.cropgenetics.client.JournalRecipeViewTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

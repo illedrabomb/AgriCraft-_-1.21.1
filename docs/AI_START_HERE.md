@@ -1,5 +1,13 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Aktuell Hauptmod + Pam 0.2.21-alpha, nicht installiert:** Journal zeigt für
+entdeckte Eltern sofort die Kinderrezeptanzahl und Karten `Pflanze + ??? → ???`.
+Partner und Kind werden erst nach Entdeckung der Kindart sichtbar. Gemeinsame
+Logik für Vanilla/Pam; keine Änderung der Genetik oder Pflanzenregeln.
+Hauptmod 256/256, Pam 20/20 und Builds grün. [Bericht](JOURNAL_HIDDEN_RECIPES_0221_2026-12-06.md)
+· [Gemeinsame Nachtests v1.14](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-06-v1.14.json)
+mit 13 Fällen ersetzt die älteren Installations-/Nachtestangaben. Keine Spielabnahme.
+
 **Aktuell Pam-Add-on 0.2.20-alpha, nicht installiert:** Zweitprüfung korrigiert
 die Anzeige einer bereits vom Kern gesperrten Discovery. 20/20 Pam-Tests und
 Build grün; Hauptmod 0.2.18 unverändert. Bodenbedingungen aller 37 expliziten

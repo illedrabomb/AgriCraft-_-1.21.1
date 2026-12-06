@@ -1,12 +1,12 @@
-# Pam's HarvestCraft 2 – Add-on 0.2.20-alpha
+# Pam's HarvestCraft 2 – Add-on 0.2.21-alpha
 
 Dieses Add-on verbindet **Pam's HarvestCraft 2 – Crops** mit Crop Genetics. Es ist eine eigene JAR im selben Git; die Hauptmod enthält keine Pam-Pflanzen. Bäume aus Pam Trees und zusätzliche Food-Core-Gerichte gehören nicht zu dieser Integration.
 
 ## Benötigte Dateien
 
 - Minecraft 1.21.1 / NeoForge.
-- `cropgenetics-0.2.18-alpha.jar` (Hauptmod).
-- `cropgenetics_pam-0.2.20-alpha.jar` (dieses Add-on).
+- `cropgenetics-0.2.21-alpha.jar` (Hauptmod).
+- `cropgenetics_pam-0.2.21-alpha.jar` (dieses Add-on).
 - Pam Crops; technisch geprüft mit `pamhc2crops-NEOFORGE-1.21.1-1.0.9.jar`.
 
 Im Singleplayer müssen diese Mods in der Clientinstanz liegen. Auf einem dedizierten Server werden Hauptmod, Pam Crops und Add-on auf beiden Seiten benötigt. Eine Installation/Spielprüfung dieses neuen Pakets ist noch nicht erfolgt. Keine laufende Instanz durch Dateiaustausch aktualisieren.
@@ -265,3 +265,13 @@ Alle 37 expliziten Arten verlangen Ackerboden und leicht saure Werte. „Mindest
 | sweetpotato | 10–15 | nass | mindestens hoch | Frühling, Sommer, Herbst |
 | taro | 10–15 | nass | mindestens hoch | Sommer |
 | tomato | 10–15 | nass | mindestens hoch | Sommer |
+
+## Kinderrezepte schon vor der Entdeckung sehen
+
+Wähle eine bereits entdeckte Pflanze im Journal. **Kinderrezepte: N** zählt alle aktuell geladenen Kombinationen, bei denen sie Elternteil ist – auch unbekannte. Ein Klick öffnet alle Karten dieser Pflanze mit zwei Karten pro Seite. Unbekannte Kombinationen erscheinen als **Pflanze + ??? → ???**. Auch mit der Maus über den Fragezeichen bleiben Namen und Bilder verborgen.
+
+Erst wenn du die Kindart mit diesem Journal entdeckt hast, erscheinen das andere Elternteil und das Kind vollständig. Nur die Kenntnis des anderen Elternteils genügt nicht. Die Anzahl bleibt beim Entdecken gleich. Unterschiedliche Standort-/Chancenvarianten derselben Eltern-Kind-Kombination werden nicht doppelt gezählt; verschiedene Kombinationen bleiben einzeln sichtbar.
+
+Beispiele im Standardkatalog: **Weizen 4 ohne Pam, 7 mit Pam; Bohne 3; Agave 0**. Gemischte Vanilla-/Pam-Rezepte zählen ebenfalls. Eine geladene Pflanze ohne Mutationsrezept bekommt kein erfundenes Rezept. Datapacks können die Zahlen verändern. Es gibt keinen getrennten Pam-Reiter und keine zweite Pam-Buchlogik.
+
+Das ist eine Änderung der Buchdarstellung; die öffentlichen Rezepte in JEI und die Zuchtberechnung bleiben unverändert. Ohne gültige aktuelle Serverregeln zeigt das Buch ausstehende Daten statt einer erfundenen Null.

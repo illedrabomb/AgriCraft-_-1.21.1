@@ -35,4 +35,54 @@ class JournalRecipeViewTest {
         assertFalse(JournalLayout.fit(320,240).spread());
         assertTrue(JournalLayout.fit(426,240).spread());
     }
+
+    @Test void knownParentSeesCountButNeitherOtherParentNorChildEvenWhenOtherParentIsKnown() {
+        var view = rules(List.of(new MutationDefinition(C,A,B,.75)));
+        var hints = JournalRecipeView.forParent(A,List.of(A,B),view);
+        assertEquals(1,hints.size());
+        assertEquals(A,hints.getFirst().parent());
+        assertNull(hints.getFirst().otherParent());
+        assertNull(hints.getFirst().child());
+        assertFalse(hints.toString().contains(B));
+        assertFalse(hints.toString().contains(C));
+        assertTrue(JournalRecipeView.forParent(B,List.of(B),view).getFirst().otherParent()==null);
+    }
+
+    @Test void childDiscoveryRevealsAllFieldsForBothParentDirectionsAndDoesNotChangeBook() {
+        var discoveries = new java.util.ArrayList<>(List.of(A,B,C));
+        var view = rules(List.of(new MutationDefinition(C,A,B,.75)));
+        assertEquals(List.of(new JournalRecipeView.OffspringRecipe(A,B,C)),JournalRecipeView.forParent(A,discoveries,view));
+        assertEquals(List.of(new JournalRecipeView.OffspringRecipe(B,A,C)),JournalRecipeView.forParent(B,discoveries,view));
+        assertEquals(List.of(A,B,C),discoveries);
+        assertTrue(JournalRecipeView.forParent(C,discoveries,view).isEmpty(),"Incoming recipe is not an offspring recipe");
+    }
+
+    @Test void uniqueCombinationsCountOnceButDifferentMaskedCombinationsRemainSeparate() {
+        var view = rules(List.of(new MutationDefinition(C,A,B,.75),new MutationDefinition(C,B,A,.5),
+                new MutationDefinition(B,A,A,.25)));
+        var hints = JournalRecipeView.forParent(A,List.of(A),view);
+        assertEquals(2,hints.size());
+        assertTrue(hints.stream().allMatch(h -> h.otherParent()==null && h.child()==null));
+        assertEquals(List.of(new JournalRecipeView.OffspringRecipe(A,B,C),
+                new JournalRecipeView.OffspringRecipe(A,A,B)),JournalRecipeView.forParent(A,List.of(A,B,C),view));
+    }
+
+    @Test void reloadWorldLossAndUnknownSelectedParentDoNotInventCounts() {
+        var view = rules(List.of(new MutationDefinition(C,A,B,.75)));
+        assertEquals(1,JournalRecipeView.forParent(A,List.of(A),view).size());
+        assertTrue(JournalRecipeView.forParent(A,List.of(A),rules(List.of())).isEmpty());
+        assertTrue(JournalRecipeView.forParent(A,List.of(A),null).isEmpty());
+        assertTrue(JournalRecipeView.forParent(A,List.of(C),view).isEmpty());
+        assertTrue(JournalRecipeView.forParent(null,List.of(A),view).isEmpty());
+    }
+
+    @Test void crossModRecipesUseExactlyTheSameMaskingAndUnlockRules() {
+        String bean="pamhc2crops:bean_plant", agave="pamhc2crops:agave_plant";
+        var view = new PlantConditionsView(List.of(A,B,bean,agave).stream().map(id -> new PlantConditionsView.Entry(
+                id,List.of(),PlantRequirements.defaultFarmland(),PlantConditionsView.SiteRule.NONE)).toList(),
+                List.of(new MutationDefinition(bean,A,B,.5)));
+        assertEquals(List.of(new JournalRecipeView.OffspringRecipe(A,null,null)),JournalRecipeView.forParent(A,List.of(A),view));
+        assertEquals(List.of(new JournalRecipeView.OffspringRecipe(A,B,bean)),JournalRecipeView.forParent(A,List.of(A,bean),view));
+        assertTrue(JournalRecipeView.forParent(agave,List.of(agave),view).isEmpty(),"No recipes fabricated for auto crops");
+    }
 }
