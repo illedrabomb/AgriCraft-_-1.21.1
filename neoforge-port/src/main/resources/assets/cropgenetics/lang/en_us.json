@@ -96,7 +96,7 @@
   "screen.cropgenetics.journal_seed_values": "Each seed has its own genes.",
   "screen.cropgenetics.journal_analyzer_values": "Analyze seeds to reveal values.",
   "screen.cropgenetics.journal_mutations": "Discovered mutations",
-  "screen.cropgenetics.journal_no_mutations": "No known breeding links. An active recipe and all three participating species must be recorded in this journal.",
+  "screen.cropgenetics.journal_no_mutations": "No breeding recipes known yet. Analyze the resulting species with this journal in the analyzer. Its parents need not be discovered first.",
   "screen.cropgenetics.journal_conditions": "Location and soil rules still apply.",
   "screen.cropgenetics.journal_related_mutations": "Known breeding links: %s",
   "jei.cropgenetics.conditions.title": "Plant growing conditions",
@@ -123,5 +123,12 @@
   "jei.cropgenetics.conditions.humidity": "Soil humidity: %s (%s; Strength tolerance factor %s)",
   "jei.cropgenetics.conditions.acidity": "Soil acidity: %s (%s; Strength tolerance factor %s)",
   "jei.cropgenetics.conditions.nutrients": "Soil nutrients: %s (%s; Strength tolerance factor %s)",
-  "jei.cropgenetics.conditions.server_note": "Rules reflect the last received server snapshot (not necessarily an in-progress /reload). Site checks and soil modifiers are evaluated in the world."
+  "jei.cropgenetics.conditions.server_note": "Rules reflect the last received server snapshot (not necessarily an in-progress /reload). Site checks and soil modifiers are evaluated in the world.",
+  "jei.cropgenetics.breeding.title": "Plant breeding",
+  "jei.cropgenetics.breeding.ready": "All active breeding recipes from this server are shown here, even without journal discoveries. Look up recipes or uses for a parent or result seed.",
+  "jei.cropgenetics.breeding.setup": "Place two mature parents on opposite sides directly beside empty double crop sticks. Parents use single sticks, all at the same height.",
+  "jei.cropgenetics.breeding.wait": "Stay nearby and wait. Offspring appears at random. Break and analyze the child seed; rebuild the empty double target when needed.",
+  "jei.cropgenetics.breeding.chance": "Chance for this species during species selection: %s %%. This does not guarantee offspring per second or click.",
+  "jei.cropgenetics.breeding.cap": "If the child is a new third species, each gene starts at no more than 4. Lower values are allowed.",
+  "jei.cropgenetics.breeding.site": "Each plant also needs its own suitable site; see its plant information. Additional breeding restrictions follow below."
 }

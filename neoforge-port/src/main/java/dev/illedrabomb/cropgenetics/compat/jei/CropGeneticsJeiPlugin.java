@@ -46,16 +46,19 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         LivePlantConditionsJei.registerCategories(registration);
+        LiveMutationsJei.registerCategories(registration);
     }
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
         LivePlantConditionsJei.available(runtime);
+        LiveMutationsJei.available(runtime);
     }
 
     @Override
     public void onRuntimeUnavailable() {
         LivePlantConditionsJei.unavailable();
+        LiveMutationsJei.unavailable();
     }
 
     @Override

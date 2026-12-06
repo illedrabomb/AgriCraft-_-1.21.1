@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** A journal must never reveal species that have not been analyzed. */
+/** A discovered child reveals its recipes, without requiring discovered parents. */
 class JournalMutationRulesTest {
     private static final String WHEAT = "minecraft:wheat_plant";
     private static final String CARROT = "minecraft:carrot_plant";
@@ -14,14 +14,16 @@ class JournalMutationRulesTest {
     private static final String BEET = "minecraft:beet_root_plant";
 
     @Test
-    void unknownChildOrParentNeverAppears() {
+    void unknownChildStaysHiddenButDiscoveringChildUnlocksItsParents() {
         MutationDefinition known = new MutationDefinition(POTATO, WHEAT, CARROT, 0.1D);
         MutationDefinition secret = new MutationDefinition(BEET, WHEAT, POTATO, 0.1D);
         assertEquals(List.of(WHEAT + ">" + CARROT + ">" + POTATO),
                 JournalMutationRules.revealedTriples(
                         Set.of(WHEAT, CARROT, POTATO), List.of(secret, known)));
+        assertEquals(List.of(WHEAT + ">" + CARROT + ">" + POTATO),
+                JournalMutationRules.revealedTriples(Set.of(POTATO), List.of(known, secret)));
         assertEquals(List.of(), JournalMutationRules.revealedTriples(
-                Set.of(WHEAT, POTATO), List.of(known, secret)));
+                Set.of(WHEAT, CARROT), List.of(known, secret)));
     }
 
     @Test
@@ -48,6 +50,20 @@ class JournalMutationRulesTest {
         assertEquals(3, discovered.size());
         assertEquals(before, JournalMutationRules.revealedTriples(
                 discovered, List.of(active)));
+    }
+
+    @Test
+    void storedRecipeIsReadableWithOnlyChildDiscoveryAndDisappearsWhenRemoved() {
+        var journal = new net.minecraft.world.item.ItemStack(CropItems.SEED_JOURNAL.get());
+        SeedJournalItem.recordDiscovery(journal, CARROT);
+        var recipe = new MutationDefinition(CARROT, WHEAT, POTATO, 0.75);
+        assertTrue(SeedJournalItem.refreshKnownMutations(journal, java.util.Map.of("carrot", recipe)));
+        assertEquals(List.of(new SeedJournalItem.MutationHint(WHEAT, POTATO, CARROT)),
+                SeedJournalItem.knownMutations(journal));
+        assertEquals(List.of(CARROT), SeedJournalItem.discovered(journal));
+        assertTrue(SeedJournalItem.refreshKnownMutations(journal, java.util.Map.of()));
+        assertTrue(SeedJournalItem.knownMutations(journal).isEmpty());
+        assertEquals(List.of(CARROT), SeedJournalItem.discovered(journal));
     }
 
 }

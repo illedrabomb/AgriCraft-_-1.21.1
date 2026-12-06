@@ -38,18 +38,37 @@ public final class PlantConditionsText {
             case NONE -> { }
         }
 
-        addIds(lines, "biomes_allowed", rules.allowedBiomes());
-        addIds(lines, "biomes_blocked", rules.blockedBiomes());
-        addIds(lines, "dimensions_allowed", rules.allowedDimensions());
-        addIds(lines, "dimensions_blocked", rules.blockedDimensions());
-        var env = rules.environment();
+        lines.addAll(extraLines(rules));
+        return List.copyOf(lines);
+    }
+
+    /** Extra breeding restrictions have no separate soil/light rule. */
+    public static List<Component> extraLines(dev.illedrabomb.cropgenetics.data.PlantRequirements rules) {
+        return extraLines(rules.allowedBiomes(), rules.blockedBiomes(), rules.allowedDimensions(),
+                rules.blockedDimensions(), rules.environment(), rules.seasonRule(), rules.soilChemistry());
+    }
+
+    public static List<Component> extraLines(dev.illedrabomb.cropgenetics.data.MutationDefinition rules) {
+        return extraLines(rules.allowedBiomes(), rules.blockedBiomes(), rules.allowedDimensions(),
+                rules.blockedDimensions(), rules.environment(), rules.seasonRule(), rules.soilChemistry());
+    }
+
+    private static List<Component> extraLines(List<String> allowedBiomes, List<String> blockedBiomes,
+            List<String> allowedDimensions, List<String> blockedDimensions,
+            dev.illedrabomb.cropgenetics.data.EnvironmentFilter env,
+            dev.illedrabomb.cropgenetics.data.SeasonRule seasons, SoilChemistryRule chemistry) {
+        List<Component> lines = new ArrayList<>();
+        addIds(lines, "biomes_allowed", allowedBiomes);
+        addIds(lines, "biomes_blocked", blockedBiomes);
+        addIds(lines, "dimensions_allowed", allowedDimensions);
+        addIds(lines, "dimensions_blocked", blockedDimensions);
         env.minY().ifPresent(y -> lines.add(Component.translatable("jei.cropgenetics.conditions.min_y", y)));
         env.maxY().ifPresent(y -> lines.add(Component.translatable("jei.cropgenetics.conditions.max_y", y)));
         env.fluidId().ifPresent(id -> lines.add(Component.translatable("jei.cropgenetics.conditions.fluid", id)));
-        addIds(lines, "seasons", rules.seasonRule().allowedSeasons());
-        addChemistry(lines, "humidity", rules.soilChemistry().humidity());
-        addChemistry(lines, "acidity", rules.soilChemistry().acidity());
-        addChemistry(lines, "nutrients", rules.soilChemistry().nutrients());
+        addIds(lines, "seasons", seasons.allowedSeasons());
+        addChemistry(lines, "humidity", chemistry.humidity());
+        addChemistry(lines, "acidity", chemistry.acidity());
+        addChemistry(lines, "nutrients", chemistry.nutrients());
         lines.add(Component.translatable("jei.cropgenetics.conditions.server_note"));
         return List.copyOf(lines);
     }

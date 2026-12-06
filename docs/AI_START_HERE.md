@@ -1,5 +1,13 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Zuchtanzeigen 0.2.16-alpha (06.12.2026):** Journal-Rezept nach Kind-Entdeckung;
+JEI-Zuchtrezepte mit verständlicher DE/EN-Anleitung aus aktuellem Serverstand.
+236/236 Tests und :build erfolgreich. Neue Version/JAR-Hash und Guard für beide
+Ziele geprüft; **noch nicht installiert**, Testserver läuft. Vor gemeinsamem
+Client-/Serveraustausch regulär beenden. Karottenpaarvergleich weiter offen;
+keine Änderung der Zuchtberechnung. [Nachweis und offene Punkte](V1_BREEDING_DISPLAY_2026-12-06.md)
+· [Zwei Nachtests v1.8](test-tracker/CropGenetics-Zuchtanzeigen-Nachtest-2026-12-06-v1.8.json).
+
 **Manueller v1.7-Export (06.12.2026, 19:37):** 42 pass, 2 fail, 5 blocked laut
 Nutzerexport. Offen: Karottensamen-Stapeln und verständliche Zuchtanzeigen;
 zusätzliche Wünsche: Analysator-Stapel und Buch direkt öffnen. GE-12-Übersicht

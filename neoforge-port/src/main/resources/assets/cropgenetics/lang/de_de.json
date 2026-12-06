@@ -96,7 +96,7 @@
   "screen.cropgenetics.journal_seed_values": "Jeder Seed hat eigene Gene.",
   "screen.cropgenetics.journal_analyzer_values": "Analyzer zeigt ihre Genwerte.",
   "screen.cropgenetics.journal_mutations": "Entdeckte Mutationen",
-  "screen.cropgenetics.journal_no_mutations": "Keine bekannten Zuchtlinks. Ein aktives Rezept und alle drei beteiligten Arten müssen in diesem Journal erforscht sein.",
+  "screen.cropgenetics.journal_no_mutations": "Noch keine Zuchtrezepte bekannt. Analysiere die Ergebnisart mit diesem Journal im Analysator. Ihre Eltern müssen nicht vorher entdeckt sein.",
   "screen.cropgenetics.journal_conditions": "Standort- und Bodenregeln gelten weiterhin.",
   "screen.cropgenetics.journal_related_mutations": "Bekannte Kreuzungsbezüge: %s",
   "jei.cropgenetics.conditions.title": "Pflanzen-Standortbedingungen",
@@ -123,5 +123,12 @@
   "jei.cropgenetics.conditions.humidity": "Bodenfeuchte: %s (%s; Robustheits-Toleranzfaktor %s)",
   "jei.cropgenetics.conditions.acidity": "Boden-Säuregrad: %s (%s; Robustheits-Toleranzfaktor %s)",
   "jei.cropgenetics.conditions.nutrients": "Bodennährstoffe: %s (%s; Robustheits-Toleranzfaktor %s)",
-  "jei.cropgenetics.conditions.server_note": "Regeln stammen aus dem zuletzt empfangenen Server-Snapshot (nicht zwingend aus einem gerade laufenden /reload). Standort und Bodenmodifikatoren werden in der Welt geprüft."
+  "jei.cropgenetics.conditions.server_note": "Regeln stammen aus dem zuletzt empfangenen Server-Snapshot (nicht zwingend aus einem gerade laufenden /reload). Standort und Bodenmodifikatoren werden in der Welt geprüft.",
+  "jei.cropgenetics.breeding.title": "Pflanzen züchten",
+  "jei.cropgenetics.breeding.ready": "Hier stehen alle aktiven Zuchtrezepte dieses Servers, auch ohne Journal-Entdeckung. Suche bei einem Eltern- oder Ergebnissamen nach Rezepten oder Verwendungen.",
+  "jei.cropgenetics.breeding.setup": "Zwei reife Eltern direkt gegenüber neben einen leeren doppelten Pflanzstab setzen. Eltern stehen in einfachen Stäben, alle auf gleicher Höhe.",
+  "jei.cropgenetics.breeding.wait": "In der Nähe warten. Nachwuchs entsteht zufällig. Samen des Kindes abbauen und analysieren; bei Bedarf das Ziel neu doppelt aufbauen.",
+  "jei.cropgenetics.breeding.chance": "Chance auf diese Art bei der Artenauswahl: %s %%. Das ist keine Nachwuchsgarantie pro Sekunde oder Klick.",
+  "jei.cropgenetics.breeding.cap": "Ist das Kind eine neue dritte Art, beginnt jeder Genwert bei höchstens 4. Schwächere Werte sind erlaubt.",
+  "jei.cropgenetics.breeding.site": "Die Standortregeln aller Pflanzen gelten zusätzlich; siehe ihre Pflanzenhilfe. Weitere Zuchtbedingungen stehen unten."
 }

@@ -16,7 +16,7 @@ public final class PlantConditionsSync {
     private PlantConditionsSync() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(PlantConditionsPayload.TYPE,
+        event.registrar("2").playToClient(PlantConditionsPayload.TYPE,
                 PlantConditionsPayload.STREAM_CODEC,
                 (payload, context) -> ClientPlantConditions.receive(payload.data()));
     }

@@ -50,7 +50,7 @@ public final class SeedJournalItem extends Item {
         return true;
     }
 
-    /** Only fully researched triples are exposed, never undiscovered species. */
+    /** Discovering the result unlocks its server-approved breeding recipes. */
     public record MutationHint(String parentA, String parentB, String child) {}
 
     public static List<MutationHint> knownMutations(ItemStack journal) {
@@ -59,8 +59,7 @@ public final class SeedJournalItem extends Item {
         return journal.getOrDefault(CropComponents.JOURNAL_MUTATIONS.get(), List.<String>of())
                 .stream()
                 .map(value -> value.split(">", -1))
-                .filter(parts -> parts.length == 3 && unlocked.contains(parts[0])
-                        && unlocked.contains(parts[1]) && unlocked.contains(parts[2]))
+                .filter(parts -> parts.length == 3 && unlocked.contains(parts[2]))
                 .map(parts -> new MutationHint(parts[0], parts[1], parts[2]))
                 .toList();
     }

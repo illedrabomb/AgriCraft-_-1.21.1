@@ -12,7 +12,7 @@ import java.util.Optional;
 
 /** Bounded, versioned public rules format. No item components or player data. */
 public final class PlantConditionsWire {
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
     public static final int MAX_BYTES = 262_144;
     private static final int MAX_ID = 128;
     private PlantConditionsWire() {}
@@ -47,6 +47,26 @@ public final class PlantConditionsWire {
                 writeCondition(out, rules.soilChemistry().nutrients());
                 if (buffer.size() > MAX_BYTES)
                     throw new IllegalArgumentException("Plant conditions exceed wire size limit");
+            }
+            out.writeInt(view.mutations().size());
+            for (var mutation : view.mutations()) {
+                writeString(out, mutation.childPlantId());
+                writeString(out, mutation.parentA());
+                writeString(out, mutation.parentB());
+                out.writeDouble(mutation.chance());
+                writeStrings(out, mutation.allowedBiomes());
+                writeStrings(out, mutation.blockedBiomes());
+                writeStrings(out, mutation.allowedDimensions());
+                writeStrings(out, mutation.blockedDimensions());
+                writeInteger(out, mutation.environment().minY());
+                writeInteger(out, mutation.environment().maxY());
+                writeOptional(out, mutation.environment().fluidId());
+                writeStrings(out, mutation.seasonRule().allowedSeasons());
+                writeCondition(out, mutation.soilChemistry().humidity());
+                writeCondition(out, mutation.soilChemistry().acidity());
+                writeCondition(out, mutation.soilChemistry().nutrients());
+                if (buffer.size() > MAX_BYTES)
+                    throw new IllegalArgumentException("Public breeding rules exceed wire size limit");
             }
             out.flush();
             // Check the complete frame as well, including its version/count
@@ -92,8 +112,25 @@ public final class PlantConditionsWire {
                 entries.add(new PlantConditionsView.Entry(id, seeds, rules,
                         PlantConditionsView.SiteRule.values()[siteRule]));
             }
+            int mutationCount = in.readInt();
+            if (mutationCount < 0 || mutationCount > PlantConditionsView.MAX_MUTATIONS)
+                throw new IllegalArgumentException("Invalid mutation count");
+            var mutations = new ArrayList<MutationDefinition>(mutationCount);
+            for (int i = 0; i < mutationCount; i++) {
+                String child = readString(in), a = readString(in), b = readString(in);
+                double chance = in.readDouble();
+                var allowedBiomes = readStrings(in, 64);
+                var blockedBiomes = readStrings(in, 64);
+                var allowedDimensions = readStrings(in, 64);
+                var blockedDimensions = readStrings(in, 64);
+                var env = new EnvironmentFilter(readInteger(in), readInteger(in), readOptional(in));
+                var seasons = new SeasonRule(readStrings(in, 4));
+                var chemistry = new SoilChemistryRule(readCondition(in), readCondition(in), readCondition(in));
+                mutations.add(new MutationDefinition(child, a, b, chance, allowedBiomes,
+                        blockedBiomes, allowedDimensions, blockedDimensions, env, seasons, chemistry));
+            }
             if (in.available() != 0) throw new IllegalArgumentException("Trailing plant rule bytes");
-            return new PlantConditionsView(entries);
+            return new PlantConditionsView(entries, mutations);
         } catch (IOException ex) {
             throw new IllegalArgumentException("Invalid plant rules data", ex);
         }

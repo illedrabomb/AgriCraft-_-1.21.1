@@ -15,9 +15,7 @@ final class JournalMutationRules {
     static List<String> revealedTriples(Set<String> discovered,
                                         Collection<MutationDefinition> activeMutations) {
         return activeMutations.stream()
-                .filter(def -> discovered.contains(def.parentA())
-                        && discovered.contains(def.parentB())
-                        && discovered.contains(def.childPlantId()))
+                .filter(def -> discovered.contains(def.childPlantId()))
                 .map(def -> def.parentA() + ">" + def.parentB() + ">" + def.childPlantId())
                 .distinct()
                 .sorted()

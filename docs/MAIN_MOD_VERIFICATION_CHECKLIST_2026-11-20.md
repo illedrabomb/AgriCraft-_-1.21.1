@@ -1,5 +1,13 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Zuchtanzeigen 0.2.16-alpha (06.12.2026):** 236/236 JUnit und Build erfolgreich;
+Journal-Rezept nach Kind-Entdeckung, öffentliche Server-Zuchtrezepte in JEI.
+Installation/GUI-Nachprüfung offen: `UI-08-CHILD`, `UI-11-BREED` in
+[v1.8](test-tracker/CropGenetics-Zuchtanzeigen-Nachtest-2026-12-06-v1.8.json).
+Nutzer meldete zusätzlich erfolgreiche Zucht aus zwei 10/10/10-Eltern mit Kind
+4/4/4; Arten nicht benannt, daher kein vollständiger technischer GE-12a-PASS.
+[Bericht](V1_BREEDING_DISPLAY_2026-12-06.md). Karottenstapeln bleibt offen.
+
 **Sichtbare Version 0.2.15-alpha (06.12.2026):** Versionsfeld nachgezogen; :jar erfolgreich, gegenüber 230/230-Kandidat nur Mod-TOML geändert, 156 Klassen und Spielressourcen bytegleich. Noch nicht installiert, Server wieder aktiv. [Version/Hash/Austausch](V1_BUILD_VERSION_0215_2026-12-06.md) · [Fünf GUI-Nachtests v1.6](test-tracker/AgriCraft-V1-Fix-Nachtest-2026-12-06-v1.6.json).
 
 **V1-Erntebedienung (06.12.2026):** gewöhnliches Item in Haupt-/Nebenhand erlaubt reife Ernte; aktive Items und abgelehnte Behandlungen bleiben ohne Ersatzernte. 230/230 Coretests und :build erfolgreich, Live-Nachtest offen. [Umfang](V1_HELD_ITEM_HARVEST_2026-12-06.md) · [Fünf GUI-Nachtests v1.5](test-tracker/AgriCraft-V1-Fix-Nachtest-2026-12-06-v1.5.json). Neuer gesonderter Kandidat, alter Vier-Fix-Kandidat unverändert.

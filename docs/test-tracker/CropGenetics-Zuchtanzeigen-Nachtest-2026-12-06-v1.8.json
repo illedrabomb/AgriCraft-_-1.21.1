@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-0216-zuchtanzeigen-v1.8",
+  "title": "Crop Genetics 0.2.16-alpha – zwei kurze Nachtests der Zuchtanzeigen",
+  "description": "Nur die neuen Anzeigen prüfen. Frühere bestandene Spieltests bleiben erhalten. Vor Tests laden den bisherigen GUI-Durchlauf als ZIP sichern. Client und Server müssen beide 0.2.16-alpha laden. Diese Datei enthält Aufgaben, keine neuen Ergebnisse. Fehlt eine Vorbereitung, Blockiert wählen.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.16-alpha"
+  },
+  "tests": [
+    {
+      "id": "UI-08-CHILD",
+      "category": "1 · Saatgut-Buch",
+      "title": "Die analysierte Kindart reicht, um ihr Rezept im Buch zu sehen",
+      "summary": "Du entdeckst nur die Karotte und siehst trotzdem Weizen + Kartoffel → Karotte.",
+      "steps": [
+        "Du brauchst ein neues, leeres Saatgut-Journal, einen Samenanalysator und eine normale Karotte. Verwende die normalen mitgelieferten Pflanzenregeln. Andere Pflanzen vorher nicht mit diesem Buch analysieren.",
+        "Lege das neue Buch und die Karotte in den Analysator. Nimm das Buch heraus und öffne es. ERWARTET: Die Karotte steht unter den entdeckten Pflanzen.",
+        "Öffne den Karotteneintrag und die bekannten Zuchtkombinationen. ERWARTET: Weizen + Kartoffel → Karotte ist vollständig zu sehen, obwohl Weizen und Kartoffel nicht mit diesem Buch entdeckt wurden.",
+        "Öffne ein anderes noch leeres Buch. ERWARTET: Es kennt keine entdeckten Pflanzen und verrät im Buch noch keine entsprechenden Rezepte. Die Eltern des ersten Buchs werden durch das Rezept nicht automatisch als entdeckt eingetragen.",
+        "Mit vorbereitetem Test-Regelwechsel: Lass das Karottenrezept ausschalten und die Regeln neu laden, während das erste Buch im Analysator liegt. ERWARTET: Der Zuchthinweis verschwindet, die Karottenentdeckung bleibt erhalten. Nach Wiederherstellung kommt der Hinweis zurück. Ohne vorbereiteten Regelwechsel nur diesen Teil Blockiert nennen."
+      ],
+      "expected": "Ein entdecktes Kind zeigt sein aktives Rezept mit beiden Eltern. Unentdeckte Kinder und entfernte Rezepte stehen nicht als bekannte Buchrezepte darin. Entdeckungen bleiben erhalten.",
+      "commands": []
+    },
+    {
+      "id": "UI-11-BREED",
+      "category": "2 · JEI",
+      "title": "JEI zeigt Zuchtrezepte mit verständlicher Aufbauanleitung",
+      "summary": "Die Rezeptanzeige funktioniert auch mit leerem Buch oder ganz ohne Buch.",
+      "steps": [
+        "Du brauchst JEI im Minecraft-Client und einen Testserver mit denselben neuen Moddateien. Ein Journal brauchst du hierfür nicht.",
+        "Suche die normale Karotte in JEI und öffne mit R ihre Rezepte, beziehungsweise deiner umbelegten Rezepttaste. Wähle Pflanzen züchten. ERWARTET: Zwei Elternplätze Weizen und Kartoffel, ein Ergebnisplatz Karotte und Plus/Pfeil sind zu sehen.",
+        "Prüfe auch die Verwendungen der Weizensamen und Kartoffeln, normalerweise mit U. ERWARTET: Dasselbe Zuchtrezept ist über die Eltern auffindbar. Normale und genetische Samen verweisen auf passende Arten.",
+        "Lies den Text und scrolle nach unten. ERWARTET: Er erklärt reife Eltern direkt gegenüber, einfache Elternstäbe, leere doppelte Stäbe in der Mitte, geeigneten Standort, zufälliges Warten und die 4er-Grenze neuer Arten. Die 75 % der Standardregel werden nicht als Garantie pro Klick oder Sekunde erklärt.",
+        "Stelle auf Englisch und prüfe dieselbe Seite. ERWARTET: Eltern, Kind und Anleitung bleiben verständlich, keine fehlenden Übersetzungen. Danach Sprache zurückstellen.",
+        "Mit vorbereiteten Regeln: Lass das Rezept am Testserver entfernen und Regeln neu laden, ohne Minecraft zu schließen. ERWARTET: Das alte Rezept ist nicht mehr als aktuell sichtbar. Nach Wiederherstellung erscheint es genau einmal. Nach Abmelden dürfen Regeln des alten Servers nicht als gültig gelten. Fehlt diese Vorbereitung, diesen Teil als Blockiert notieren."
+      ],
+      "expected": "Alle aktiven Server-Zuchtrezepte sind unabhängig vom Journal sichtbar und über Eltern und Ergebnis erreichbar. Anleitung und DE/EN stimmen. Entfernte oder fremde Regeln bleiben nicht als aktuell stehen.",
+      "commands": []
+    }
+  ]
+}

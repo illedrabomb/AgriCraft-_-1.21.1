@@ -9,13 +9,16 @@ import java.util.Objects;
 /**
  * Public, immutable projection of one authoritative server catalogue for a
  * future client information view. Never contains genomes, player discoveries,
- * inventory data, mutations or the reload diagnostics.
+ * inventory data or the reload diagnostics. Includes public breeding recipes.
  *
  * <p>This is deliberately not a network payload: a separate, versioned and
  * size-checked wire codec must be reviewed before exposing it to clients.
  */
-public record PlantConditionsView(List<Entry> plants) {
+public record PlantConditionsView(List<Entry> plants, List<MutationDefinition> mutations) {
     public static final int MAX_PLANTS = 512;
+    public static final int MAX_MUTATIONS = 1024;
+
+    public PlantConditionsView(List<Entry> plants) { this(plants, List.of()); }
 
     public enum SiteRule {
         NONE, SUGAR_CANE_ADJACENT_WATER, CACTUS_CLEAR_SIDES,
@@ -43,6 +46,9 @@ public record PlantConditionsView(List<Entry> plants) {
 
     public PlantConditionsView {
         plants = List.copyOf(plants);
+        mutations = List.copyOf(mutations);
+        if (mutations.size() > MAX_MUTATIONS || mutations.stream().distinct().count() != mutations.size())
+            throw new IllegalArgumentException("Invalid public mutation list");
         if (plants.size() > MAX_PLANTS)
             throw new IllegalArgumentException("Too many plant conditions for public view");
         // Wire payloads must not claim two contradictory rule sets for one
@@ -52,6 +58,11 @@ public record PlantConditionsView(List<Entry> plants) {
         for (Entry plant : plants) {
             if (!seen.add(plant.plantId()))
                 throw new IllegalArgumentException("Duplicate plant conditions: " + plant.plantId());
+        }
+        for (MutationDefinition mutation : mutations) {
+            if (!seen.contains(mutation.parentA()) || !seen.contains(mutation.parentB())
+                    || !seen.contains(mutation.childPlantId()))
+                throw new IllegalArgumentException("Mutation references unavailable species");
         }
     }
 
@@ -75,7 +86,16 @@ public record PlantConditionsView(List<Entry> plants) {
                     entries.add(new Entry(plant.id(), validSeeds,
                             plant.requirements(), siteRule(plant.id())));
                 });
-        return new PlantConditionsView(entries);
+        var mutations = snapshot.mutations().values().stream()
+                .filter(m -> snapshot.plants().containsKey(m.parentA())
+                        && snapshot.plants().containsKey(m.parentB())
+                        && snapshot.plants().containsKey(m.childPlantId()))
+                .distinct()
+                .sorted(Comparator.comparing(MutationDefinition::childPlantId)
+                        .thenComparing(MutationDefinition::parentA)
+                        .thenComparing(MutationDefinition::parentB))
+                .toList();
+        return new PlantConditionsView(entries, mutations);
     }
 
     private static SiteRule siteRule(String id) {
