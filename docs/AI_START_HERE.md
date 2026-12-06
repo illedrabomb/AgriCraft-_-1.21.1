@@ -1,5 +1,13 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Aktuell Pam-Add-on 0.2.20-alpha, nicht installiert:** Zweitprüfung korrigiert
+die Anzeige einer bereits vom Kern gesperrten Discovery. 20/20 Pam-Tests und
+Build grün; Hauptmod 0.2.18 unverändert. Bodenbedingungen aller 37 expliziten
+Arten dokumentiert: Reis watery, Blaubeere/Erdbeere damp, übrige wet.
+[Review](PAM_REVIEW_0220_2026-12-06.md) · [Anleitung](PAM_ADDON_GUIDE_DE.md) ·
+[Pam-Nachtests v1.13](test-tracker/CropGenetics-Pam-Addon-Nachtest-2026-12-06-v1.13.json)
+ersetzt v1.12. Keine neue Installation oder Spielabnahme.
+
 **Pam-Add-on 0.2.19-alpha (06.12.2026), nicht installiert:** Benötigt weiterhin
 die unveränderte Hauptmod 0.2.18-alpha. 97 Pam-Arten mit passenden Wachstumsbildern;
 Diagnose zählt jetzt nur Pam. 19/19 Tests und Add-on-Build erfolgreich, Hauptmod-JAR

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-pam-0220-20261206-v1.13",
+  "title": "Pam-Add-on 0.2.20-alpha – Nachtests mit Bodenhinweisen",
+  "description": "Für einen späteren gemeinsamen Spieltest. Vorhandene Ergebnisse zuerst als ZIP sichern. Hauptmod 0.2.18-alpha, Pam-Add-on 0.2.20-alpha, Pam Crops 1.0.9. Bisher kein neuer Spieltest. Blockiert wählen, wenn Installation oder Vorbereitung fehlt. Keine erneute Abnahme bereits bestandener unveränderter Hauptmod-Fälle; Multiplayer ausgelassen. Saatgegenstände verwenden, nicht nur ähnlich benannte Ernteprodukte. Gebündelte Hauptmod-Nachtests v1.11 bleiben für die dortigen fünf Hauptmod-Fälle relevant; deren älterer MOD-01 verwendet eine überholte Add-on-Version und wird durch diese Pam-Suite ersetzt. Diese v1.13 ersetzt Pam-v1.12. Keine dortigen Ergebnisse überschreiben; vorher exportieren. Bodenhinweise siehe PAM_ADDON_GUIDE_DE.md.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.18-alpha",
+    "pamAddon": "0.2.20-alpha",
+    "pamCrops": "1.0.9",
+    "mode": "Singleplayer-Testwelt"
+  },
+  "tests": [
+    {
+      "id": "PAM-LOAD",
+      "category": "Pam – eigener Zusatz zur Hauptmod",
+      "title": "Das Pam-Add-on ist wirklich geladen",
+      "summary": "Eine vorhandene Pam-Mod allein aktiviert keine Crop-Sticks-Unterstützung.",
+      "steps": [
+        "Erst nach regulärer Installation neu starten. In der Modliste Hauptmod 0.2.18-alpha, Pam-Add-on 0.2.20-alpha und Pam Crops 1.0.9 prüfen. Eine entbehrliche Singleplayer-Testwelt öffnen.",
+        "Die drei Katalog-/Diagnosebefehle unten ausführen. ERWARTET ohne zusätzliche Pflanzenpakete: 139 Arten und 71 Rezepte insgesamt. Pam: 37 explizite Pflanzen, 60 ergänzte und 97 aktive Pam-Arten.",
+        "Die Fehlerausgabe sichern. Bei anderen Datapacks dürfen Zahlen abweichen; dann deren Namen und tatsächliche Ausgabe notieren. Fehlende Pam-Diagnose oder deaktivierte Erkennung nicht als bestanden werten.",
+        "Bei einer tatsächlich gemeldeten Suspendierung muss die Pam-Diagnose yes zeigen. Für diesen Normaltest keine Datapacks absichtlich beschädigen; die Fehlerpfade sind durch JUnit abgesichert."
+      ],
+      "expected": "Add-on und passender Pflanzenkatalog sind aktiv. Zahlen und Meldungen lassen sich nachvollziehen.",
+      "commands": [
+        {
+          "label": "Pflanzenkatalog",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/cropgenetics data summary",
+          "description": "Nur lesen; verändert nichts."
+        },
+        {
+          "label": "Pam-Diagnose",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/cropgenetics data pam",
+          "description": "Nur lesen; verändert nichts."
+        },
+        {
+          "label": "Ladefehler",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/cropgenetics data errors",
+          "description": "Nur lesen; verändert nichts."
+        }
+      ]
+    },
+    {
+      "id": "MOD-01",
+      "category": "Pam – eigener Zusatz zur Hauptmod",
+      "title": "Bohnen- und Agavensaat lassen sich analysieren und pflanzen",
+      "summary": "Bean Seed und Agave Seed statt Bean beziehungsweise Agave prüfen.",
+      "steps": [
+        "Je vier Bean Seeds und Agave Seeds erzeugen. Einen Samen jeder Art einzeln in der Hand halten und seine Daten lesen.",
+        "Je einen normalen Samen ins leere Saatfach des Analysators legen und entnehmen. ERWARTET: Analysierte genetische Saat der passenden Pam-Art, 1/1/1 und unveränderte Anzahl.",
+        "Einfache Crop Sticks auf bewässerten Acker bei Tageslicht setzen. Je einen normalen und einen analysierten Samen beider Arten in Überleben pflanzen. Standortbedingungen aus JEI beachten. ERWARTET: Passende Pflanze und je genau ein verbrauchter Samen. Bei einer Standortablehnung den Wortlaut notieren; sie ist etwas anderes als unbekannte Saat.",
+        "Beim späteren Abbau die genetische Saat prüfen: Art und bestehende Gene bleiben erhalten. Daten der geernteten Saat sichern."
+      ],
+      "expected": "Beide echten Saatgegenstände funktionieren bei passenden Bedingungen im Analysator und auf Crop Sticks.",
+      "commands": [
+        {
+          "label": "bean Saat erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:beanseeditem 4",
+          "description": "Erzeugt Saat und verändert das Inventar."
+        },
+        {
+          "label": "agave Saat erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:agaveseeditem 4",
+          "description": "Erzeugt Saat und verändert das Inventar."
+        },
+        {
+          "label": "Gehaltenen Samen lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/data get entity @s SelectedItem",
+          "description": "Nur lesen; verändert nichts."
+        }
+      ]
+    },
+    {
+      "id": "PAM-BATCH",
+      "category": "Pam – eigener Zusatz zur Hauptmod",
+      "title": "64 Pam-Samen gemeinsam analysieren",
+      "summary": "Eine ganze Menge bleibt eine ganze Menge.",
+      "steps": [
+        "Ein leeres Saatfach verwenden. 64 normale Agave Seeds hineinlegen und wieder entnehmen. ERWARTET: 64 analysierte Agavensamen mit 1/1/1.",
+        "Die Saat einzeln auf mehrere Stapel verteilen und wieder zusammenlegen. ERWARTET: Gleiche Eigenschaften lassen sich zusammenlegen; die Gesamtmenge bleibt 64.",
+        "Falls zwei vorhandene Samen derselben Pam-Art verschiedene Gene besitzen: beide analysieren und Zusammenlegen versuchen. ERWARTET: Sie bleiben getrennt. Falls solche Samen fehlen, diesen Unterteil ausdrücklich als ungeprüft notieren."
+      ],
+      "expected": "Stapel werden ohne Verlust, Vermehrung oder Neuwürfeln der Gene analysiert. Verschiedene Gene bleiben getrennt.",
+      "commands": [
+        {
+          "label": "agave Saat erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:agaveseeditem 64",
+          "description": "Erzeugt Saat und verändert das Inventar."
+        },
+        {
+          "label": "Gehaltenen Samen lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/data get entity @s SelectedItem",
+          "description": "Nur lesen; verändert nichts."
+        }
+      ]
+    },
+    {
+      "id": "PAM-VISUALS",
+      "category": "Pam – eigener Zusatz zur Hauptmod",
+      "title": "Pam-Pflanzen sehen während des Wachsens richtig aus",
+      "summary": "Kein Blätter-Ersatzbild und keine schwarz-lila Fehlertextur.",
+      "steps": [
+        "Bean, Agave, Reis und Baumwolle auf Crop Sticks bei passenden Bedingungen pflanzen. Einen normalen Pam-Anbau derselben Art als Vergleich daneben setzen, sofern möglich.",
+        "Für Reis reicht das normale Ackerprofil nicht: Es muss mindestens watery statt wet vorliegen. Anleitung PAM_ADDON_GUIDE_DE.md verwenden: Ein Wassereimer auf die Crop Sticks kann den Bodenwert erhöhen; alternativ ausdrücklich den Ackerblock mit soil set vorbereiten. Die Koordinaten gehören zum Bodenblock. Nichts blind über Spielerkoordinaten setzen. Die übrigen Proben anhand von JEI prüfen.",
+        "Junge, mittlere und reife Stufe ansehen; bei Bedarf Knochenmehl verwenden. ERWARTET: Passende Pam-Pflanzenbilder. Die vereinfachte Anordnung der Halme darf vom normalen Pam-Block abweichen, die Pflanzenart nicht.",
+        "Nach Rechtsklick-Ernte ansehen: Die Pflanze zeigt wieder eine unreife Wachstumsstufe und wächst erneut. Bei Problemen Art, Wachstumsstufe und Bildschirmfoto festhalten.",
+        "Im Journal die analysierten Pam-Arten und ihre Bilder prüfen. JEI soll die passenden Saaten und geladenen Anbaubedingungen zeigen."
+      ],
+      "expected": "Die geprüften Pam-Arten zeigen passende Wachstumsbilder und lesbare Artinformationen.",
+      "commands": [
+        {
+          "label": "bean Saat erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:beanseeditem 2",
+          "description": "Erzeugt Saat und verändert das Inventar."
+        },
+        {
+          "label": "agave Saat erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:agaveseeditem 2",
+          "description": "Erzeugt Saat und verändert das Inventar."
+        },
+        {
+          "label": "rice Saat erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:riceseeditem 2",
+          "description": "Erzeugt Saat und verändert das Inventar."
+        },
+        {
+          "label": "cotton Saat erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:cottonseeditem 2",
+          "description": "Erzeugt Saat und verändert das Inventar."
+        },
+        {
+          "label": "Knochenmehl erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s minecraft:bone_meal 64",
+          "description": "Erzeugt Gegenstände."
+        }
+      ]
+    },
+    {
+      "id": "PAM-HARVEST-SAVE",
+      "category": "Pam – eigener Zusatz zur Hauptmod",
+      "title": "Mehrfach ernten und die Welt erneut laden",
+      "summary": "Pflanze, Art und Gene überstehen Ernte und Speichern.",
+      "steps": [
+        "Die gepflanzte Bohne und Agave ausreifen lassen. Rechtsklick-Ernte ausführen, erneut wachsen lassen und insgesamt drei Erntezyklen prüfen.",
+        "ERWARTET: Nur die zur Art gehörenden Pam-Produkte. Ein einzelner Versuch darf entsprechend der geladenen Erntechance leer ausgehen; es wird kein garantierter Ertrag pro Klick behauptet. Keine verschwindenden Pflanzen, Überstacks oder zusätzlichen Samen durch Rechtsklick.",
+        "Einen analysierten Samen im Inventar behalten, die Pflanzen stehen lassen und die Welt regulär verlassen. Dieselbe Welt wieder öffnen.",
+        "ERWARTET: Pflanzen und Inventar weiterhin vorhanden. Samen erneut mit dem Lesebefehl prüfen: Gleiche Art und Gene wie zuvor. Der Wachstumsstand darf sich durch Spielzeit weiterentwickeln."
+      ],
+      "expected": "Ernten und Neuladen erhalten Pflanzen und Samenidentitäten. Keine statistische Ertragsabnahme aller 97 Arten.",
+      "commands": [
+        {
+          "label": "Gehaltenen Samen lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/data get entity @s SelectedItem",
+          "description": "Nur lesen; verändert nichts."
+        }
+      ]
+    },
+    {
+      "id": "PAM-BREED",
+      "category": "Pam – eigener Zusatz zur Hauptmod",
+      "title": "Bohne züchten und ihr Rezept sehen",
+      "summary": "Vorhandenes Rezept: Kürbis und Kartoffel können Bohnen hervorbringen.",
+      "steps": [
+        "In JEI das Bohnen-Zuchtrezept suchen. ERWARTET: Kürbis und Kartoffel als Eltern. Standortbedingungen der Bohne beachten.",
+        "Zwei ausgewachsene Eltern neben einen freien Kreuzungsplatz mit doppelten Crop Sticks setzen und auf Nachwuchs warten. Zucht ist zufallsabhängig; ein anderer Nachwuchs oder ein leerer Versuch ist noch kein Rezeptfehler.",
+        "Wenn eine Bohne entsteht: Mit eingelegtem Journal analysieren. ERWARTET: Bohnenart entdeckt; das passende Rezept ist im Journal sichtbar. Eine neue dritte Art erhält höchstens 4 pro Gen.",
+        "Falls im verfügbaren Zeitraum keine Bohne entsteht, den Zucht-Unterteil als ungeprüft/blockiert dokumentieren. Eine sichtbare Rezeptkarte allein beweist keine erfolgreiche Zucht. Es gibt 33 veröffentlichte Pam-Rezepte; die automatische Saaterkennung erfindet keine Rezepte für alle 97 Arten."
+      ],
+      "expected": "Rezeptanzeige passt zu den Eltern; ein tatsächlich erzielter Nachwuchs entspricht Art und Genregeln.",
+      "commands": [
+        {
+          "label": "Pflanzenkatalog",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/cropgenetics data summary",
+          "description": "Nur lesen; verändert nichts."
+        },
+        {
+          "label": "Gehaltenen Samen lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/data get entity @s SelectedItem",
+          "description": "Nur lesen; verändert nichts."
+        }
+      ]
+    }
+  ]
+}

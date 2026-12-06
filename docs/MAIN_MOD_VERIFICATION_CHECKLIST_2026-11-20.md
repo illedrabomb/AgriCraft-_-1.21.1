@@ -1,5 +1,10 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Pam-Zweitprüfung 0.2.20-alpha:** 20/20 Add-on-Tests und Build grün;
+Suspendierungsanzeige korrigiert, Bodenanforderungen dokumentiert. Hauptmod
+0.2.18 bleibt unverändert. Keine Spielabnahme. [Review](PAM_REVIEW_0220_2026-12-06.md)
+· [Pam-v1.13](test-tracker/CropGenetics-Pam-Addon-Nachtest-2026-12-06-v1.13.json).
+
 **Getrenntes Pam-Add-on 0.2.19-alpha (06.12.2026):** 19/19 Add-on-Tests und
 Build grün; 97 Saat-/Erntepaare und Wachstumsbilder geprüft, Diagnose korrigiert.
 Hauptmod 0.2.18 bleibt bytegleich. Keine neue Hauptmod-/Spiel-/Release-Abnahme.

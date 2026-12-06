@@ -1,0 +1,29 @@
+{
+  "baseCommit": "35fb4fc98606d050a9e258b85e2a82bd7f379358",
+  "date": "2026-12-06",
+  "tests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coreGate": "251/251 at c4229a491; not repeated, identical core JAR",
+  "gameplayTestsPerformed": false,
+  "installedByThisTask": false,
+  "testGuiValidation": "v1.13: six unique cases, accepted by original validate(data)",
+  "plantAndVisualResourcesUnchanged": true,
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\pam-0.2.20-alpha-core-0.2.18-alpha-2026-12-06\\cropgenetics-0.2.18-alpha.jar",
+      "modId": "cropgenetics",
+      "version": "0.2.18-alpha",
+      "sha256": "e31fbfc7ffd6249b30a14595b8f18982d839d34c8bf3fa2f74993ee025fe2115"
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\pam-0.2.20-alpha-core-0.2.18-alpha-2026-12-06\\cropgenetics_pam-0.2.20-alpha.jar",
+      "modId": "cropgenetics_pam",
+      "version": "0.2.20-alpha",
+      "sha256": "8d727aa25877eeaf96e203b8d13afb0f827f6d7cc2a42a174fc31c1011ec4e7e"
+    }
+  ]
+}

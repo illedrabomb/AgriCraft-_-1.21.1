@@ -1,4 +1,4 @@
-# Pam's HarvestCraft 2 – Add-on 0.2.19-alpha
+# Pam's HarvestCraft 2 – Add-on 0.2.20-alpha
 
 Dieses Add-on verbindet **Pam's HarvestCraft 2 – Crops** mit Crop Genetics. Es ist eine eigene JAR im selben Git; die Hauptmod enthält keine Pam-Pflanzen. Bäume aus Pam Trees und zusätzliche Food-Core-Gerichte gehören nicht zu dieser Integration.
 
@@ -6,7 +6,7 @@ Dieses Add-on verbindet **Pam's HarvestCraft 2 – Crops** mit Crop Genetics. Es
 
 - Minecraft 1.21.1 / NeoForge.
 - `cropgenetics-0.2.18-alpha.jar` (Hauptmod).
-- `cropgenetics_pam-0.2.19-alpha.jar` (dieses Add-on).
+- `cropgenetics_pam-0.2.20-alpha.jar` (dieses Add-on).
 - Pam Crops; technisch geprüft mit `pamhc2crops-NEOFORGE-1.21.1-1.0.9.jar`.
 
 Im Singleplayer müssen diese Mods in der Clientinstanz liegen. Auf einem dedizierten Server werden Hauptmod, Pam Crops und Add-on auf beiden Seiten benötigt. Eine Installation/Spielprüfung dieses neuen Pakets ist noch nicht erfolgt. Keine laufende Instanz durch Dateiaustausch aktualisieren.
@@ -194,3 +194,74 @@ Die tatsächlichen Standortbedingungen stehen in JEI. Journalrezepte werden nach
 | `pamhc2crops:sweetpotato_plant` | `minecraft:carrot_plant` | `pamhc2crops:tomato_plant` |
 
 [Texturquellen und SHA-256](pam-visual-provenance-2026-12-06.json) · [Prüfbericht](PAM_ADDON_0219_2026-12-06.md).
+
+## Anbaubedingungen im Standardpaket
+
+**Ein Wasserblock neben dem Beet und der Bodenwert „Feuchtigkeit“ sind verschiedene Dinge.** Wasser hält Vanilla-Acker bewässert; die Mod liest zusätzlich das Bodenprofil und gespeicherte Pflegewerte. Sie errät diese nicht aus der Entfernung zum Wasser. Der unveränderte Standard-Acker startet mit **nass (`wet`), leicht sauer und nährstoffreich**.
+
+Die meisten expliziten Pam-Arten passen dazu. **Reis verlangt mindestens sehr nass (`watery`); Blaubeeren und Erdbeeren verlangen feucht (`damp`)**, also weniger als das Standardprofil. Eine unbekannte/fehlende Bodenprobe gilt bei diesen Pflanzen nicht als erfüllte Bedingung. Die übrigen 60 ergänzend erkannten Arten verlangen keine zusätzlichen chemischen Bodenwerte.
+
+Für Reis kann ein Wassereimer per Rechtsklick auf die Crop Sticks den bekannten Bodenwert um eine Stufe anheben. Ein benachbarter Wasserblock erledigt diese Pflege nicht automatisch. Nicht mehrfach blind wässern: Andere Pflanzen verlangen genau eine Feuchtigkeitskategorie. Für Blaubeeren/Erdbeeren bietet die bisherige Bodenpflege keinen entsprechenden Trocknungs-Schritt; für einen gezielten Test kann ein Operator den Bodenwert ausdrücklich setzen. Das ist eine dokumentierte Grenze der vorhandenen Pflege, keine Aufforderung, Standortprüfungen im Add-on zu umgehen.
+
+Knochenmehl an einer wachsenden Pflanze versucht zuerst das Wachstum; am leeren Crop-Sticks-Platz kann es den Nährstoffwert erhöhen. Regen kann Feuchtigkeit steigern, Wachstum kann Nährstoffe verbrauchen. Deshalb bei späterem Stillstand den aktuellen Boden prüfen, nicht nur den Ausgangszustand.
+
+Für Tests: `X Y Z` unten durch die **Koordinaten des Ackerblocks unter den Sticks** ersetzen, nicht durch Spieler- oder Pflanzenkoordinaten. Alle Befehle gelten in der aktuellen Dimension. **Nicht unverändert mit den Platzhaltern einfügen.**
+
+```text
+/cropgenetics soil show X Y Z
+```
+
+Der Lesebefehl zeigt die wirklichen Bodenwerte. Die folgenden Befehle verändern den Bodenwert und sind ausschließlich eine optionale, ausdrückliche Testvorbereitung:
+
+```text
+# Reis
+/cropgenetics soil set X Y Z watery slightly_acidic high
+# Blaubeeren oder Erdbeeren
+/cropgenetics soil set X Y Z damp slightly_acidic high
+# Zurück zum jeweiligen Datapack-Profil, gespeicherten Override entfernen
+/cropgenetics soil clear X Y Z
+```
+
+Die Kommentare mit `#` sind Erklärungen, keine Chatbefehle. `clear` stellt das Profil aus dem aktuell geladenen Datapack her; ein absichtlich angepasster vorheriger Bodenwert wird dadurch nicht rekonstruiert. Diese Anleitung hat keine Befehle in der Welt ausgeführt.
+
+Alle 37 expliziten Arten verlangen Ackerboden und leicht saure Werte. „Mindestens“ heißt, dass auch höhere Kategorien zulässig sind. Höhere Robustheit kann die konfigurierte Toleranz erweitern. Saisonregeln greifen nur mit einem aktiven Saisonanbieter. Die Tabelle beschreibt die Sollwerte der eingebauten Regeln; JEI und die aktuelle Welt haben bei Datapack-Änderungen Vorrang.
+
+| Pflanze | Licht | Feuchtigkeit | Nährstoffe | Saison mit Saisonanbieter |
+| --- | --- | --- | --- | --- |
+| asparagus | 10–15 | nass | mindestens hoch | Frühling |
+| barley | 10–15 | nass | mindestens hoch | Frühling, Sommer |
+| bean | 10–15 | nass | mindestens hoch | Frühling, Sommer |
+| blueberry | 10–15 | feucht | mindestens mittel | Sommer |
+| broccoli | 10–15 | nass | mindestens hoch | Frühling |
+| brusselsprout | 10–15 | nass | mindestens hoch | Frühling |
+| cabbage | 10–15 | nass | mindestens hoch | Frühling |
+| cantaloupe | 10–15 | nass | mindestens hoch | Sommer |
+| cauliflower | 10–15 | nass | mindestens hoch | Frühling |
+| celery | 10–15 | nass | mindestens hoch | Frühling |
+| corn | 10–15 | nass | mindestens hoch | Sommer, Herbst |
+| cotton | 10–15 | nass | mindestens hoch | Sommer |
+| flax | 10–15 | nass | mindestens hoch | Frühling |
+| garlic | 10–15 | nass | mindestens hoch | Frühling |
+| ginger | 10–15 | nass | mindestens hoch | Sommer, Herbst |
+| grape | 10–15 | nass | mindestens hoch | Sommer, Herbst |
+| jute | 10–15 | nass | mindestens hoch | Sommer |
+| kale | 10–15 | nass | mindestens hoch | Frühling |
+| kenaf | 10–15 | nass | mindestens hoch | Sommer |
+| kiwi | 10–15 | nass | mindestens hoch | Sommer |
+| leek | 10–15 | nass | mindestens hoch | Frühling |
+| lettuce | 10–15 | nass | mindestens hoch | Frühling, Herbst |
+| mustardseeds | 10–15 | nass | mindestens hoch | Sommer |
+| oats | 10–15 | nass | mindestens hoch | Frühling, Herbst |
+| okra | 10–15 | nass | mindestens hoch | Sommer |
+| onion | 10–15 | nass | mindestens hoch | Frühling, Sommer, Herbst |
+| peanut | 10–15 | nass | mindestens hoch | Sommer |
+| peas | 10–15 | nass | mindestens hoch | Frühling, Sommer, Herbst |
+| radish | 10–15 | nass | mindestens hoch | Sommer |
+| rice | 10–15 | mindestens sehr nass | mindestens mittel | Sommer |
+| rye | 10–15 | nass | mindestens hoch | Herbst |
+| scallion | 10–15 | nass | mindestens hoch | Frühling |
+| soybean | 10–15 | nass | mindestens hoch | Sommer |
+| strawberry | 10–15 | feucht | mindestens mittel | Frühling |
+| sweetpotato | 10–15 | nass | mindestens hoch | Frühling, Sommer, Herbst |
+| taro | 10–15 | nass | mindestens hoch | Sommer |
+| tomato | 10–15 | nass | mindestens hoch | Sommer |

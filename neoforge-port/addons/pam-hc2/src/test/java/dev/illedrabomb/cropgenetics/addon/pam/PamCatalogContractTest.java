@@ -161,6 +161,30 @@ class PamCatalogContractTest {
         registry.replaceAll(plants, Map.of(), report);
         assertEquals(1, PamDataCommands.explicitPamPlantsLoaded(registry.snapshot()));
     }
+
+    @Test void diagnosticsIncludeCoreSuspensionAndAtomicDiscoveryFailure() {
+        for (var status : List.of(CropReloadReport.Status.WARNING, CropReloadReport.Status.INVALID)) {
+            var report = new CropReloadReport(List.of(new CropReloadReport.Entry(
+                    CropReloadReport.Kind.PLANT, ResourceLocation.parse("cropgenetics:auto_addons/cropgenetics_pam"),
+                    "", status, "core rejected discovery before addon diagnostics")));
+            var registry = new AgriPlantsRegistry();
+            registry.replaceAll(Map.of(), Map.of(), report);
+            assertTrue(PamDataCommands.discoverySuspended(registry.snapshot()), status.toString());
+        }
+        for (String source : List.of("cropgenetics:auto_addons/other_addon",
+                "othermod:auto_addons/cropgenetics_pam")) {
+            var registry = new AgriPlantsRegistry();
+            registry.replaceAll(Map.of(), Map.of(), new CropReloadReport(List.of(new CropReloadReport.Entry(
+                    CropReloadReport.Kind.PLANT, ResourceLocation.parse(source), "", CropReloadReport.Status.INVALID, ""))));
+            assertFalse(PamDataCommands.discoverySuspended(registry.snapshot()), source);
+        }
+        var registry = new AgriPlantsRegistry();
+        registry.replaceAll(Map.of(), Map.of(), new CropReloadReport(List.of(new CropReloadReport.Entry(
+                CropReloadReport.Kind.PLANT, ResourceLocation.parse("cropgenetics:cropgenetics/pam_auto_discovery.json"),
+                "", CropReloadReport.Status.INVALID, ""))));
+        assertTrue(PamDataCommands.discoverySuspended(registry.snapshot()));
+        assertFalse(PamDataCommands.discoverySuspended(new AgriPlantsRegistry().snapshot()));
+    }
     private static JsonObject read(ZipFile jar, String path) throws Exception {
         var entry = Objects.requireNonNull(jar.getEntry(path), path);
         try (var stream = jar.getInputStream(entry)) {

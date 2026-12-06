@@ -27,7 +27,7 @@ public final class PamDataCommands {
         tell(source, "  Configured pairs missing registered items: " + stats.missingItems());
         tell(source, "  Other auto diagnostics: " + stats.otherWarnings());
         tell(source, "  Auto-discovery suspended by invalid data/config: "
-                + (stats.suspended() ? "yes" : "no"));
+                + (discoverySuspended(snapshot) ? "yes" : "no"));
         tell(source, "  Total active species (all mods): " + snapshot.plants().size());
         tell(source, "Details: /cropgenetics data errors [page] or all [page].");
         return stats.discovered();
@@ -41,6 +41,19 @@ public final class PamDataCommands {
                         && (entry.status() == CropReloadReport.Status.LOADED
                             || entry.status() == CropReloadReport.Status.WARNING))
                 .map(CropReloadReport.Entry::plantId).distinct().count();
+    }
+
+    static boolean discoverySuspended(AgriPlantsRegistry.Snapshot snapshot) {
+        if (snapshot.report().autoDiscoveryStats(
+                "auto_pam/", "cropgenetics/pam_auto_discovery.json").suspended()) return true;
+        // The core can reject the addon BEFORE invoking its discovery method.
+        // These diagnostics belong to the core boundary, not auto_pam/.
+        return snapshot.report().entries().stream().anyMatch(entry ->
+                entry.kind() == CropReloadReport.Kind.PLANT
+                        && entry.source().getNamespace().equals("cropgenetics")
+                        && entry.source().getPath().equals("auto_addons/" + PamAddonMod.MOD_ID)
+                        && (entry.status() == CropReloadReport.Status.WARNING
+                            || entry.status() == CropReloadReport.Status.INVALID));
     }
 
     private static boolean notLoaded(AgriPlantsRegistry.Snapshot snapshot) {

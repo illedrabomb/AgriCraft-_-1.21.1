@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.illedrabomb.cropgenetics.addon.pam.PamCoreContractTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T21:22:02.185Z" hostname="DESKTOP-WORKSTA" time="0.038">
+  <properties/>
+  <testcase name="pamHarvestUsesSharedMultiplierAndOneStackPerProductLimit()" classname="dev.illedrabomb.cropgenetics.addon.pam.PamCoreContractTest" time="0.017"/>
+  <testcase name="pamSpeciesCannotBypassNewSpeciesAndMixedParentGeneCaps()" classname="dev.illedrabomb.cropgenetics.addon.pam.PamCoreContractTest" time="0.013"/>
+  <testcase name="beanAndAgaveSeedsAreMappedAndAnalyzedWithoutChangingSourceStacks()" classname="dev.illedrabomb.cropgenetics.addon.pam.PamCoreContractTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
