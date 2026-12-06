@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-06",
+  "baseCommit": "74f1dd4da2fbce584041f6d8331eb4b9d74638ce",
+  "version": "0.2.15-alpha",
+  "command": "Gradle 9.2.1 / Java 21, --no-daemon :jar",
+  "buildResult": "BUILD SUCCESSFUL",
+  "tests": "No repeat test run for metadata-only version bump; prior 230/230 result applies to byte-identical runtime classes/resources",
+  "changedJarEntries": [
+    "META-INF/neoforge.mods.toml"
+  ],
+  "identicalClassCount": 156,
+  "artifact": {
+    "file": "neoforge-port\\build\\libs\\cropgenetics-0.2.15-alpha.jar",
+    "stagedFile": "D:\\local-agent\\minecraft\\v1-fixes-0.2.15-alpha-2026-12-06\\cropgenetics-0.2.15-alpha.jar",
+    "sha256": "1dfe2a1408a3286afa84dec37601c654853fa752e1efdd23eb9ee2ca225e0342",
+    "bytes": 406043
+  },
+  "installation": "NOT_INSTALLED; server Java process and bridge listener active"
+}
