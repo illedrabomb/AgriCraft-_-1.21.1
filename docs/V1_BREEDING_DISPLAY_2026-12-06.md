@@ -89,10 +89,14 @@ Bereitliegende JAR:
 Eingebettete Version und Dateiname **0.2.16-alpha**, SHA-256
 `66211cbff5a2c5cbb4230b85790158050c81d96f2f7dd6897f4dcca7e108c188`.
 Versionsguard gegenüber beiden installierten 0.2.15-JARs: **UPGRADE**.
-Nur geprüft und bereitgelegt, nicht installiert: Der Testserver hört weiterhin
-auf Port 25565. Zum Austausch müssen Server und Minecraft-Client regulär beendet
-und danach beide Seiten gemeinsam aktualisiert werden. Vor Zieländerungen den
-Guard und die tatsächlichen Prozess-/Dateizustände erneut prüfen.
+Beim Build zunächst nur bereitgelegt, da der Testserver noch lief.
+**Nach Nutzerbestätigung installiert:** Beide Instanzen beendet vorgefunden,
+Versionsguard erneut erfolgreich, alte 0.2.15-JARs außerhalb der Modordner
+gesichert und in den Modordnern mit `.disabled-v0216` stillgelegt. Auf beiden
+Seiten genau eine aktive 0.2.16-JAR und den oben genannten Hash unabhängig
+bestätigt. Tester-Bericht: `docs/DEPLOYMENT_0_2_16_2026_12_06.json`, VERIFIED.
+Der frühere Buildbericht mit `installed: false` bleibt als historischer
+Vorbereitungsnachweis unverändert. Neustart/Spielnachtest steht noch aus.
 
 [Zwei kurze Nachtests v1.8](test-tracker/CropGenetics-Zuchtanzeigen-Nachtest-2026-12-06-v1.8.json).
 Bestehende v1.7-Ergebnisse nicht löschen oder pauschal wiederholen. Keine neuen

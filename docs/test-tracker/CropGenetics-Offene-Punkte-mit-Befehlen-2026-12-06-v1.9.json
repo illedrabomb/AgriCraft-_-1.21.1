@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-offene-punkte-20261206-v1.9",
+  "title": "Crop Genetics 0.2.16-alpha – nur offene Punkte, mit Kopierbefehlen",
+  "description": "10 Einträge: 3 direkt prüfbare Fälle, 3 noch offene Spezial-/Messfälle, 2 optionale Zusatzmods und 2 noch nicht implementierte Wünsche. Alle anderen bestandenen Tests entfallen. Deine erfolgreiche Zucht (10/10/10 + 10/10/10 → Kind 4/4/4) ist als Beobachtung übernommen; nicht erneut durchführen. Vor dem Import bisherigen Lauf als ZIP sichern, dann Tests laden. Werte sind Wachstum/Ertrag/Robustheit, keine Koordinaten. Alle Befehle im eigenen Minecraft-Chat nach dem Beitritt eingeben, mit Operatorrechten; nicht in die Serverkonsole. Nur beschriftete Leseoperationen verändern nichts. Testsamen-/give-Befehle erzeugen Gegenstände und sind optional. Befehle für noch fehlende Sondervorbereitungen werden nicht erfunden. Fehlt Vorbereitung, Blockiert wählen; teilweise geprüfte Fälle genau kommentieren. Es werden keine neuen Ergebnisse vorgegeben.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.16-alpha"
+  },
+  "tests": [
+    {
+      "id": "GE-13",
+      "category": "1 · Jetzt prüfen",
+      "title": "Warum passen die beiden Karottensamen nicht zusammen?",
+      "summary": "Zuerst das vorhandene fehlerhafte Paar eindeutig vergleichen. Danach ein frisches Vergleichspaar testen.",
+      "steps": [
+        "Client und Server mit 0.2.16-alpha starten und verbinden. Teste in deiner Testwelt mit Betreiberrechten für die Lesebefehle. Die Stapelkorrektur wurde in dieser Version nicht erneut geändert; hier suchen wir die konkrete Ursache.",
+        "Lege die beiden schon vorhandenen, nicht zusammenpassenden Samen getrennt auf den ersten und zweiten Platz der Schnellleiste. A ist die analysierte normale Karotte, B der bereits vorhandene analysierte Karottensamen. Nicht umbenennen: Ein eigener Name wäre selbst eine zusätzliche Eigenschaft.",
+        "Benutze unten Samen A im ersten Hotbarplatz lesen und Samen B im zweiten Hotbarplatz lesen. Sichere beide vollständigen Ausgaben als Text oder Bild im Kommentar. ERWARTET: Beide Gegenstände sind getrennt und eindeutig dokumentiert. Die Lesebefehle verändern nichts.",
+        "Vergleiche id und alle Angaben unter components. Wichtig sind Pflanzenart, die drei Werte, analyzed, original_seed und zusätzliche Eigenschaften wie eigener Name. count und Slot dürfen verschieden sein und verhindern allein kein Stapeln. Die Reihenfolge der Datenfelder ist egal. Gleiche Werte allein reichen nicht aus.",
+        "Ziehe A auf B. ERWARTET: Vollständig gleiche Gegenstände bilden einen gemeinsamen Stapel mit gleicher Gesamtzahl. Unterschiedliche Gegenstände bleiben getrennt. Beobachtung und beide Datenausgaben festhalten; nicht versuchen, Unterschiede mit Löschbefehlen zu beseitigen.",
+        "Frische Vergleichsprobe: Hole zwei normale Karotten mit dem optionalen Befehl unten oder aus dem Kreativmenü. Analysiere jede einzeln. Erzeuge außerdem einmal den genetischen Karottensamen 1/1/1 mit dem Testsamen-Befehl und analysiere auch ihn.",
+        "Vergleiche und kombiniere die drei frischen Samen in Inventar und Saatgutkiste. ERWARTET: Gleiche analysierte Karottensamen 1/1/1 lassen sich stapeln; die Summe bleibt 3. Wenn nicht, sichere auch hier die vollständigen Daten. Ein eigener Einzelsamenplatz im Analysator ist noch keine Stapelverarbeitung.",
+        "Optional kannst du den gehaltenen Samen einzeln mit den Befehlen für Genwerte, Analyse und Herkunft lesen. Zum vollständigen Vergleich immer auch A/B vollständig sichern. F3+H blendet zusätzlich die Gegenstands-ID im Tooltip ein, zeigt aber nicht alle Eigenschaften."
+      ],
+      "expected": "Vollständig gleiche Samen stapeln ohne Mengenverlust. Bei getrennten Samen sind beide vollständigen Itemdaten dokumentiert, sodass der genaue Unterschied nachvollziehbar wird. Unterschiedliche Eigenschaften werden nicht entfernt.",
+      "commands": [
+        {
+          "label": "Samen A im ersten Hotbarplatz lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Lege A in den ersten Platz der Schnellleiste. Minecraft zählt diesen Platz intern als Slot 0. Der ausgewählte Platz ist egal.",
+          "text": "/data get entity @s Inventory[{Slot:0b}]"
+        },
+        {
+          "label": "Samen B im zweiten Hotbarplatz lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Lege B in den zweiten Platz der Schnellleiste. Minecraft zählt diesen Platz intern als Slot 1.",
+          "text": "/data get entity @s Inventory[{Slot:1b}]"
+        },
+        {
+          "label": "A oder B vollständig lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zuerst Samen A in der rechten Haupthand halten und Ausgabe sichern. Danach B auswählen, denselben Befehl ausführen und Ausgabe sichern. Nicht in der Serverkonsole ausführen: @s muss dein Spieler sein.",
+          "text": "/data get entity @s SelectedItem"
+        },
+        {
+          "label": "Genwerte des gehaltenen Samens",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Art und Wachstum/Ertrag/Robustheit, sofern der Gegenstand diese Angaben besitzt. Fehlender Eintrag bedeutet nicht automatisch kaputt; unanalysierte normale Saat hat noch keine Genangaben.",
+          "text": "/data get entity @s SelectedItem.components.\"cropgenetics:genome\""
+        },
+        {
+          "label": "Analysezustand des gehaltenen Samens",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. 1b bedeutet analysiert. Fehlender Eintrag oder 0b ist nicht analysiert; die vollständigen Itemeigenschaften trotzdem vergleichen.",
+          "text": "/data get entity @s SelectedItem.components.\"cropgenetics:analyzed\""
+        },
+        {
+          "label": "Ursprüngliche Saat des gehaltenen Samens",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Eine fehlende Herkunft bei einem älteren Samen kann ein Unterschied zwischen ansonsten ähnlich aussehenden Samen sein.",
+          "text": "/data get entity @s SelectedItem.components.\"cropgenetics:original_seed\""
+        },
+        {
+          "label": "Gesamtes Spielerinventar lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Längere Ausgabe mit allen Stacks. Für den direkten Vergleich sind die beiden Einzelausgaben unten übersichtlicher.",
+          "text": "/data get entity @s Inventory"
+        },
+        {
+          "label": "Zwei normale Karotten geben",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "ERZEUGT zwei normale Karotten. Nur für die frische Vergleichsprobe, nicht als Ersatz für das bereits fehlerhafte Samenpaar.",
+          "text": "/give @s minecraft:carrot 2"
+        },
+        {
+          "label": "Einen genetischen Karottensamen 1/1/1 geben",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "ERZEUGT einen unanalysierten Testsamen mit genau diesen Werten, falls die Art aktiv und ein Inventarplatz frei ist. Einmal pro benötigtem Samen ausführen; ersetzt kein Zuchtergebnis.",
+          "text": "/cropgenetics testseed minecraft:carrot_plant 1 1 1"
+        }
+      ]
+    },
+    {
+      "id": "UI-08-CHILD",
+      "category": "1 · Jetzt prüfen",
+      "title": "Die analysierte Kindart reicht, um ihr Rezept im Buch zu sehen",
+      "summary": "Du entdeckst nur die Karotte und siehst trotzdem Weizen + Kartoffel → Karotte.",
+      "steps": [
+        "Regelwechsel- und Serverwechselteile nur mit vorbereiteter Testkopie prüfen. Die Kopierbefehle lesen Daten oder erzeugen ausdrücklich beschriftete Testgegenstände; sie schalten kein Testpaket automatisch ein.",
+        "Du brauchst ein neues, leeres Saatgut-Journal, einen Samenanalysator und eine normale Karotte. Verwende die normalen mitgelieferten Pflanzenregeln. Andere Pflanzen vorher nicht mit diesem Buch analysieren.",
+        "Lege das neue Buch und die Karotte in den Analysator. Nimm das Buch heraus und öffne es. ERWARTET: Die Karotte steht unter den entdeckten Pflanzen.",
+        "Öffne den Karotteneintrag und die bekannten Zuchtkombinationen. ERWARTET: Weizen + Kartoffel → Karotte ist vollständig zu sehen, obwohl Weizen und Kartoffel nicht mit diesem Buch entdeckt wurden.",
+        "Öffne ein anderes noch leeres Buch. ERWARTET: Es kennt keine entdeckten Pflanzen und verrät im Buch noch keine entsprechenden Rezepte. Die Eltern des ersten Buchs werden durch das Rezept nicht automatisch als entdeckt eingetragen.",
+        "Mit vorbereitetem Test-Regelwechsel: Lass das Karottenrezept ausschalten und die Regeln neu laden, während das erste Buch im Analysator liegt. ERWARTET: Der Zuchthinweis verschwindet, die Karottenentdeckung bleibt erhalten. Nach Wiederherstellung kommt der Hinweis zurück. Ohne vorbereiteten Regelwechsel nur diesen Teil Blockiert nennen."
+      ],
+      "expected": "Ein entdecktes Kind zeigt sein aktives Rezept mit beiden Eltern. Unentdeckte Kinder und entfernte Rezepte stehen nicht als bekannte Buchrezepte darin. Entdeckungen bleiben erhalten.",
+      "commands": [
+        {
+          "label": "Aktive Pflanzenregeln überblicken",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Zahlen zum aktiven Pflanzenkatalog, keine komplette Rezeptliste und keine Laufzeit-Modversion.",
+          "text": "/cropgenetics data summary"
+        },
+        {
+          "label": "Fehler beim Laden der Pflanzenregeln",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt gemeldete Ladefehler der aktiven Datenpakete.",
+          "text": "/cropgenetics data errors"
+        },
+        {
+          "label": "Ein neues leeres Journal geben",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "ERZEUGT ein neues Buch. Vorhandenes erforschtes Buch behalten; nicht überschreiben.",
+          "text": "/give @s cropgenetics:seed_journal 1"
+        },
+        {
+          "label": "Eine normale Karotte geben",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "ERZEUGT eine normale Karotte für die Entdeckung der Kindart.",
+          "text": "/give @s minecraft:carrot 1"
+        }
+      ]
+    },
+    {
+      "id": "UI-11-BREED",
+      "category": "1 · Jetzt prüfen",
+      "title": "JEI zeigt Zuchtrezepte mit verständlicher Aufbauanleitung",
+      "summary": "Die Rezeptanzeige funktioniert auch mit leerem Buch oder ganz ohne Buch.",
+      "steps": [
+        "Regelwechsel- und Serverwechselteile nur mit vorbereiteter Testkopie prüfen. Die Kopierbefehle lesen Daten oder erzeugen ausdrücklich beschriftete Testgegenstände; sie schalten kein Testpaket automatisch ein.",
+        "Du brauchst JEI im Minecraft-Client und einen Testserver mit denselben neuen Moddateien. Ein Journal brauchst du hierfür nicht.",
+        "Suche die normale Karotte in JEI und öffne mit R ihre Rezepte, beziehungsweise deiner umbelegten Rezepttaste. Wähle Pflanzen züchten. ERWARTET: Zwei Elternplätze Weizen und Kartoffel, ein Ergebnisplatz Karotte und Plus/Pfeil sind zu sehen.",
+        "Prüfe auch die Verwendungen der Weizensamen und Kartoffeln, normalerweise mit U. ERWARTET: Dasselbe Zuchtrezept ist über die Eltern auffindbar. Normale und genetische Samen verweisen auf passende Arten.",
+        "Lies den Text und scrolle nach unten. ERWARTET: Er erklärt reife Eltern direkt gegenüber, einfache Elternstäbe, leere doppelte Stäbe in der Mitte, geeigneten Standort, zufälliges Warten und die 4er-Grenze neuer Arten. Die 75 % der Standardregel werden nicht als Garantie pro Klick oder Sekunde erklärt.",
+        "Stelle auf Englisch und prüfe dieselbe Seite. ERWARTET: Eltern, Kind und Anleitung bleiben verständlich, keine fehlenden Übersetzungen. Danach Sprache zurückstellen.",
+        "Mit vorbereiteten Regeln: Lass das Rezept am Testserver entfernen und Regeln neu laden, ohne Minecraft zu schließen. ERWARTET: Das alte Rezept ist nicht mehr als aktuell sichtbar. Nach Wiederherstellung erscheint es genau einmal. Nach Abmelden dürfen Regeln des alten Servers nicht als gültig gelten. Fehlt diese Vorbereitung, diesen Teil als Blockiert notieren."
+      ],
+      "expected": "Alle aktiven Server-Zuchtrezepte sind unabhängig vom Journal sichtbar und über Eltern und Ergebnis erreichbar. Anleitung und DE/EN stimmen. Entfernte oder fremde Regeln bleiben nicht als aktuell stehen.",
+      "commands": [
+        {
+          "label": "Aktive Pflanzenregeln überblicken",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Zahlen zum aktiven Pflanzenkatalog, keine komplette Rezeptliste und keine Laufzeit-Modversion.",
+          "text": "/cropgenetics data summary"
+        },
+        {
+          "label": "Fehler beim Laden der Pflanzenregeln",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt gemeldete Ladefehler der aktiven Datenpakete.",
+          "text": "/cropgenetics data errors"
+        }
+      ]
+    },
+    {
+      "id": "GE-12c",
+      "title": "Eine neue Art entsteht nicht an ungeeignetem Standort",
+      "summary": "Die dritte Art würde am Testort mehr Robustheit brauchen, als ein neuer Nachkomme haben darf.",
+      "steps": [
+        "Dein erfolgreiches Kind 4/4/4 aus zwei Eltern 10/10/10 nicht erneut erzeugen. Hier geht es nur um den Sonderstandort, an dem die neue Art mit Robustheit 4 nicht wachsen darf. Dafür fehlt weiterhin die gezielte Vorbereitung.",
+        "VORBEREITUNG NÖTIG: Eine dritte Art C, die am markierten Ort Robustheit über 4 braucht, sowie hohe Elternwerte. Die Testhilfe muss die Standortgrenze und einen tatsächlich stattgefundenen Zuchtversuch bestätigen. Die vorbereitete Testkopie muss markierte Teststellen und eine kurze Bedienanleitung enthalten. Fehlt das, wähle Blockiert und schreibe, was fehlt. Du musst dafür keine Dateien selbst bearbeiten.",
+        "Grundaufbau: In die markierte Mitte kommen leere doppelte Stäbe. Die vorgesehenen reifen Eltern stehen direkt daneben auf gleicher Höhe in einfachen Stäben. Alte Drops einsammeln; die Testhilfe bestätigt Art und Werte der Eltern.",
+        "Beobachte den vorbereiteten Versuch und analysiere vorhandenen Nachwuchs. ERWARTET: Kein Kind der ungeeigneten Art C. Ein Kind einer dort zulässigen Elternart ist kein Fehler.",
+        "Nur kein Kind zu sehen reicht nicht zum Bestehen. Die Testhilfe muss bestätigen, dass der ungeeignete Nachwuchs tatsächlich geprüft und abgelehnt wurde.",
+        "Notiere für jedes entstandene Kind die Art und die drei nach Analyse sichtbaren Werte. Wenn innerhalb von zunächst fünf Minuten kein Kind entsteht, bleibt der Versuch offen. Bei Prüfungen einer Ablehnung muss die Testhilfe einen tatsächlichen Zuchtversuch bestätigen; bloße Wartezeit ist kein Nachweis.",
+        "Lass die Testhilfe anschließend die ursprünglichen Einstellungen wiederherstellen und bestätigen. Schreibe auf, was du tatsächlich gesehen hast. Ein sichtbares Ergebnis allein bestätigt keine unsichtbaren Daten; die zugehörige technische Kontrolle muss zusätzlich vorliegen."
+      ],
+      "expected": "Die ungeeignete dritte Art entsteht dort nicht. Eine passende Elternart als Nachwuchs ist erlaubt.",
+      "category": "2 · Noch fehlende Vorbereitung oder Messung",
+      "commands": [
+        {
+          "label": "Aktive Pflanzenregeln überblicken",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Zahlen zum aktiven Pflanzenkatalog, keine komplette Rezeptliste und keine Laufzeit-Modversion.",
+          "text": "/cropgenetics data summary"
+        },
+        {
+          "label": "Fehler beim Laden der Pflanzenregeln",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt gemeldete Ladefehler der aktiven Datenpakete.",
+          "text": "/cropgenetics data errors"
+        },
+        {
+          "label": "Werte einer gepflanzten Pflanze lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. In F3 den anvisierten BLOCK ablesen, nicht die Spielerposition. Die drei Eingabefelder ausfüllen. Die Ausgabe nennt Art, Wachstum, Ertrag und Robustheit.",
+          "text": "/cropgenetics data genome {x} {y} {z}",
+          "params": [
+            {
+              "name": "x",
+              "label": "X des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "y",
+              "label": "Y des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "z",
+              "label": "Z des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            }
+          ]
+        },
+        {
+          "label": "Vollständige Daten des Pflanzenblocks",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Für unsichtbare Sonderzustände; nur die tatsächlichen Koordinaten der markierten Pflanze verwenden.",
+          "text": "/data get block {x} {y} {z}",
+          "params": [
+            {
+              "name": "x",
+              "label": "X des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "y",
+              "label": "Y des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "z",
+              "label": "Z des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BAL-02",
+      "title": "Fremde starke Pflanzen umgehen die Zuchtgrenzen nicht",
+      "summary": "Du fasst passende Zuchtproben zusammen: eigene Art verbessern und eine neue dritte Art erzeugen.",
+      "steps": [
+        "Deine Beobachtung aus GE-12f bleibt erhalten: Kartoffel 5/5/5, Karotte teils 5/7/5. Nicht diese Probe wiederholen. Hier fehlen nur noch die übrigen dokumentierten Kindarten-/Elternwertvergleiche. Testsamen-Befehle erzeugen nur Samen; sie richten kein Rezept für eine neue dritte Art ein.",
+        "VORBEREITUNG NÖTIG: Gültige Regeln für zwei Elternarten und eine dritte Kindart in einer Testkopie. Kartoffel + Karotte → Kürbis ist kein vorausgesetztes Standardrezept. Vorhandene passende Ergebnisse aus GE-12a, GE-12b und GE-12f dürfen verwendet werden. Die vorbereitete Testkopie muss markierte Teststellen und eine kurze Bedienanleitung enthalten. Fehlt das, wähle Blockiert und schreibe, was fehlt. Du musst dafür keine Dateien selbst bearbeiten.",
+        "Vergleiche zuerst Kinder aus Art A mit 10/10/10 und Art B mit 1/1/1, danach mit B-Eltern 5/5/5. Notiere immer auch die Art des Kindes. ERWARTET: B-Kinder höchstens 5 pro Wert; die hohe fremde Art A hebt die Grenze nicht an.",
+        "Vergleiche einen Fall mit bereits höherem eigenen Elternwert der Kindart. ERWARTET: Dieser eigene Wert darf erhalten bleiben. Neue dritte Arten bleiben dagegen bei höchstens 4 je Wert; niedrigere Werte sind erlaubt.",
+        "Übernimm passende Belege statt dieselben Kreuzungen nochmals zu starten. Nur tatsächlich entstandene und analysierte Kindarten bewerten; fehlende Zweige offenlassen.",
+        "Lass die Testhilfe anschließend die ursprünglichen Einstellungen wiederherstellen und bestätigen. Schreibe auf, was du tatsächlich gesehen hast. Ein sichtbares Ergebnis allein bestätigt keine unsichtbaren Daten; die zugehörige technische Kontrolle muss zusätzlich vorliegen."
+      ],
+      "expected": "Bei gemischten Arten gilt pro Wert höchstens 5 oder ein bereits höherer eigener Elternwert der Kindart. Eine ganz neue dritte Art hat höchstens 4 pro Wert.",
+      "category": "2 · Noch fehlende Vorbereitung oder Messung",
+      "commands": [
+        {
+          "label": "Aktive Pflanzenregeln überblicken",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Zahlen zum aktiven Pflanzenkatalog, keine komplette Rezeptliste und keine Laufzeit-Modversion.",
+          "text": "/cropgenetics data summary"
+        },
+        {
+          "label": "Fehler beim Laden der Pflanzenregeln",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt gemeldete Ladefehler der aktiven Datenpakete.",
+          "text": "/cropgenetics data errors"
+        },
+        {
+          "label": "Werte einer gepflanzten Pflanze lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. In F3 den anvisierten BLOCK ablesen, nicht die Spielerposition. Die drei Eingabefelder ausfüllen. Die Ausgabe nennt Art, Wachstum, Ertrag und Robustheit.",
+          "text": "/cropgenetics data genome {x} {y} {z}",
+          "params": [
+            {
+              "name": "x",
+              "label": "X des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "y",
+              "label": "Y des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "z",
+              "label": "Z des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            }
+          ]
+        },
+        {
+          "label": "Vollständige Daten des Pflanzenblocks",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Für unsichtbare Sonderzustände; nur die tatsächlichen Koordinaten der markierten Pflanze verwenden.",
+          "text": "/data get block {x} {y} {z}",
+          "params": [
+            {
+              "name": "x",
+              "label": "X des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "y",
+              "label": "Y des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "z",
+              "label": "Z des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            }
+          ]
+        },
+        {
+          "label": "Karotten-Elternsamen 10/10/10 geben",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "ERZEUGT einen unanalysierten Testsamen mit genau diesen Werten, falls die Art aktiv und ein Inventarplatz frei ist. Einmal pro benötigtem Samen ausführen; ersetzt kein Zuchtergebnis.",
+          "text": "/cropgenetics testseed minecraft:carrot_plant 10 10 10"
+        },
+        {
+          "label": "Kartoffel-Elternsamen 5/5/5 geben",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "ERZEUGT einen unanalysierten Testsamen mit genau diesen Werten, falls die Art aktiv und ein Inventarplatz frei ist. Einmal pro benötigtem Samen ausführen; ersetzt kein Zuchtergebnis.",
+          "text": "/cropgenetics testseed minecraft:potato_plant 5 5 5"
+        }
+      ]
+    },
+    {
+      "id": "BAL-01",
+      "title": "Wie viele gezüchtete Kinder braucht eine perfekte Pflanze?",
+      "summary": "Du zählst echte Zuchtkinder bis 10/10/10. Das ist eine längere Zuchtmessung, keine Erntemengenprobe.",
+      "steps": [
+        "Noch offen laut letztem Export. Der Befehl erzeugt je einen Start-Samen; für vier Eltern viermal verwenden und danach analysieren. Während der eigentlichen Zucht keine künstlich verbesserten Samen einsetzen. Keine erneute Kürbis-/Karottenerntemessung nötig.",
+        "Du brauchst: vier reife Eltern gleicher Art mit 1/1/1 direkt um leere doppelte Stäbe und die normalen Zuchteinstellungen. Keine künstlich verbesserten Samen während des Laufs verwenden.",
+        "Analysiere jedes entstandene Kind und schreibe fortlaufende Nummer sowie seine drei Werte auf. Zähle nur tatsächlich entstandene Kinder, keine Minuten oder leeren Versuche.",
+        "Verwende bessere Kinder als nächste Eltern. Lege vorher fest, was besser heißt, zum Beispiel höhere Summe der drei Werte und bei Gleichstand zuerst Wachstum, dann Ertrag, dann Robustheit. Behalte dieselbe Auswahlregel bei und lass die neuen Eltern reif werden.",
+        "ERWARTET: Ein erreichter perfekter Nachkomme zeigt 10/10/10. Beende den Lauf beim ersten Kind 10/10/10 und notiere die Anzahl aller bis dahin entstandenen Kinder. Neue unabhängige Läufe beginnen wieder mit vier Eltern 1/1/1.",
+        "Für eine belastbare Bewertung müssen Anzahl der Läufe und Entscheidungsgrenze vorher feststehen. Solange das fehlt, notiere nur Laufzahlen, Mittelwert, kleinsten/größten Wert und abgebrochene Läufe; den statistischen Abschluss offenlassen. Eine Computersimulation ist kein im Spiel bestandener Test."
+      ],
+      "expected": "Alle Kinder und Elternwechsel sind nachvollziehbar erfasst. Das Ziel ist im Durchschnitt höchstens 70 Kinder; ein einzelner glücklicher Lauf beweist diesen Durchschnitt nicht.",
+      "category": "2 · Noch fehlende Vorbereitung oder Messung",
+      "commands": [
+        {
+          "label": "Aktive Pflanzenregeln überblicken",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Zahlen zum aktiven Pflanzenkatalog, keine komplette Rezeptliste und keine Laufzeit-Modversion.",
+          "text": "/cropgenetics data summary"
+        },
+        {
+          "label": "Fehler beim Laden der Pflanzenregeln",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt gemeldete Ladefehler der aktiven Datenpakete.",
+          "text": "/cropgenetics data errors"
+        },
+        {
+          "label": "Werte einer gepflanzten Pflanze lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. In F3 den anvisierten BLOCK ablesen, nicht die Spielerposition. Die drei Eingabefelder ausfüllen. Die Ausgabe nennt Art, Wachstum, Ertrag und Robustheit.",
+          "text": "/cropgenetics data genome {x} {y} {z}",
+          "params": [
+            {
+              "name": "x",
+              "label": "X des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "y",
+              "label": "Y des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "z",
+              "label": "Z des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            }
+          ]
+        },
+        {
+          "label": "Vollständige Daten des Pflanzenblocks",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Für unsichtbare Sonderzustände; nur die tatsächlichen Koordinaten der markierten Pflanze verwenden.",
+          "text": "/data get block {x} {y} {z}",
+          "params": [
+            {
+              "name": "x",
+              "label": "X des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "y",
+              "label": "Y des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            },
+            {
+              "name": "z",
+              "label": "Z des Pflanzenblocks",
+              "placeholder": "Koordinate des anvisierten Blocks"
+            }
+          ]
+        },
+        {
+          "label": "Einen Start-Weizensamen 1/1/1 geben",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "ERZEUGT einen unanalysierten Testsamen mit genau diesen Werten, falls die Art aktiv und ein Inventarplatz frei ist. Einmal pro benötigtem Samen ausführen; ersetzt kein Zuchtergebnis.",
+          "text": "/cropgenetics testseed minecraft:wheat_plant 1 1 1"
+        }
+      ]
+    },
+    {
+      "id": "MOD-01",
+      "title": "Freiwillig: Pflanzen aus Pam’s HarvestCraft 2",
+      "summary": "Dieser Fall ist nur für die genannte Zusatzmod. Ohne passende Installation ist er blockiert und kein Fehler der Hauptmod.",
+      "steps": [
+        "VORBEREITUNG NÖTIG: Ein getrenntes Profil und eine Weltkopie mit kompatibler Pam’s HarvestCraft 2-Version für NeoForge 1.21.1. Die Testhilfe nennt die ausdrücklich unterstützten Samen und richtet nur diese eine Zusatzmod samt Pflichtbestandteilen ein. Die vorbereitete Testkopie muss markierte Teststellen und eine kurze Bedienanleitung enthalten. Fehlt das, wähle Blockiert und schreibe, was fehlt. Du musst dafür keine Dateien selbst bearbeiten.",
+        "Pflanze jeden bestätigten unterstützten Samen in einfache Stäbe auf passendem Boden. Lass die Werte 1/1/1 bestätigen, reife die Pflanze aus, ernte einmal mit rechts und baue sie danach ab. ERWARTET: Richtige Produkte und wieder ein analysierbarer Samen mit erhaltener Art und Werten.",
+        "Prüfe Journal-Eintrag, Zusammenlegen zweier gleicher Samen und Rückwandeln mit Papier. ERWARTET: Passende Zusatzmod-Saat als Ergebnis, Papier bleibt erhalten, kein Mengen- oder Werteverlust. Zusätzliche besondere Sameneigenschaften muss die Testhilfe gesondert vergleichen.",
+        "Lass speichern, Regeln neu laden und regulär neu starten. ERWARTET: Pflanzen, Samen und Werte bleiben erhalten. Entfernen der Erweiterung nur in einer zweiten gesicherten Weltkopie testen lassen; die normale Spielwelt dafür nicht verwenden.",
+        "Notiere je getesteter Pflanzenart die Zusatzmod-Version und das Ergebnis. Dass ein einzelner Samen funktioniert, bedeutet nicht, dass automatisch alle Gegenstände dieser Zusatzmod unterstützt sind.",
+        "Lass die Testhilfe anschließend die ursprünglichen Einstellungen wiederherstellen und bestätigen. Schreibe auf, was du tatsächlich gesehen hast. Ein sichtbares Ergebnis allein bestätigt keine unsichtbaren Daten; die zugehörige technische Kontrolle muss zusätzlich vorliegen."
+      ],
+      "expected": "Nur wirklich unterstützte Zusatzpflanzen funktionieren mit Pflanzen, Analyse, Ernte, Stapeln und Rückwandeln ohne Verlust. Die Hauptmod bleibt ohne Zusatzmod nutzbar.",
+      "category": "3 · Optionale Zusatzmods",
+      "commands": [
+        {
+          "label": "Aktive Pflanzenregeln überblicken",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Zahlen zum aktiven Pflanzenkatalog, keine komplette Rezeptliste und keine Laufzeit-Modversion.",
+          "text": "/cropgenetics data summary"
+        },
+        {
+          "label": "Fehler beim Laden der Pflanzenregeln",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt gemeldete Ladefehler der aktiven Datenpakete.",
+          "text": "/cropgenetics data errors"
+        }
+      ]
+    },
+    {
+      "id": "MOD-02",
+      "title": "Freiwillig: Farmer’s Delight und die Reis-Ausnahme",
+      "summary": "Dieser Fall ist nur für die genannte Zusatzmod. Ohne passende Installation ist er blockiert und kein Fehler der Hauptmod.",
+      "steps": [
+        "VORBEREITUNG NÖTIG: Ein getrenntes Profil und eine Weltkopie mit kompatibler Farmer’s Delight-Version für NeoForge 1.21.1. Die Testhilfe nennt die ausdrücklich unterstützten Samen und richtet nur diese eine Zusatzmod samt Pflichtbestandteilen ein. Die vorbereitete Testkopie muss markierte Teststellen und eine kurze Bedienanleitung enthalten. Fehlt das, wähle Blockiert und schreibe, was fehlt. Du musst dafür keine Dateien selbst bearbeiten.",
+        "Pflanze jeden bestätigten unterstützten Samen in einfache Stäbe auf passendem Boden. Lass die Werte 1/1/1 bestätigen, reife die Pflanze aus, ernte einmal mit rechts und baue sie danach ab. ERWARTET: Richtige Produkte und wieder ein analysierbarer Samen mit erhaltener Art und Werten.",
+        "Prüfe Journal-Eintrag, Zusammenlegen zweier gleicher Samen und Rückwandeln mit Papier. ERWARTET: Passende Zusatzmod-Saat als Ergebnis, Papier bleibt erhalten, kein Mengen- oder Werteverlust. Zusätzliche besondere Sameneigenschaften muss die Testhilfe gesondert vergleichen.",
+        "Lass speichern, Regeln neu laden und regulär neu starten. ERWARTET: Pflanzen, Samen und Werte bleiben erhalten. Entfernen der Erweiterung nur in einer zweiten gesicherten Weltkopie testen lassen; die normale Spielwelt dafür nicht verwenden.",
+        "Prüfe Reis separat in JEI und beim Pflanzen. ERWARTET: Ohne ausdrücklich eingerichtete Unterstützung keine fälschliche Crop-Genetics-Hilfe oder behauptete Pflanzbarkeit. Bei einer tatsächlich neu eingerichteten Reisregel nur diese konkrete Regel bewerten.",
+        "Lass die Testhilfe anschließend die ursprünglichen Einstellungen wiederherstellen und bestätigen. Schreibe auf, was du tatsächlich gesehen hast. Ein sichtbares Ergebnis allein bestätigt keine unsichtbaren Daten; die zugehörige technische Kontrolle muss zusätzlich vorliegen."
+      ],
+      "expected": "Nur wirklich unterstützte Zusatzpflanzen funktionieren mit Pflanzen, Analyse, Ernte, Stapeln und Rückwandeln ohne Verlust. Die Hauptmod bleibt ohne Zusatzmod nutzbar.",
+      "category": "3 · Optionale Zusatzmods",
+      "commands": [
+        {
+          "label": "Aktive Pflanzenregeln überblicken",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Zahlen zum aktiven Pflanzenkatalog, keine komplette Rezeptliste und keine Laufzeit-Modversion.",
+          "text": "/cropgenetics data summary"
+        },
+        {
+          "label": "Fehler beim Laden der Pflanzenregeln",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt gemeldete Ladefehler der aktiven Datenpakete.",
+          "text": "/cropgenetics data errors"
+        }
+      ]
+    },
+    {
+      "id": "ANALYZER-BATCH",
+      "category": "4 · Offene Entwicklungswünsche",
+      "title": "Noch nicht umgesetzt: mehrere Samen zusammen analysieren",
+      "summary": "Offener Erweiterungswunsch aus deinem GE-13-Kommentar. Nicht nochmals erfolglos probieren.",
+      "steps": [
+        "Diese Funktion ist in 0.2.16-alpha noch nicht implementiert. Wähle Blockiert und notiere: Umsetzung fehlt. Die bisherige Beschränkung nicht als neuen Regressionstest wiederholen.",
+        "ERWARTET nach späterer Umsetzung: Nach Umsetzung nimmt der Analysator einen erlaubten Stapel gleicher Samen an, analysiert ihn ohne Mengen- oder Eigenschaftsverlust und erlaubt die vollständige Entnahme. Erst mit einer dafür angekündigten neuen Modversion tatsächlich prüfen."
+      ],
+      "expected": "Nach Umsetzung nimmt der Analysator einen erlaubten Stapel gleicher Samen an, analysiert ihn ohne Mengen- oder Eigenschaftsverlust und erlaubt die vollständige Entnahme.",
+      "commands": []
+    },
+    {
+      "id": "ANALYZER-BOOK",
+      "category": "4 · Offene Entwicklungswünsche",
+      "title": "Noch nicht umgesetzt: Buch direkt im Analysator öffnen",
+      "summary": "Offener Erweiterungswunsch aus deinem UI-04-Kommentar. Der Buchinhalt muss beim Öffnen unverändert bleiben.",
+      "steps": [
+        "Diese Funktion ist in 0.2.16-alpha noch nicht implementiert. Wähle Blockiert und notiere: Umsetzung fehlt. Die bisherige Beschränkung nicht als neuen Regressionstest wiederholen.",
+        "ERWARTET nach späterer Umsetzung: Nach Umsetzung öffnet eine Schaltfläche das eingelegte Buch ohne Entnahme. Zurückkehren erhält Menü, Buch, Samen und ihre Mengen. Erst mit einer dafür angekündigten neuen Modversion tatsächlich prüfen."
+      ],
+      "expected": "Nach Umsetzung öffnet eine Schaltfläche das eingelegte Buch ohne Entnahme. Zurückkehren erhält Menü, Buch, Samen und ihre Mengen.",
+      "commands": []
+    }
+  ],
+  "source": {
+    "previousSuite": "agricraft-spieltest-einfach-vollstaendig-20261206-v1.7",
+    "export": "test-results-2026-12-06 (2).zip",
+    "followup": "Nutzer bestätigt erfolgreiche Zucht und Kind 4/4/4 bei Eltern 10/10/10; Arten nicht benannt. Kein neuer technischer Sonderfall-PASS erfunden.",
+    "commandVerification": "Modbefehle statisch in CropDataCommand.register/testSeed verifiziert; Vanilla /data get entity/block und /give mit 1.21.1-Syntax. Keine Ausführung der hier angebotenen Spielbefehle beim Erstellen dieser Datei.",
+    "previousPassPolicy": "42 im Export gemeldete PASS werden nicht erneut als offene Tests aufgeführt. BAL-02 nutzt vorhandenen GE-12f-Teilnachweis. GE-12a-Zuchtbeobachtung separat fortgeschrieben. Rohresultate unverändert.",
+    "featureRequestPolicy": "ANALYZER-BATCH und ANALYZER-BOOK bleiben offen bis Umsetzung, nicht als neue Fehler von 0.2.16 gewertet."
+  }
+}

@@ -1,10 +1,17 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Installation und offene Tests (06.12.2026):** 0.2.16-alpha auf beendetem
+Server und Client installiert, eingebettete Version/Hash und eine aktive JAR
+je Ziel bestätigt. Sicherungen und Tester-Deploymentbericht vorhanden,
+Neustart/Live-Nachtest offen. [Nur offene Punkte v1.9 mit Kopierbefehlen](test-tracker/CropGenetics-Offene-Punkte-mit-Befehlen-2026-12-06-v1.9.json):
+3 direkt prüfbare Fälle, 5 offene Spezial-/Statistik-/Modfälle, 2 noch nicht
+implementierte Wünsche. [Samen unterscheiden und Befehle](OFFENE_TESTS_MIT_BEFEHLEN_2026-12-06.md).
+
 **Zuchtanzeigen 0.2.16-alpha (06.12.2026):** Journal-Rezept nach Kind-Entdeckung;
 JEI-Zuchtrezepte mit verständlicher DE/EN-Anleitung aus aktuellem Serverstand.
 236/236 Tests und :build erfolgreich. Neue Version/JAR-Hash und Guard für beide
-Ziele geprüft; **noch nicht installiert**, Testserver läuft. Vor gemeinsamem
-Client-/Serveraustausch regulär beenden. Karottenpaarvergleich weiter offen;
+Ziele geprüft; anschließend auf beiden beendeten Instanzen installiert.
+Karottenpaarvergleich weiter offen;
 keine Änderung der Zuchtberechnung. [Nachweis und offene Punkte](V1_BREEDING_DISPLAY_2026-12-06.md)
 · [Zwei Nachtests v1.8](test-tracker/CropGenetics-Zuchtanzeigen-Nachtest-2026-12-06-v1.8.json).
 
