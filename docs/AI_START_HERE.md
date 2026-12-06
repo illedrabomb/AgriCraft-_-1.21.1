@@ -1,5 +1,11 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Verständliche Spieltests (06.12.2026):** [Vollständige v1.7 mit 49 Einträgen](test-tracker/AgriCraft-Spieltest-einfach-2026-12-06-v1.7.json)
+erklärt alle 48 Restfälle plus Ernten mit Gegenständen in Alltagssprache;
+aktuelle Fix-Nachtests integriert, Multiplayer ausgelassen. Vorherigen GUI-Lauf
+als ZIP sichern, dann Tests laden. Keine neuen Spielergebnisse.
+[Import und Umfang](SPIELTEST_EINFACH_2026-12-06.md).
+
 **Installation/Versionssperre (06.12.2026):** 0.2.15-alpha auf beendeten Server
 und Client installiert, eingebettete Version/Dateiname/SHA auf beiden Seiten
 bestätigt; Neustart/Live-Abnahme offen. AGENTS.md schreibt Versionswechsel bei
