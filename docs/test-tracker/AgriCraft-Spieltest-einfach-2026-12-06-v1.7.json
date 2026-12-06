@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "agricraft-spieltest-einfach-20261206-v1.7",
+  "title": "Crop Genetics 0.2.15-alpha – 5 einfache Spieltests",
+  "description": "Teste in deiner Testwelt mit Crop Genetics 0.2.15-alpha. Benötigte Gegenstände kannst du vorher aus dem Kreativmenü holen. Für die eigentlichen Tests bitte in den Überlebensmodus wechseln. Pflanzstäbe heißen im Spiel auch Crop Sticks, der Samenanalysator Seed Analyzer und das Saatgut-Journal Seed Journal. Lies einen Schritt, führe ihn aus und vergleiche mit der Erwartung. Bei einem Fehler genügt ein kurzer Kommentar mit Bild. Wenn dir etwas für den Test fehlt, wähle Blockiert und schreibe, was fehlt. Sichere deinen bisherigen Durchlauf als ZIP, bevor du diese Datei über Tests laden öffnest.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.15-alpha",
+    "testDate": "2026-12-06"
+  },
+  "tests": [
+    {
+      "id": "UI-11b",
+      "category": "1 · Kaktus",
+      "title": "Kaktus in Pflanzstäben: kein Schaden und keine verlorene Ernte",
+      "summary": "Der angebaute Kaktus soll neben einem Stein wachsen können. Er soll dich nicht verletzen und seine Ernte nicht zerstören.",
+      "steps": [
+        "Du brauchst: Sand, einen Pflanzstab, einen Kaktus, einen Steinblock und Knochenmehl. Suche einen freien Platz ohne Monster. Teste im Überlebensmodus, damit Schaden überhaupt sichtbar wäre.",
+        "Setze einen Sandblock und darauf einen Pflanzstab. Stelle den Stein direkt neben die Stäbe, auf dieselbe Höhe wie die Pflanze. Nimm den Kaktus in die Hand und klicke mit rechts auf die Stäbe. ERWARTET: Der Kaktus wird eingepflanzt, obwohl der Stein danebensteht.",
+        "Wende bis zu siebenmal Knochenmehl auf die Pflanze an. ERWARTET: Der Kaktus wächst bis zur vollen Größe. Falls deine Pflanzenanzeige eingeschaltet ist, zeigt sie dann Stufe 7/7.",
+        "Leere beide Hände und stelle dich etwa drei Blöcke von der Pflanze entfernt hin. Klicke einmal mit rechts auf den Kaktus in den Stäben. Lasse die herausgefallenen Gegenstände fünf Sekunden liegen. ERWARTET: Die Ernte bleibt liegen und verschwindet nicht durch Berührung mit der Kaktuspflanze.",
+        "Gehe hin und sammle die Ernte ein. ERWARTET: Du erhältst Kaktus-Gegenstände. Die Pflanze bleibt in den Stäben stehen und kann wieder wachsen.",
+        "Merke dir deine Herzen. Gehe direkt in die Kaktuspflanze hinein und bleibe kurz dort stehen. ERWARTET: Durch den Kaktus in den Stäben verlierst du keine Herzen.",
+        "Öffne, wenn JEI installiert ist, die Informationen zum Kaktus. ERWARTET: Es steht dort nicht mehr, dass alle Seiten neben der Kaktuspflanze frei bleiben müssen. Fehlt JEI, schreibe im Kommentar, dass du nur diesen Schritt nicht prüfen konntest.",
+        "Prüfe zum Vergleich einen normalen Kaktus ohne Pflanzstäbe. ERWARTET: Dieser verhält sich weiterhin wie ein gewöhnlicher Minecraft-Kaktus: Er kann dich verletzen und Gegenstände zerstören, die ihn berühren.",
+        "Schreibe bei einem Problem kurz, was passiert ist, zum Beispiel: Ernte verschwindet, ich verliere Herzen oder Kaktus lässt sich neben Stein nicht pflanzen. Füge möglichst ein Bild hinzu."
+      ],
+      "expected": "Kaktus in Pflanzstäben lässt sich neben Stein anbauen, verletzt dich nicht und zerstört seine Ernte nicht. Ein normaler Kaktus ohne Stäbe verhält sich wie bisher.",
+      "commands": []
+    },
+    {
+      "id": "GE-13",
+      "category": "2 · Karottensamen",
+      "title": "Analysierte Karotten werden zu passenden, stapelbaren Samen",
+      "summary": "Zwei gleich analysierte Karotten sollen zusammen einen Zweierstapel bilden. Samen sollen nicht mehr als essbare Karotten angezeigt werden.",
+      "steps": [
+        "Du brauchst: zwei normale Karotten, einen Samenanalysator, eine Saatguttruhe und einen freien Pflanzstab auf bewässertem Ackerboden.",
+        "Öffne den Samenanalysator mit Rechtsklick. Lege eine Karotte in das obere kleine Fach links. Nimm sie nach der Analyse wieder heraus. ERWARTET: Der Gegenstand heißt jetzt genetischer Karottensamen, auf Englisch etwa Carrot Genetic Seed, und nicht einfach nur Carrot oder Karotte.",
+        "Bewege die Maus über diesen Samen. Halte die Umschalttaste, falls die Werte erst dann erscheinen. ERWARTET: Die drei Werte sind 1/1/1. Eine Zeile über Hunger oder Sättigung, etwa Food: 3 hunger, darf bei diesem Samen nicht mehr erscheinen.",
+        "Analysiere die zweite normale Karotte auf dieselbe Weise. Lege die beiden herausgenommenen Samen im Inventar auf denselben Platz. ERWARTET: Sie bilden einen Stapel mit genau 2 Samen.",
+        "Ziehe den Stapel in die Saatguttruhe. Teile ihn dort in zwei einzelne Samen und lege sie wieder zusammen. ERWARTET: Auch dort entsteht wieder ein Zweierstapel. Kein Samen fehlt und es kommt keiner hinzu.",
+        "Nimm einen der beiden Samen heraus und pflanze ihn auf dem freien Pflanzstab ein. Baue anschließend genau diese Stäbe wieder ab und sammle den Samen ein. Die Pflanze muss dafür nicht erst ausgewachsen sein.",
+        "Lege den zurückerhaltenen Samen auf den noch übrigen analysierten Samen. ERWARTET: Beide lassen sich wieder zu einem Zweierstapel zusammenlegen. Die Werte bleiben 1/1/1.",
+        "Falls du noch eine früher analysierte Karotte mit bekannten anderen Werten hast: Lege sie erneut in den Analysator und nimm sie heraus. ERWARTET: Ihre bisherigen Werte bleiben erhalten. Es dürfen nicht plötzlich wieder 1/1/1 daraus werden. Wenn du so einen Gegenstand nicht hast, schreibe dazu: Alte Karotte nicht vorhanden.",
+        "Für normale Karotten wird hier jede Analyse einzeln durchgeführt. Dass der Analysator nur einen Gegenstand gleichzeitig annimmt, ist bei dieser Prüfung kein Fehler."
+      ],
+      "expected": "Normale Karotten werden nach der Analyse als genetische Samen ohne Hunger-/Sättigungsanzeige ausgegeben. Die beiden gleichen Samen lassen sich im Inventar und in der Saatguttruhe zu genau 2 stapeln. Pflanzen und Abbauen ändern ihre Werte nicht.",
+      "commands": []
+    },
+    {
+      "id": "UI-07",
+      "category": "3 · Erklärung zum Papier",
+      "title": "JEI erklärt deutlich: Papier wird beim Zurückwandeln behalten",
+      "summary": "Du sollst in den Rezeptinformationen lesen können, dass ein Blatt Papier für mehrere Umwandlungen reicht.",
+      "steps": [
+        "Für diesen Test muss JEI installiert sein. Das ist die Gegenstandsliste mit Suchfeld im Inventar. Wenn diese Liste fehlt, wähle Blockiert und schreibe: JEI fehlt.",
+        "Öffne dein Inventar und suche in der JEI-Liste nach Papier. Bewege die Maus auf das Papier und öffne seine Rezeptseiten. Die Standardtaste dafür ist R. Falls du die Taste umgestellt hast, benutze deine eigene Belegung.",
+        "Wechsle oben durch die Reiter und blättere mit den Pfeilen durch die Seiten. Suche die Informationsseite über das Zurückwandeln genetischer Samen. ERWARTET: Dort steht verständlich, dass ein genetischer Samen zusammen mit einem Blatt Papier wieder zum normalen ursprünglichen Samen werden kann.",
+        "Lies den Papierhinweis. ERWARTET: Es steht ausdrücklich dort, dass das Papier zurückgegeben beziehungsweise wiederverwendet wird. Ein einziges Blatt reicht für mehrere nacheinander umgewandelte Samen. Suche den Hinweis auf der Informationsseite; die reine Rezeptzeichnung muss ihn nicht enthalten.",
+        "Suche danach in JEI einen genetischen Karottensamen und anschließend eine normale Karotte. Öffne jeweils die Rezept- und Informationsseiten. ERWARTET: Die Erklärung zur Rückwandlung lässt sich auch von diesen beiden Gegenständen aus finden.",
+        "Stelle unter Optionen → Sprache auf Englisch um und prüfe dieselbe Erklärung noch einmal. ERWARTET: Auch der englische Text sagt klar, dass das Papier wiederverwendet wird. Danach kannst du deine vorherige Sprache wieder einstellen.",
+        "Wenn du die Seite nicht findest oder der Papierhinweis fehlt, schreibe, bei welchem Gegenstand und in welcher Sprache das passiert. Ein Bild der geöffneten Seite hilft."
+      ],
+      "expected": "Die Erklärung ist über Papier, genetischen Karottensamen und normale Karotte erreichbar. Sie sagt auf Deutsch und Englisch klar, dass Papier bei der Umwandlung erhalten bleibt.",
+      "commands": []
+    },
+    {
+      "id": "UI-08",
+      "category": "4 · Saatgut-Journal",
+      "title": "Das Buch ist lesbar und zeigt Weizen + Kartoffel → Karotte",
+      "summary": "Du trägst drei Pflanzen in dasselbe Buch ein. Danach soll es ihre Zuchtkombination anzeigen und scharf lesbar bleiben.",
+      "steps": [
+        "Du brauchst: einen Samenanalysator, ein Saatgut-Journal, einen Weizensamen, eine Kartoffel und eine Karotte. Für die spätere Gegenprobe brauchst du außerdem ein zweites, frisches Journal.",
+        "Öffne den Analysator. Lege das erste Journal in das untere kleine Fach links. Lass es dort liegen, während du die folgenden Pflanzen analysierst.",
+        "Lege zuerst den Weizensamen in das obere Fach und nimm ihn nach der Analyse heraus. Wiederhole das mit der Kartoffel und danach mit der Karotte. Warte kurz, etwa fünf Sekunden, und nimm erst dann das Journal heraus.",
+        "Halte das Journal in der Hand und öffne es mit Rechtsklick. Blättere unten mit >, bis du die Liste der entdeckten Pflanzen siehst. ERWARTET: Weizen, Kartoffel und Karotte stehen in diesem Buch.",
+        "Sieh dir die Schrift und die Knöpfe an und blättere vor und zurück. ERWARTET: Alles im Buch ist scharf und gut lesbar. Die Welt hinter dem Buch darf unscharf sein, die Schrift im Buch nicht.",
+        "Klicke in der Pflanzenliste auf Weizen, Kartoffel oder Karotte. Klicke auf die Schaltfläche für bekannte Kreuzungsbezüge beziehungsweise Zuchtlinks. ERWARTET: Du gelangst zu einer Seite mit der vollständigen Kombination Weizen + Kartoffel → Karotte. Es sollen beide Eltern und das Ergebnis erkennbar sein.",
+        "Prüfe die Schrift und diese Kombination auch mit englischer Sprache. ERWARTET: Die Darstellung bleibt lesbar und dieselbe Kombination wird angezeigt. Danach kannst du deine Sprache wieder zurückstellen.",
+        "Gegenprobe: Nimm ein wirklich frisches zweites Journal. Trage dort auf dieselbe Weise nur Weizen ein. ERWARTET: Dieses Buch zeigt die Kombination noch nicht, solange Kartoffel und Karotte darin fehlen.",
+        "Wenn die Kombination im ersten Buch fehlt, obwohl alle drei Pflanzen in seiner Liste stehen, wähle Fehler und fotografiere die Liste und die Seite mit den Zuchtlinks. Du musst dafür keine Dateien bearbeiten und keine neue Pflanze züchten."
+      ],
+      "expected": "Buchschrift und Knöpfe sind scharf. Das Buch mit allen drei entdeckten Pflanzen zeigt Weizen + Kartoffel → Karotte als vollständige Kombination. Das frische Buch mit nur Weizen verrät diese Kombination noch nicht.",
+      "commands": []
+    },
+    {
+      "id": "ER-01-HELD",
+      "category": "5 · Ernten mit Gegenständen",
+      "title": "Ernten mit Stein, Karotte oder Hacke in der Hand",
+      "summary": "Du musst zum Ernten keinen leeren Platz in der Schnellleiste auswählen. Bogen, Schild und Knochenmehl sollen trotzdem ihre eigene Funktion behalten.",
+      "steps": [
+        "Du brauchst: eine ausgewachsene Weizenpflanze in Pflanzstäben, Stein, eine Fackel, eine normale Karotte, eine Hacke, Knochenmehl, einen Bogen mit Pfeilen und einen Schild. Teste im Überlebensmodus. Sammle herumliegende Ernte vorher ein.",
+        "Nimm Stein in die rechte Hand und die Fackel in die Nebenhand. Merke dir die Anzahl beider Gegenstände. Klicke einmal mit rechts auf die reife Pflanze. ERWARTET: Du erntest sie. Stein und Fackel bleiben unverändert, und es wird kein Steinblock daneben gesetzt.",
+        "Klicke sofort noch einmal auf dieselbe Pflanze, solange sie noch kleiner und unreif ist. ERWARTET: Es erscheint keine zweite Ernte und weiterhin kein Steinblock. Die Pflanze bleibt stehen.",
+        "Lass die Pflanze wieder vollständig wachsen oder verwende bis zu siebenmal Knochenmehl. Nimm die normale Karotte in die Hand und klicke einmal mit rechts auf die reife Pflanze. ERWARTET: Du erntest. Die gehaltene Karotte wird dabei nicht gegessen oder verbraucht.",
+        "Lass die Pflanze erneut ausreifen und ernte mit der Hacke in der Hand. ERWARTET: Normale Ernte, ohne dass die Hacke dabei abgenutzt wird. Vergleiche dafür die Haltbarkeitsanzeige vor und nach dem Klick. Falls keine Zahl erscheint, kannst du mit F3 + H die erweiterten Gegenstandsinformationen einschalten.",
+        "Nimm zusätzlich eine Kürbis- oder Melonenpflanze in Pflanzstäben. Warte, bis dort eine fertige Frucht zu sehen ist. Ernte sie einmal mit einem Stein in der Hand. ERWARTET: Du bekommst die Ernte, die Pflanze bleibt stehen. Ein weiterer Klick ohne neue Frucht darf keine zweite Ernte liefern. Fehlt dir so eine Pflanze, schreibe genau diesen Teil als nicht geprüft in den Kommentar.",
+        "Nimm den Bogen mit vorhandenen Pfeilen in die Hand und ziele auf eine reife Pflanze. Halte die rechte Maustaste kurz. ERWARTET: Der Bogen spannt sich, die Pflanze wird nicht geerntet. Ziele zum Loslassen weg von der Pflanze.",
+        "Leere die rechte Hand und nimm nur den Schild in die Nebenhand. Klicke mit rechts auf die reife Pflanze. ERWARTET: Der Schild wird benutzt, statt die Pflanze zu ernten. Lege den Schild danach weg, bevor du wieder mit gewöhnlichen Gegenständen ernten willst.",
+        "Benutze Knochenmehl auf einer unreifen Pflanze. ERWARTET: Sie wächst, statt Ernte auszugeben. Benutze es danach auf einer bereits reifen Pflanze. ERWARTET: Auch dabei wird sie nicht geerntet. Ein möglicher Verbrauch zur Bodenpflege ist hier kein Fehler.",
+        "Zusatzprüfung an leeren Stäben: Setze auf einen freien Pflanzstab mit einem weiteren Pflanzstab eine zweite Lage. Nimm einen normalen Minecraft-Stock in die Hand und klicke darauf. ERWARTET: Die zweite Lage wird nicht entfernt. Leere danach beide Hände und klicke erneut: Jetzt wird die obere Lage entfernt und du erhältst genau einen Pflanzstab zurück.",
+        "Schreibe bei Problemen den Gegenstand und die Abweichung auf, zum Beispiel: Mit Stein keine Ernte, Stein wurde gesetzt, zweite Ernte ohne Nachwachsen oder mit Bogen wurde versehentlich geerntet."
+      ],
+      "expected": "Stein, Karotte und Hacke können beim Ernten in der Hand bleiben. Sie werden dabei nicht verbraucht oder abgenutzt. Ohne erneutes Wachstum gibt es keine zweite Ernte. Bogen, Schild und Knochenmehl behalten ihre eigene Funktion.",
+      "commands": []
+    }
+  ],
+  "source": {
+    "suiteId": "agricraft-v1-fix-nachtest-20261206-v1.6",
+    "file": "AgriCraft-V1-Fix-Nachtest-2026-12-06-v1.6.json",
+    "purpose": "Neu formulierte sichtbare Bediennachtests für Nichtprogrammierer. Keine Testergebnisse erzeugt. Technische Diagnose-/Sonderzustandsprüfungen der früheren Datei werden hier nicht als ausgeführt behauptet.",
+    "candidateJarFile": "cropgenetics-0.2.15-alpha.jar",
+    "candidateJarSha256": "1dfe2a1408a3286afa84dec37601c654853fa752e1efdd23eb9ee2ca225e0342"
+  }
+}
