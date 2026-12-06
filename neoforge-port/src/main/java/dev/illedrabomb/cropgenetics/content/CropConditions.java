@@ -72,18 +72,8 @@ public final class CropConditions {
             }
             return false;
         }
-        if ("minecraft:cactus_plant".equals(plant.id())) {
-            // Soil comes from the datapack; neighboring obstruction remains
-            // a cactus-specific environmental constraint.
-            for (Direction direction : Direction.Plane.HORIZONTAL) {
-                BlockPos neighbor = pos.relative(direction);
-                // Unknown neighboring space must not be treated as empty.
-                if (!isLoadedForSiteCheck(level, neighbor)) return false;
-                if (level.getBlockState(neighbor).isSolid()
-                        || !level.getFluidState(neighbor).isEmpty()) return false;
-            }
-            return true;
-        }
+        // Crop-stick cactus is a cultivated crop, not a stacked vanilla cactus.
+        // It follows its declared soil/light rules without a clear-side rule.
         if ("minecraft:brown_mushroom_plant".equals(plant.id())
                 || "minecraft:red_mushroom_plant".equals(plant.id())) {
             BlockState soil = level.getBlockState(pos.below());

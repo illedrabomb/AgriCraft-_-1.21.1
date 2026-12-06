@@ -81,7 +81,8 @@ public record PlantConditionsView(List<Entry> plants) {
     private static SiteRule siteRule(String id) {
         return switch (id) {
             case "minecraft:sugar_cane_plant" -> SiteRule.SUGAR_CANE_ADJACENT_WATER;
-            case "minecraft:cactus_plant" -> SiteRule.CACTUS_CLEAR_SIDES;
+            // Cultivated cactus has no vanilla clear-side requirement.
+            // Keep the legacy enum value in the wire format for compatibility.
             case "minecraft:brown_mushroom_plant", "minecraft:red_mushroom_plant" ->
                     SiteRule.MUSHROOM_DARKNESS_EXEMPTION;
             default -> SiteRule.NONE;

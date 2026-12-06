@@ -80,7 +80,6 @@ final class CropPlantingFeedback {
             return switch (plant.id()) {
                 case "minecraft:sugar_cane_plant" -> "water";
                 case "minecraft:brown_mushroom_plant", "minecraft:red_mushroom_plant" -> "mushroom_light";
-                case "minecraft:cactus_plant" -> "cactus_space";
                 default -> "environment";
             };
         }

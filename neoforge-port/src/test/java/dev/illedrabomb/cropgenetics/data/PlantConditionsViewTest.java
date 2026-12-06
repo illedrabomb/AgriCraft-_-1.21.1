@@ -8,6 +8,28 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PlantConditionsViewTest {
+    @Test
+    void bundledCactusHasNoContactDamageOrPublishedClearSideRequirement() throws Exception {
+        try (var stream = getClass().getClassLoader().getResourceAsStream(
+                "data/cropgenetics/cropgenetics/plants/cactus.json")) {
+            assertNotNull(stream);
+            var json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(
+                    stream, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            var cactus = AgriPlantsParser.plant(json);
+            assertFalse(cactus.contactThorns(), "Harvest items and players must be safe in cultivated cactus");
+            assertEquals("cropgenetics:cactus_soils", cactus.requirements().soilTag().orElseThrow());
+            assertEquals("minecraft:cactus", cactus.harvestProducts().getFirst().itemId());
+            AgriPlantsRegistry registry = new AgriPlantsRegistry();
+            registry.replaceAll(Map.of(cactus.id(), cactus), Map.of(), CropReloadReport.empty());
+            assertEquals(PlantConditionsView.SiteRule.NONE,
+                    PlantConditionsView.from(registry.snapshot()).plants().getFirst().siteRule());
+
+            // External datapacks may still opt into living-entity contact damage.
+            json.addProperty("cropgenetics_contact_thorns", true);
+            assertTrue(AgriPlantsParser.plant(json).contactThorns());
+        }
+    }
+
     private static PlantDefinition plant(String id, String... seeds) {
         return new PlantDefinition(id, List.of(), List.of(seeds),
                 List.of(0, 1), 1, 0.5, 0, true, 0,
@@ -47,7 +69,7 @@ class PlantConditionsViewTest {
         PlantConditionsView old = PlantConditionsView.from(registry.snapshot());
         registry.replaceAll(Map.of(), Map.of(), CropReloadReport.empty());
 
-        assertEquals(PlantConditionsView.SiteRule.CACTUS_CLEAR_SIDES,
+        assertEquals(PlantConditionsView.SiteRule.NONE,
                 old.plants().get(0).siteRule());
         assertTrue(PlantConditionsView.from(registry.snapshot()).plants().isEmpty());
     }

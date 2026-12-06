@@ -23,6 +23,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -207,12 +208,13 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
 
     /**
      * Datapack-opted cactus-like thorn contact. Only an actual planted crop
-     * with an active registered species can hurt entities; empty sticks and
-     * removed/disabled plant definitions never cause contact damage.
+     * with an active registered species can hurt living entities; dropped
+     * harvest items must never be destroyed by their own crop's thorns.
      */
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (level.isClientSide || !state.getValue(PLANTED)) return;
+        if (level.isClientSide || !state.getValue(PLANTED)
+                || !(entity instanceof LivingEntity)) return;
         if (!(level.getBlockEntity(pos) instanceof CropSticksBlockEntity crop)) return;
         Genome genome = crop.genome();
         if (genome == null) return;

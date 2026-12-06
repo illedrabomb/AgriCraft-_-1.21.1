@@ -44,5 +44,5 @@
     "light_tolerance": 0,
     "soil_tag": "cropgenetics:cactus_soils"
   },
-  "cropgenetics_contact_thorns": true
+  "cropgenetics_contact_thorns": false
 }

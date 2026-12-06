@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "baseCommit": "36663f48a17f139739eece444a30e4a36f2620f0",
+  "scope": "Core :test only; source changes in same commit as report; no gameplay test",
+  "firstInvocation": "unqualified test ran Core tests then failed in optional farmers-delight compileTestJava (ResourceLocation missing)",
+  "coreInvocation": "Gradle 9.2.1 / Java 21, :test with 3 --tests filters: BUILD SUCCESSFUL, :test UP-TO-DATE reused completed Core results from first invocation",
+  "results": [
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropPlantingLocalizationContractTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:11:17.221Z",
+      "reportSha256": "f140e9c0348ed84b8c151926df827901e0de9fb314e2f5cc440b94c23ff0cdf8",
+      "cases": [
+        "allPlantingDenialReasonsHaveGermanAndEnglishText()"
+      ]
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.PlantConditionsViewTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:11:17.280Z",
+      "reportSha256": "6cc0e69513b7a8399517ddc0e03f23ceaa28043930eb35e01342da71449728bc",
+      "cases": [
+        "bundledCactusHasNoContactDamageOrPublishedClearSideRequirement()",
+        "snapshotProjectionIsSortedAndIgnoresAmbiguousSeedItems()",
+        "failsClosedForOversizedCatalogueInsteadOfTruncating()",
+        "rejectsDuplicateSpeciesRatherThanPublishingAmbiguousConditions()",
+        "rejectsInvalidIdsAndDuplicateSeedsBeforeJeiCanConsumeThem()",
+        "capturedViewDoesNotChangeAfterAnotherReload()",
+        "changedSeedMappingOnReloadCreatesDistinctImmutableProjection()"
+      ]
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.PlantConditionsWireTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:11:17.344Z",
+      "reportSha256": "4ae3fb29a39b0ec8ca8cd47c0c408f9a1dbfb6d70667d04a9e89ba12e0af474f",
+      "cases": [
+        "rejectsTrailingBytesAndTruncatedPublishedSnapshot()",
+        "malformedAndFuturePayloadsAreRejected()",
+        "rejectsMalformedResourceIdsFromTheWire()",
+        "malformedWireCatalogueWithDuplicateSpeciesIsRejected()",
+        "emptyCatalogueUsesCompleteVersionedFrame()",
+        "rejectsInvalidSiteRuleWithoutAcceptingPartialCatalogue()",
+        "refusesOversizedSeedListsAndIdsBeforeSending()",
+        "roundTripPreservesPublicRequirementsAndSpecialRules()"
+      ]
+    }
+  ]
+}
