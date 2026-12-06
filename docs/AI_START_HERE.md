@@ -1,5 +1,11 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Neuer v1.9-Export (06.12.2026, 20:34):** 6 pass, 1 fail, 3 blocked laut Nutzer.
+Samenbild: identische Gene, aber `original_seed` nur an einem Stack. Ein Rezept
+entspricht dem tatsächlich geladenen Katalog. Pam: Bean statt belegtem Bean Seed,
+keine Zusatzpflanzen im Serverbild; Adapter/Servermodbestand offen. BAL-01 laut
+Kommentar für V1 zurückgestellt, kein Statistiknachweis. [Originale und Einordnung](test-results/manual-2026-12-06-v19-export3/README.md).
+
 **Installation und offene Tests (06.12.2026):** 0.2.16-alpha auf beendetem
 Server und Client installiert, eingebettete Version/Hash und eine aktive JAR
 je Ziel bestätigt. Sicherungen und Tester-Deploymentbericht vorhanden,

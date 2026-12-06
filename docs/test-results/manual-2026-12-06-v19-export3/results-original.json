@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-offene-punkte-20261206-v1.9",
+  "suiteFingerprint": "crc32-d413fe47",
+  "suiteTitle": "Crop Genetics 0.2.16-alpha – nur offene Punkte, mit Kopierbefehlen",
+  "exportedAt": "2026-12-06T19:34:35.026Z",
+  "tester": "",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.16-alpha"
+  },
+  "results": {
+    "GE-13": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": [
+        {
+          "id": "shot-1796584700748-abr0swkyo6s",
+          "file": "screenshots/GE-13/shot-1796584700748-abr0swkyo6s.png",
+          "caption": ""
+        }
+      ]
+    },
+    "UI-08-CHILD": {
+      "status": "pass",
+      "comment": "GUI sieht nicht so gut aus, hat keine bilder und es wird nur eine mutation gefunden obwohl 14 Samen entdeckt wurden",
+      "screenshots": [
+        {
+          "id": "shot-1796584787640-dntnzv8mmla",
+          "file": "screenshots/UI-08-CHILD/shot-1796584787640-dntnzv8mmla.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796584857245-30km4u1o93c",
+          "file": "screenshots/UI-08-CHILD/shot-1796584857245-30km4u1o93c.png",
+          "caption": ""
+        }
+      ]
+    },
+    "UI-11-BREED": {
+      "status": "pass",
+      "comment": "nur für carotte",
+      "screenshots": []
+    },
+    "GE-12c": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "BAL-02": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "BAL-01": {
+      "status": "pass",
+      "comment": "für Version 1 nicht relevant. wird beim aktiven spielen gerausgefunden von mir",
+      "screenshots": []
+    },
+    "MOD-01": {
+      "status": "fail",
+      "comment": "Harvestcraft crop \"Beans\" passt nicht in crop sticks rein. Genau gesagt  kein crop passt da rein",
+      "screenshots": [
+        {
+          "id": "shot-1796585498993-m7eic8wku1g",
+          "file": "screenshots/MOD-01/shot-1796585498993-m7eic8wku1g.png",
+          "caption": "beispiel eines seeds der nicht funktioniert"
+        },
+        {
+          "id": "shot-1796585570870-o4qldvrxm",
+          "file": "screenshots/MOD-01/shot-1796585570870-o4qldvrxm.png",
+          "caption": "siehe data summary"
+        },
+        {
+          "id": "shot-1796585619972-59c7sx6hcwn",
+          "file": "screenshots/MOD-01/shot-1796585619972-59c7sx6hcwn.png",
+          "caption": "No Error"
+        }
+      ]
+    },
+    "MOD-02": {
+      "status": "blocked",
+      "comment": "",
+      "screenshots": []
+    },
+    "ANALYZER-BATCH": {
+      "status": "blocked",
+      "comment": "",
+      "screenshots": []
+    },
+    "ANALYZER-BOOK": {
+      "status": "blocked",
+      "comment": "",
+      "screenshots": []
+    }
+  }
+}

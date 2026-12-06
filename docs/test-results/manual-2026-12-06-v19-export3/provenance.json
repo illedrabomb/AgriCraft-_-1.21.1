@@ -1,0 +1,18 @@
+{
+  "archive": "C:\\Users\\tinob\\Downloads\\test-results-2026-12-06 (3).zip",
+  "sha256": "e8b43e398e60903a537b089b7e62067eeffc47d3e1bec7b05b365bfcc83d04eb",
+  "suiteId": "cropgenetics-offene-punkte-20261206-v1.9",
+  "exportedAt": "2026-12-06T19:34:35.026Z",
+  "suiteMatchesRepositoryJson": true,
+  "reviewCommit": "a6e72ad9e63cb461a73d5fed1c1561c278d73462",
+  "files": {
+    "results.json": "55039237370093345e5715469d3d07f8406da1ce66a2daa5ee96ce35a02497c8",
+    "suite.json": "a8fd4c28ef96cdd484580911140f09af544685f768770f7a708c6d9817617dc0",
+    "screenshots/GE-13/shot-1796584700748-abr0swkyo6s.png": "cd2db8498ed5dcf6abaa3d4046bb89969a37db51df6deac3fd5b6ad62f66e574",
+    "screenshots/UI-08-CHILD/shot-1796584787640-dntnzv8mmla.png": "d6bbaa7ad96e8871ab7c0e65213020fd612558aa0aecb73b27b035d8061bc277",
+    "screenshots/UI-08-CHILD/shot-1796584857245-30km4u1o93c.png": "d0bf9d8fdf9e3227ff6cd9d50330207a91c0cde18c0ae208b5dc040ab74a32a4",
+    "screenshots/MOD-01/shot-1796585498993-m7eic8wku1g.png": "1d33aa3918abbd327928c8e0591ad1a29a25d9e4af3096ccd7f4b66dd8ca5432",
+    "screenshots/MOD-01/shot-1796585570870-o4qldvrxm.png": "fc2328174c7b2ae171facd98e22bdfe11a4b636b9fcb5fe8ec1fcd52ea50620e",
+    "screenshots/MOD-01/shot-1796585619972-59c7sx6hcwn.png": "305ad1341b0749f214f489f4ab46c01ffe5b886e0a23052a29b341021a1d8143"
+  }
+}
