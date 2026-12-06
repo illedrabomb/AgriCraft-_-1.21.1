@@ -96,7 +96,7 @@
   "screen.cropgenetics.journal_seed_values": "Each seed has its own genes.",
   "screen.cropgenetics.journal_analyzer_values": "Analyze seeds to reveal values.",
   "screen.cropgenetics.journal_mutations": "Discovered mutations",
-  "screen.cropgenetics.journal_no_mutations": "No full combinations discovered.",
+  "screen.cropgenetics.journal_no_mutations": "No known breeding links. An active recipe and all three participating species must be recorded in this journal.",
   "screen.cropgenetics.journal_conditions": "Location and soil rules still apply.",
   "screen.cropgenetics.journal_related_mutations": "Known breeding links: %s",
   "jei.cropgenetics.conditions.title": "Plant growing conditions",

@@ -96,7 +96,7 @@
   "screen.cropgenetics.journal_seed_values": "Jeder Seed hat eigene Gene.",
   "screen.cropgenetics.journal_analyzer_values": "Analyzer zeigt ihre Genwerte.",
   "screen.cropgenetics.journal_mutations": "Entdeckte Mutationen",
-  "screen.cropgenetics.journal_no_mutations": "Noch keine Kombination vollständig entdeckt.",
+  "screen.cropgenetics.journal_no_mutations": "Keine bekannten Zuchtlinks. Ein aktives Rezept und alle drei beteiligten Arten müssen in diesem Journal erforscht sein.",
   "screen.cropgenetics.journal_conditions": "Standort- und Bodenregeln gelten weiterhin.",
   "screen.cropgenetics.journal_related_mutations": "Bekannte Kreuzungsbezüge: %s",
   "jei.cropgenetics.conditions.title": "Pflanzen-Standortbedingungen",

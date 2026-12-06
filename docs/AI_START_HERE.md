@@ -1,5 +1,7 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**V1-Journal und Gesamtprüfung (06.12.2026):** doppelte Hintergrund-Unschärfe entfernt, Artseiten verlinken vollständige bekannte Zuchtkombinationen. Alle 226 Core-JUnit-Tests und :build erfolgreich. [Fix/Nachweis](V1_JOURNAL_RENDER_FIX_2026-12-06.md) · [Nur vier GUI-Nachtests](test-tracker/AgriCraft-V1-Fix-Nachtest-2026-12-06-v1.4.json). Client/Server müssen dieselbe neue JAR laden; Installation und Spielnachtest noch offen.
+
 **V1-JEI-Papierhinweis (06.12.2026):** Infoseite nun an konkrete Seed-Untertypen, Ursprungssaat und Papier gebunden. 9 gezielte Coretests und :build erfolgreich; JEI-Spielnachtest offen. [Umfang](V1_JEI_PAPER_HINT_2026-12-06.md).
 
 **V1-Karottenanalyse (06.12.2026):** normale analysierte Saat wird im Analyzer verlustfrei zum genetischen Seed normalisiert; Food-Defaults entfallen, gleiche Seedidentitäten stapeln. Fremde Komponenten bleiben geschützt. 22 gezielte Coretests bestanden, Live-Nachtest offen. [Umfang und Nachtest](V1_ANALYZED_SEED_FIX_2026-12-06.md).

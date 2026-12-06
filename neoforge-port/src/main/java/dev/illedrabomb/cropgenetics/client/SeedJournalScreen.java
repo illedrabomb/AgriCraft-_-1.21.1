@@ -35,6 +35,7 @@ public final class SeedJournalScreen extends Screen {
     private Button next;
     private Button back;
     private Button overlayKeyButton;
+    private Button mutationLinksButton;
     private boolean awaitingOverlayKey;
     private String selectedSpecies;
 
@@ -73,6 +74,9 @@ public final class SeedJournalScreen extends Screen {
         overlayKeyButton = addRenderableWidget(Button.builder(Component.empty(),
                 button -> { awaitingOverlayKey = true; updateButtons(); })
                 .bounds(center - 97, height / 2 - 64, 194, 20).build());
+        mutationLinksButton = addRenderableWidget(Button.builder(Component.empty(),
+                button -> openSelectedMutationLinks())
+                .bounds(center - 95, height / 2 + 35, 190, 18).build());
         updateButtons();
     }
 
@@ -87,6 +91,13 @@ public final class SeedJournalScreen extends Screen {
         if (previous != null) previous.active = page > 0;
         if (next != null) next.active = page + 1 < totalPages();
         if (back != null) back.visible = selectedSpecies != null;
+        if (mutationLinksButton != null) {
+            long related = mutations.stream().filter(hint -> relatesToSelectedSpecies(hint)).count();
+            mutationLinksButton.visible = selectedSpecies != null;
+            mutationLinksButton.active = related > 0;
+            mutationLinksButton.setMessage(Component.translatable(
+                    "screen.cropgenetics.journal_related_mutations", related));
+        }
         if (overlayKeyButton != null) {
             overlayKeyButton.visible = page == 3;
             overlayKeyButton.setMessage(awaitingOverlayKey
@@ -96,9 +107,27 @@ public final class SeedJournalScreen extends Screen {
         }
     }
 
+    private boolean relatesToSelectedSpecies(SeedJournalItem.MutationHint hint) {
+        return selectedSpecies != null && (selectedSpecies.equals(hint.parentA())
+                || selectedSpecies.equals(hint.parentB()) || selectedSpecies.equals(hint.child()));
+    }
+
+    private void openSelectedMutationLinks() {
+        for (int index = 0; index < mutations.size(); index++) {
+            if (!relatesToSelectedSpecies(mutations.get(index))) continue;
+            page = GUIDE_PAGES + discoveryPages() + index / MUTATIONS_PER_PAGE;
+            selectedSpecies = null;
+            updateButtons();
+            return;
+        }
+    }
+
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        // Screen.render() calls this before rendering its widgets in 1.21.1.
+        // Drawing the book in render() and calling super.render() afterward
+        // would blur the already drawn text a second time.
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
         int left = width / 2 - 112;
         int top = height / 2 - 101;
         graphics.fill(left, top, left + 224, top + 206, 0xFF3A2415);
@@ -112,7 +141,6 @@ public final class SeedJournalScreen extends Screen {
         }
         graphics.drawCenteredString(font, Component.literal((page + 1) + " / " + totalPages()),
                 width / 2, top + 166, 0x694B30);
-        super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     private void renderGuidePage(GuiGraphics graphics, int left, int top) {
@@ -206,9 +234,9 @@ public final class SeedJournalScreen extends Screen {
                 Component.translatable("screen.cropgenetics.journal_mutations"),
                 width / 2, top + 15, 0x54351C);
         if (mutations.isEmpty()) {
-            graphics.drawCenteredString(font,
+            graphics.drawWordWrap(font,
                     Component.translatable("screen.cropgenetics.journal_no_mutations"),
-                    width / 2, top + 70, 0x674A31);
+                    left + 17, top + 70, 190, 0x674A31);
             return;
         }
         int mutationPage = page - GUIDE_PAGES - discoveryPages();
@@ -275,9 +303,8 @@ public final class SeedJournalScreen extends Screen {
                         || species.equals(hint.parentB())
                         || species.equals(hint.child()))
                 .toList();
-        graphics.drawString(font,
-                Component.translatable("screen.cropgenetics.journal_related_mutations", related.size()),
-                left + 17, top + 139, 0x49301C, false);
+        // The related-link button opens the full parent + parent -> child page;
+        // a lone child name here used to hide the actual breeding combination.
         if (!related.isEmpty()) {
             graphics.drawString(font,
                     Component.literal("→ ").append(CropSpeciesNames.label(related.get(0).child())),
