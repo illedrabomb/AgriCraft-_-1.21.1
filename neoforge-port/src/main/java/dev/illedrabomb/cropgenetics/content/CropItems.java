@@ -199,7 +199,17 @@ public final class CropItems {
      */
     public static ItemStack analyzedSeedCopy(ItemStack source) {
         ItemStack analyzed = source.copy();
-        if (!analyzeSeed(analyzed) || analyzed.is(GENETIC_SEED.get())) return analyzed;
+        if (!analyzeSeed(analyzed)) return analyzed;
+        if (analyzed.is(GENETIC_SEED.get())) {
+            // Legacy/creative seeds may predate a loaded server catalogue.
+            // Add only a missing, unambiguous origin. Never regenerate the
+            // stack or overwrite provenance, genes or external components.
+            if (!analyzed.has(CropComponents.ORIGINAL_SEED.get())) {
+                originalSeedId(analyzed.get(CropComponents.GENOME.get()))
+                        .ifPresent(id -> analyzed.set(CropComponents.ORIGINAL_SEED.get(), id));
+            }
+            return analyzed;
+        }
         if (!CropSeedSourceSafety.canConvertWithoutExternalDataLoss(analyzed)) return analyzed;
         ItemStack genetic = seedWithGenome(analyzed.get(CropComponents.GENOME.get()), analyzed);
         if (genetic.isEmpty()) return analyzed;

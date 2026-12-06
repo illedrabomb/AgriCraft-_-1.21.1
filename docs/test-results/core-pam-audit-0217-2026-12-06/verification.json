@@ -1,0 +1,669 @@
+{
+  "mode": "Singleplayer test instance; no live game actions",
+  "installed": false,
+  "checks": {
+    "core": {
+      "totals": {
+        "tests": 240,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "classes": [
+        {
+          "class": "dev.illedrabomb.cropgenetics.client.BuiltInCropVisualContractTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.client.ClassicSeedAnalyzerGuiResourcesTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.client.CropStickGeometryRegressionTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.client.CropStickModelTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.client.FieldCropVisualResourcesTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.client.JournalKeyInputTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.command.CropDataCommandExtensionsTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.command.HarvestMultiplierLocalizationContractTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.command.TestSeedGenomesTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.command.TestSeedLocalizationContractTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.compat.jei.CropSeedGuideRegistryTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.compat.jei.MutationConditionsTextTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.compat.jei.PlantConditionsLocalizationContractTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.AnalyzedSeedNormalizationTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropCraftingRecipeContractsTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropCrossLayerStateTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropFruitTransitionRulesTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropGenomeSyncRulesTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropGrowthRegressionTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropGrowthStageReloadTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropHarvestBoundTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropHarvestInteractionRulesTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropJournalLocalizationContractTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropPlantingLocalizationContractTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropPlantingSoilDescriptionTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropSeedSourceSafetyTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CropSpeciesNamesTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CrossBreedingFertilityTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.CrossParentPairRulesTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.GeneticDisclosureTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.GeneticSeedStackingTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.GourdFruitRulesTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.GourdHarvestRulesTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.HarvestDropScalingTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.JournalMutationRulesTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.OriginalSeedRecoveryRemainderTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.SeedAnalyzerCombinedMenuSlotTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.SeedAnalyzerInteractionRulesTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.SeedAnalyzerSlotRulesTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.SeedChestRestrictedMenuTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.SeedInventoryRestoreRulesTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.SeedInventoryStackLimitsTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.SeedSpeciesCatalogTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.content.StraightRowParentsTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.AgriPlantsParserTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.AgriPlantsRegistrySeedMappingTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.AgriPlantsRegistrySnapshotTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.CropDiscoveryAddonRegistryTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.CropModDependencyRulesTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.CropOptionalDiscoveryStatsTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.CropReloadLogSeverityTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.ExplicitPlantClaimsTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.GourdDefinitionRegressionTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.PlantConditionsViewTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.PlantConditionsWireTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.PublicBreedingRecipesTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.RegisteredSeedClaimDiagnosticsTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.RegisteredSeedCropDiscoveryNamingTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.RegisteredSeedSameItemPolicyTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.data.SpecialCropCompatibilityWarningsTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.genetics.BalancedBreedingTest",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.genetics.GenePairDisplayContractTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.genetics.GeneticsTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.genetics.RowEvolutionInheritanceTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.genetics.SpeciesGeneLimitsTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.genetics.UnavailableModGenomePersistenceTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "pam": {
+      "totals": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "classes": [
+        {
+          "class": "dev.illedrabomb.cropgenetics.addon.pam.PamAutoDiscoverySettingsTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.addon.pam.PamCoreContractTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.addon.pam.PamPublishedNamingContractTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.addon.pam.PamSeedNamingContractTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "dev.illedrabomb.cropgenetics.addon.pam.PamSpeciesDisplayPolicyTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "core": {
+      "file": "D:\\local-agent\\minecraft\\seed-origin-pam-0.2.17-alpha-2026-12-06\\cropgenetics-0.2.17-alpha.jar",
+      "sha256": "cf2bd36310f5d953b1b453a9877a8dbae0c0ec602b343fb953bce96c4251affa",
+      "metadata": {
+        "modLoader": "javafml",
+        "loaderVersion": "[1,)",
+        "license": "MIT",
+        "mods": [
+          {
+            "modId": "cropgenetics",
+            "version": "0.2.17-alpha",
+            "displayName": "Crop Genetics",
+            "authors": "AgriCraft contributors; NeoForge fork contributors",
+            "description": "AgriCraft-derived crop genetics for NeoForge 1.21.1. Early development."
+          }
+        ],
+        "dependencies": {
+          "cropgenetics": [
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21.1.265,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "type": "required",
+              "versionRange": "[1.21.1]",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "plants": 16,
+      "mutations": 1
+    },
+    "pam": {
+      "file": "D:\\local-agent\\minecraft\\seed-origin-pam-0.2.17-alpha-2026-12-06\\cropgenetics_pam-0.2.17-alpha.jar",
+      "sha256": "678787dfa5554cda86fab1516cf1fcc40c2b683e11f73a8559aa4a62c1d60a53",
+      "metadata": {
+        "modLoader": "javafml",
+        "loaderVersion": "[1,)",
+        "license": "MIT",
+        "mods": [
+          {
+            "modId": "cropgenetics_pam",
+            "version": "0.2.17-alpha",
+            "displayName": "Crop Genetics - Pam's HarvestCraft 2",
+            "authors": "Crop Genetics contributors",
+            "description": "Optional crop integration for Crop Genetics. Requires the named source mod."
+          }
+        ],
+        "dependencies": {
+          "cropgenetics_pam": [
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21.1.265,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "type": "required",
+              "versionRange": "[1.21.1]",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "cropgenetics",
+              "type": "required",
+              "versionRange": "[0.2.17-alpha]",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "pamhc2crops",
+              "type": "required",
+              "versionRange": "*",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "plants": 37,
+      "mutations": 33
+    }
+  },
+  "observedConfig": {
+    "file": "G:\\Curse Forge Minecraft\\Instances\\Playtest- Eiegne Mods\\config\\cropgenetics-server.toml",
+    "sha256": "925a4ca4d50b0101c391b39080de072cb956fd36e1a1f812420de4bc2c3e6756",
+    "values": {
+      "breeding": {
+        "rowCrossEvolution": true,
+        "rowEvolutionMutationMultiplier": 1.0,
+        "crossFertilityMultiplier": 1.0
+      },
+      "gourds": {
+        "fruitChanceMultiplier": 1.0
+      },
+      "harvest": {
+        "dropMultiplier": 1.0
+      }
+    },
+    "liveOverridesVerified": false
+  },
+  "testDependency": {
+    "file": "G:\\Curse Forge Minecraft\\Instances\\Playtest- Eiegne Mods\\mods\\pamhc2crops-NEOFORGE-1.21.1-1.0.9.jar",
+    "sha256": "ebdb8aaf2bda8d4a46fb655af57b546f285a1ff15411bba691c18420064b84b5"
+  },
+  "coreVersionGuards": {
+    "server": {
+      "status": "UPGRADE",
+      "installed": {
+        "file": "D:\\guthub repositorys\\AgriCraft-core-regression-2026-11-23\\neoforge-port\\run\\playtest-server\\mods\\cropgenetics-0.2.16-alpha.jar",
+        "modId": "cropgenetics",
+        "version": "0.2.16-alpha",
+        "sha256": "66211cbff5a2c5cbb4230b85790158050c81d96f2f7dd6897f4dcca7e108c188"
+      },
+      "candidate": {
+        "file": "D:\\local-agent\\minecraft\\seed-origin-pam-0.2.17-alpha-2026-12-06\\cropgenetics-0.2.17-alpha.jar",
+        "modId": "cropgenetics",
+        "version": "0.2.17-alpha",
+        "sha256": "cf2bd36310f5d953b1b453a9877a8dbae0c0ec602b343fb953bce96c4251affa"
+      }
+    },
+    "client": {
+      "status": "UPGRADE",
+      "installed": {
+        "file": "G:\\Curse Forge Minecraft\\Instances\\Playtest- Eiegne Mods\\mods\\cropgenetics-0.2.16-alpha.jar",
+        "modId": "cropgenetics",
+        "version": "0.2.16-alpha",
+        "sha256": "66211cbff5a2c5cbb4230b85790158050c81d96f2f7dd6897f4dcca7e108c188"
+      },
+      "candidate": {
+        "file": "D:\\local-agent\\minecraft\\seed-origin-pam-0.2.17-alpha-2026-12-06\\cropgenetics-0.2.17-alpha.jar",
+        "modId": "cropgenetics",
+        "version": "0.2.17-alpha",
+        "sha256": "cf2bd36310f5d953b1b453a9877a8dbae0c0ec602b343fb953bce96c4251affa"
+      }
+    }
+  }
+}

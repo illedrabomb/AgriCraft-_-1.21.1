@@ -10,6 +10,10 @@
 - Entwicklungsbranch: `integration/neoforge-1211-consolidation`; niemals ungefragt auf `master` arbeiten oder mergen.
 - Hauptmod: `neoforge-port/`; Minecraft 1.21.1, NeoForge, Java 21.
 - Pam's HarvestCraft / Farmer's Delight als optionale Integrationen bzw. Add-ons behandeln; MineColonies erst später als separates optionales Add-on.
+- Jede Fremdmod-Integration bleibt ein eigenes Add-on-Modul mit eigener JAR im
+  selben Repository. Keine Pam-/Farmer-Pflanzendefinitionen, Speziallogik oder
+  erforderliche Fremdmod-Abhängigkeit in die Hauptmod zurückverschieben.
+  Die Hauptmod stellt nur allgemeine Schnittstellen und gemeinsame Regeln bereit.
 
 ## Umsetzung und Verifikation
 - Zusammenhängende Arbeitspakete bevorzugen; Arbeiten und Risiken nachvollziehbar dokumentieren.

@@ -13,6 +13,12 @@ neoForge {
     mods {
         'cropgenetics_pam' { sourceSet(sourceSets.main) }
     }
+    // Test sources also use Minecraft types through the core's public API.
+    // compileOnly project(':') does not export Minecraft to JUnit's classpath.
+    unitTest {
+        enable()
+        testedMod = mods.'cropgenetics_pam'
+    }
 }
 
 repositories { mavenCentral() }
@@ -22,8 +28,12 @@ dependencies {
     compileOnly project(':')
     testImplementation project(':')
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
-    testImplementation 'com.google.code.gson:gson:2.11.0'
+    // Use Minecraft/NeoForge's constrained Gson version in the test runtime.
+    testImplementation 'com.google.code.gson:gson'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // The test mod loader enforces this add-on's real required dependency.
+    // Keep the locally supplied Pam jar out of the distributed add-on JAR.
+    if (project.hasProperty('pamJar')) testRuntimeOnly files(project.property('pamJar'))
 }
 
 tasks.named('test', Test) { useJUnitPlatform() }
@@ -34,6 +44,7 @@ def addonMetadata = tasks.register('generateModMetadata', ProcessResources) {
         mod_id: 'cropgenetics_pam',
         mod_name: "Crop Genetics - Pam's HarvestCraft 2",
         mod_version: rootProject.mod_version,
+        core_version: rootProject.mod_version,
         mod_license: rootProject.mod_license,
         neo_version: rootProject.neo_version,
         minecraft_version_range: rootProject.minecraft_version_range,

@@ -1,5 +1,14 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Audit / Kandidat 0.2.17-alpha (06.12.2026):** Nutzer testet im **Singleplayer**.
+Client enthält Pam Crops, aber keinen Pam-Adapter. Fehlende eindeutige Samenherkunft
+wird beim erneuten Analysieren ergänzt. Hauptmod 240/240, getrenntes Pam-Add-on
+14/14 Tests mit echter Pam-JAR 1.0.9; beide Builds erfolgreich. Keine Pam-Definitionen
+in Haupt-JAR. Gefundene Konfigwerte entsprechen Standard, keine Live-Override-Abfrage.
+Beide 0.2.17-JARs bereitgelegt, noch nicht installiert; Minecraft vor Austausch
+regulär beenden. [Audit, Absprachen, Hashes und Grenzen](CORE_PAM_CONFIG_AUDIT_2026-12-06.md)
+· [Nachtests v1.10](test-tracker/CropGenetics-Herkunft-Pam-Nachtest-2026-12-06-v1.10.json).
+
 **Neuer v1.9-Export (06.12.2026, 20:34):** 6 pass, 1 fail, 3 blocked laut Nutzer.
 Samenbild: identische Gene, aber `original_seed` nur an einem Stack. Ein Rezept
 entspricht dem tatsächlich geladenen Katalog. Pam: Bean statt belegtem Bean Seed,

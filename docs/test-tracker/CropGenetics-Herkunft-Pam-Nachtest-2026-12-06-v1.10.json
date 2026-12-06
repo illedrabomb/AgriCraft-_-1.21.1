@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-0217-herkunft-pam-v1.10",
+  "title": "Crop Genetics 0.2.17-alpha – zwei gezielte Nachtests",
+  "description": "Nur fehlende Samenherkunft und Pam-Erkennung nach der neuen Installation prüfen. Frühere bestandene Tests nicht wiederholen. Modversion 0.2.17-alpha und Testdatei-Version 1.10 sind verschiedene Dinge. Du testest im Singleplayer; der integrierte Server verwendet die Mods deiner Clientinstanz. Pam bleibt eine eigene optionale Add-on-JAR. Befehle mit Operatorrechten im Minecraft-Chat, nicht in der Serverkonsole. Lesebefehle verändern nichts, give erzeugt Gegenstände. Alte Ergebnisse vorher als ZIP sichern; erst dann Tests laden. Keine neuen PASS voreingetragen.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.17-alpha",
+    "pamCrops": "1.0.9",
+    "pamAddon": "0.2.17-alpha",
+    "mode": "Singleplayer-Testwelt"
+  },
+  "tests": [
+    {
+      "id": "GE-13",
+      "category": "1 · Allgemeine Hauptmod-Korrektur",
+      "title": "Alte Karottensamen nach erneuter Analyse zusammenlegen",
+      "summary": "Ein alter Samen ohne gespeicherte Herkunft erhält diese beim Analysieren, wenn sie eindeutig ist.",
+      "steps": [
+        "Erst nach Installation von Crop Genetics 0.2.17-alpha testen. Du brauchst das alte nicht zusammenpassende Karottenpaar, einen Analysator und Platz im Inventar. Keine Samen umbenennen oder Daten mit Befehlen löschen.",
+        "Lege die beiden Samen getrennt auf den ersten und zweiten Hotbarplatz. Sichere mit den beiden Lesebefehlen unten ihre Daten. Bei unserem bekannten Paar hat nur einer die Herkunft minecraft:carrot, beide sind analysiert und haben 1/1/1.",
+        "Nimm den alten Samen ohne Herkunft aus der Hotbar und lege ihn einmal in den Analysator. Nimm ihn wieder heraus. ERWARTET: Gleiche Art und Werte, weiterhin genau ein Samen. Nun ist die Herkunft minecraft:carrot ergänzt.",
+        "Versuche beide Stapel zusammenzulegen. ERWARTET: Bei ansonsten gleichen Eigenschaften entsteht ein gemeinsamer Stapel mit unveränderter Gesamtmenge. Verschiedene Gene oder zusätzliche Eigenschaften müssen weiterhin getrennt bleiben.",
+        "Sichere die Itemdaten nachher. Bei einem besonderen eigenen Namen oder einer anderen bereits gespeicherten Herkunft darf nichts überschrieben oder gelöscht werden. Nach Speichern und erneutem Laden sollen Samen und Mengen erhalten sein."
+      ],
+      "expected": "Beim erneuten Analysieren wird nur eine fehlende eindeutige Herkunft ergänzt. Gleiche Samen passen danach zusammen, ohne Gen-, Mengen- oder Eigenschaftsverlust.",
+      "commands": [
+        {
+          "label": "Samen A im ersten Hotbarplatz lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Lege A in den ersten Platz der Schnellleiste. Minecraft zählt diesen Platz intern als Slot 0. Der ausgewählte Platz ist egal.",
+          "text": "/data get entity @s Inventory[{Slot:0b}]"
+        },
+        {
+          "label": "Samen B im zweiten Hotbarplatz lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Lege B in den zweiten Platz der Schnellleiste. Minecraft zählt diesen Platz intern als Slot 1.",
+          "text": "/data get entity @s Inventory[{Slot:1b}]"
+        },
+        {
+          "label": "A oder B vollständig lesen",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zuerst Samen A in der rechten Haupthand halten und Ausgabe sichern. Danach B auswählen, denselben Befehl ausführen und Ausgabe sichern. Nicht in der Serverkonsole ausführen: @s muss dein Spieler sein.",
+          "text": "/data get entity @s SelectedItem"
+        },
+        {
+          "label": "Genwerte des gehaltenen Samens",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Zeigt Art und Wachstum/Ertrag/Robustheit, sofern der Gegenstand diese Angaben besitzt. Fehlender Eintrag bedeutet nicht automatisch kaputt; unanalysierte normale Saat hat noch keine Genangaben.",
+          "text": "/data get entity @s SelectedItem.components.\"cropgenetics:genome\""
+        },
+        {
+          "label": "Analysezustand des gehaltenen Samens",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. 1b bedeutet analysiert. Fehlender Eintrag oder 0b ist nicht analysiert; die vollständigen Itemeigenschaften trotzdem vergleichen.",
+          "text": "/data get entity @s SelectedItem.components.\"cropgenetics:analyzed\""
+        },
+        {
+          "label": "Ursprüngliche Saat des gehaltenen Samens",
+          "context": "Minecraft-Chat (Operatorrechte)",
+          "description": "Nur lesen. Eine fehlende Herkunft bei einem älteren Samen kann ein Unterschied zwischen ansonsten ähnlich aussehenden Samen sein.",
+          "text": "/data get entity @s SelectedItem.components.\"cropgenetics:original_seed\""
+        }
+      ]
+    },
+    {
+      "id": "MOD-01",
+      "category": "2 · Separates Pam-Add-on",
+      "title": "Bean Seed und Agave Seed: Analysator und Pflanzstäbe",
+      "summary": "Nach Installation des eigenen Pam-Adapters beide Saaten im Singleplayer prüfen. Ein dedizierter Server ist dafür nicht nötig.",
+      "steps": [
+        "Nach Installation Minecraft vollständig neu starten. In der Modliste müssen Crop Genetics 0.2.17-alpha, Crop Genetics – Pam’s HarvestCraft 2 0.2.17-alpha und Pam’s Crops 1.0.9 stehen. Benutze deine entbehrliche Singleplayer-Testwelt.",
+        "Führe cropgenetics data summary und cropgenetics data pam mit den Knöpfen unten aus. ERWARTET: Pam-Arten sind aktiv; nicht mehr nur 16 Hauptmod-Pflanzen. Die Pam-Diagnose ist verfügbar. Bei Ladefehlern Ausgabe sichern und nicht weiter als bestanden werten.",
+        "Hole je zwei Bean Seeds und Agave Seeds mit den ausdrücklich erzeugenden Befehlen unten. Das Ernteprodukt Bean beziehungsweise Agave ist hier nicht der geprüfte Saatgegenstand.",
+        "Lege je einen normalen Samen in den Analysator und nimm ihn heraus. ERWARTET: Die Saat wird akzeptiert und kommt als analysierter genetischer Samen der passenden Pam-Art mit 1/1/1 zurück. Kein Samen fehlt und kein zusätzlicher entsteht.",
+        "Setze zwei einfache Pflanzstäbe auf bewässerten Acker bei Tageslicht. Pflanze jeweils den noch normalen Bean Seed und Agave Seed in Überleben ein. ERWARTET: Die Saatart wird erkannt. Bei erfüllten Pflanzenbedingungen erscheint die richtige Pflanze und genau ein Samen wird verbraucht. Eine konkrete Standortmeldung festhalten; das ist ein anderer Befund als unbekannte Saat.",
+        "Prüfe JEI für beide Arten: ERWARTET: Pflanzenhilfe ist verfügbar und beschreibt die geladenen Bedingungen. Agave aus der allgemeinen Erkennung hat nur die angegebenen allgemeinen Anbauregeln; es wird keine vollständige Übereinstimmung mit alten AgriCraft-Spezialregeln behauptet.",
+        "Lass ausreifen, ernte einmal mit rechts und baue die Pflanzstäbe anschließend ab. ERWARTET: Passendes Pam-Ernteprodukt und ein Samen mit erhaltener Art und Genetik. Speichere und lade die Testwelt erneut; prüfe, dass Pflanzen und Inventar erhalten bleiben. Das ist eine gezielte Bean-/Agave-Probe, keine Abnahme aller Pam-Pflanzen."
+      ],
+      "expected": "Der getrennt installierte Pam-Adapter erkennt Bean Seed und Agave Seed. Beide funktionieren bei erfüllten Bedingungen in Analysator und Pflanzstäben mit erhaltener Menge und Genetik. Hauptmod bleibt eigenständig.",
+      "commands": [
+        {
+          "label": "Pflanzenkatalog lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/cropgenetics data summary",
+          "description": "Nur lesen."
+        },
+        {
+          "label": "Pam-Diagnose lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/cropgenetics data pam",
+          "description": "Nur bei geladenem Pam-Adapter verfügbar; liest dessen Erkennungsstatus."
+        },
+        {
+          "label": "Ladefehler lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/cropgenetics data errors",
+          "description": "Nur lesen."
+        },
+        {
+          "label": "Zwei Bean Seeds erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:beanseeditem 2",
+          "description": "Erzeugt zwei Saatgegenstände. ID in der echten Pam-Registry im automatisierten Test geprüft."
+        },
+        {
+          "label": "Zwei Agave Seeds erzeugen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/give @s pamhc2crops:agaveseeditem 2",
+          "description": "Erzeugt zwei Saatgegenstände. ID in der echten Pam-Registry im automatisierten Test geprüft."
+        },
+        {
+          "label": "Gehaltenen Samen vollständig lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "text": "/data get entity @s SelectedItem",
+          "description": "Nur lesen. Jeden Samen einzeln in der rechten Hand halten und Ausgabe sichern."
+        }
+      ]
+    }
+  ]
+}

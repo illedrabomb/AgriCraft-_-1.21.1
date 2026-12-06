@@ -1,5 +1,12 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**0.2.17-alpha / Konfig- und Pam-Audit (06.12.2026):** Hauptmod 240/240 Tests,
+separates Pam-Add-on 14/14 mit echter Crops-JAR 1.0.9; Builds erfolgreich.
+Generische Ergänzung fehlender Herkunft und getrennte Add-on-Paketierung
+geprüft. Nutzerumgebung ist Singleplayer, Pam-Adapter fehlt im Client.
+Installation/Spielprüfung `GE-13` und `MOD-01` noch offen, keine neue Live-Abnahme.
+[Audit](CORE_PAM_CONFIG_AUDIT_2026-12-06.md) · [v1.10](test-tracker/CropGenetics-Herkunft-Pam-Nachtest-2026-12-06-v1.10.json).
+
 **Zuchtanzeigen 0.2.16-alpha (06.12.2026):** 236/236 JUnit und Build erfolgreich;
 Journal-Rezept nach Kind-Entdeckung, öffentliche Server-Zuchtrezepte in JEI.
 Installation/GUI-Nachprüfung offen: `UI-08-CHILD`, `UI-11-BREED` in

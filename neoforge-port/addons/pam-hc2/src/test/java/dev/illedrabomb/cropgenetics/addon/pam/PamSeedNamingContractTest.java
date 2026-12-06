@@ -24,6 +24,10 @@ class PamSeedNamingContractTest {
 
     @Test
     void ordinarySeedItemNameBecomesExpectedCrop() {
+        assertEquals("agave", RegisteredSeedCropDiscovery.inferredCropName(
+                ResourceLocation.parse("pamhc2crops:agaveseeditem"), POLICY).orElseThrow());
+        assertEquals("bean", RegisteredSeedCropDiscovery.inferredCropName(
+                ResourceLocation.parse("pamhc2crops:beanseeditem"), POLICY).orElseThrow());
         assertEquals("tomato", RegisteredSeedCropDiscovery.inferredCropName(
                 ResourceLocation.parse("pamhc2crops:tomatoseeditem"), POLICY).orElseThrow());
         assertEquals("rice", RegisteredSeedCropDiscovery.inferredCropName(

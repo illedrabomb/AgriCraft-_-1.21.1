@@ -1,5 +1,12 @@
 # Manueller v1.9-Export – 06.12.2026, 20:34 Europe/Berlin
 
+**Nachträgliche Umgebungskorrektur:** Nutzer bestätigt Singleplayer. Deshalb
+betrifft der Screenshot den integrierten Server der Clientinstanz. Der unten
+zusätzlich geprüfte dedizierte Serverordner ist dafür kein Ursachennachweis.
+In der Clientinstanz wurde die fehlende Mod-ID `cropgenetics_pam` inzwischen
+an allen aktiven JAR-Metadaten überprüft. [Aktueller Audit](../../CORE_PAM_CONFIG_AUDIT_2026-12-06.md).
+Originalresultate und Bilder bleiben unverändert.
+
 Quelle: `test-results-2026-12-06 (3).zip`. Die Suite stimmt inhaltlich mit der
 v1.9 im Repository überein und nennt Modversion 0.2.16-alpha.
 [Originalresultate](results-original.json), sechs Originalbilder und
