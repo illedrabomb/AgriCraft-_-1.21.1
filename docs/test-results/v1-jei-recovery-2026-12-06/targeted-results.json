@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-06",
+  "baseCommit": "c3920f9d8",
+  "environment": "Java 21 / Gradle 9.2.1 / NeoForge 21.1.265",
+  "outcome": "Core :test filtered to 3 classes and :build BUILD SUCCESSFUL; not a full test run or JEI gameplay check",
+  "results": [
+    {
+      "class": "dev.illedrabomb.cropgenetics.client.ClassicSeedAnalyzerGuiResourcesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:19:14.954Z",
+      "reportSha256": "6c0141ef908ce898eb6a5bd110e335b98407de8b09b21ffcd04884e00e091b5e"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.JournalMutationRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:19:15.170Z",
+      "reportSha256": "be6c3ef0b09b950c876dbdaf2894b54b237bad0e83850f6e136b423aef7c76e8"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.OriginalSeedRecoveryRemainderTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:19:15.187Z",
+      "reportSha256": "eb93472eb875df869e8f5c865485f422c90b45572a41a2f348756863fa908458"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "neoforge-port\\build\\libs\\cropgenetics-0.2.14-alpha.jar",
+      "sha256": "bd32ee93983c0d4c540b2b1b91c551685107c352ca055dd643180506049e4832"
+    }
+  ]
+}

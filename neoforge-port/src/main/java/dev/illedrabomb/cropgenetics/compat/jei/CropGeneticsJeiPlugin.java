@@ -88,6 +88,8 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         List<RecipeHolder<CraftingRecipe>> displays = new ArrayList<>();
+        List<ItemStack> recoveryEntryPoints = new ArrayList<>();
+        recoveryEntryPoints.add(new ItemStack(Items.PAPER));
         for (String id : SeedSpeciesCatalog.DEFAULT_SPECIES) {
             ItemStack genetic = CropItems.seedWithGenome(Genome.basic(id));
             // JEI runs on the client, where the authoritative plant catalogue
@@ -99,6 +101,10 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
             genetic.set(CropComponents.ORIGINAL_SEED.get(), original);
             var recovered = CropItems.recoverOriginalSeed(genetic);
             if (recovered.isEmpty()) continue;
+            // A bare genetic_seed has no species subtype and its info page is
+            // not reliably reachable from the concrete seeds shown by JEI.
+            recoveryEntryPoints.add(genetic.copy());
+            recoveryEntryPoints.add(recovered.get().copy());
             NonNullList<Ingredient> inputs = NonNullList.withSize(2, Ingredient.EMPTY);
             inputs.set(0, Ingredient.of(genetic));
             inputs.set(1, Ingredient.of(Items.PAPER));
@@ -118,7 +124,7 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
         // JEI's illustrative ShapelessRecipe cannot show the remainder of
         // our dynamic CustomRecipe. Explain clearly that paper is reusable,
         // even when many genetic seeds are recovered in succession.
-        registration.addItemStackInfo(List.of(CropItems.GENETIC_SEED.get().getDefaultInstance()),
+        registration.addItemStackInfo(recoveryEntryPoints,
                 Component.translatable("jei.cropgenetics.seed_recovery"));
 
         // An information page, not a fake crafting recipe: supported ordinary

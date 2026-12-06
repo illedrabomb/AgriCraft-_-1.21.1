@@ -1,5 +1,7 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**V1-JEI-Papierhinweis (06.12.2026):** Infoseite nun an konkrete Seed-Untertypen, Ursprungssaat und Papier gebunden. 9 gezielte Coretests und :build erfolgreich; JEI-Spielnachtest offen. [Umfang](V1_JEI_PAPER_HINT_2026-12-06.md).
+
 **V1-Karottenanalyse (06.12.2026):** normale analysierte Saat wird im Analyzer verlustfrei zum genetischen Seed normalisiert; Food-Defaults entfallen, gleiche Seedidentitäten stapeln. Fremde Komponenten bleiben geschützt. 22 gezielte Coretests bestanden, Live-Nachtest offen. [Umfang und Nachtest](V1_ANALYZED_SEED_FIX_2026-12-06.md).
 
 **V1-Kaktuskorrektur (06.12.2026):** Crop-Sticks-Kaktus ohne Dornen und freie-Seiten-Pflicht; Item-Entities vom optionalen Dornenschaden ausgeschlossen, Vanilla-Kaktus unverändert. 16 gezielte Core-JUnit-Tests bestanden; Live-Nachtest/Installation offen. [Umfang, Review und Nachtest](V1_CACTUS_FIX_2026-12-06.md).
