@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:sea_grass_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/seagrass",
+    "minecraft:block/seagrass",
+    "minecraft:block/seagrass",
+    "minecraft:block/seagrass",
+    "minecraft:block/seagrass",
+    "minecraft:block/seagrass",
+    "minecraft:block/seagrass",
+    "minecraft:block/seagrass"
+  ]
+}

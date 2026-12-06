@@ -38,7 +38,8 @@ public final class CropSpeciesNames {
             default -> null;
         };
         if (key != null) return Component.translatable(key);
-        String produceId = preferredProduceItem(id);
+        String produceId = SeedSpeciesCatalog.vanillaProduceForSpecies(id);
+        if (produceId == null) produceId = preferredProduceItem(id);
         if (produceId != null) {
             ResourceLocation produce = ResourceLocation.tryParse(produceId);
             if (produce != null) {

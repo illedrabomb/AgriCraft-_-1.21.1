@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:lily_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/lily_of_the_valley",
+    "minecraft:block/lily_of_the_valley",
+    "minecraft:block/lily_of_the_valley",
+    "minecraft:block/lily_of_the_valley",
+    "minecraft:block/lily_of_the_valley",
+    "minecraft:block/lily_of_the_valley",
+    "minecraft:block/lily_of_the_valley",
+    "minecraft:block/lily_of_the_valley"
+  ]
+}

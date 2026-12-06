@@ -15,8 +15,7 @@ public final class GeneticSeedItem extends Item {
     public GeneticSeedItem(Properties properties) {
         // Vanilla merges only matching item types AND all data components.
         // Thus equal genome/analysis/source metadata can stack while distinct
-        // genetic seeds remain separate. The analyzer itself still limits its
-        // slot to one item.
+        // genetic seeds remain separate, including in the analyzer's seed slot.
         super(properties.stacksTo(64));
     }
 

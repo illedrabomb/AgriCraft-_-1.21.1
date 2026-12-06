@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:spore_blossom_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/spore_blossom",
+    "minecraft:block/spore_blossom",
+    "minecraft:block/spore_blossom",
+    "minecraft:block/spore_blossom",
+    "minecraft:block/spore_blossom",
+    "minecraft:block/spore_blossom",
+    "minecraft:block/spore_blossom",
+    "minecraft:block/spore_blossom"
+  ]
+}

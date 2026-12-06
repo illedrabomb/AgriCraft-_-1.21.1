@@ -1,0 +1,164 @@
+[
+  {
+    "child": "minecraft:allium_plant",
+    "parent1": "minecraft:poppy_plant",
+    "parent2": "minecraft:orchid_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:bamboo_plant",
+    "parent1": "minecraft:sugarcane_plant",
+    "parent2": "minecraft:cactus_plant",
+    "chance": 0.5
+  },
+  {
+    "child": "minecraft:bluet_plant",
+    "parent1": "minecraft:dandelion_plant",
+    "parent2": "minecraft:lily_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:brown_mushroom_plant",
+    "parent1": "minecraft:potato_plant",
+    "parent2": "minecraft:carrot_plant",
+    "chance": 0.5
+  },
+  {
+    "child": "minecraft:cactus_plant",
+    "parent1": "minecraft:sugarcane_plant",
+    "parent2": "minecraft:potato_plant",
+    "chance": 0.5
+  },
+  {
+    "child": "minecraft:carrot_plant",
+    "parent1": "minecraft:wheat_plant",
+    "parent2": "minecraft:potato_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:cornflower_plant",
+    "parent1": "minecraft:orchid_plant",
+    "parent2": "minecraft:lily_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:crimson_fungus_plant",
+    "parent1": "minecraft:nether_wart_plant",
+    "parent2": "minecraft:poppy_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:daisy_plant",
+    "parent1": "minecraft:dandelion_plant",
+    "parent2": "minecraft:orchid_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:dandelion_plant",
+    "parent1": "minecraft:pumpkin_plant",
+    "parent2": "minecraft:wheat_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:kelp_plant",
+    "parent1": "minecraft:sea_grass_plant",
+    "parent2": "minecraft:bamboo_plant",
+    "chance": 0.5
+  },
+  {
+    "child": "minecraft:lily_plant",
+    "parent1": "minecraft:white_tulip_plant",
+    "parent2": "minecraft:daisy_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:melon_plant",
+    "parent1": "minecraft:sugarcane_plant",
+    "parent2": "minecraft:pumpkin_plant",
+    "chance": 0.25
+  },
+  {
+    "child": "minecraft:orange_tulip_plant",
+    "parent1": "minecraft:daisy_plant",
+    "parent2": "minecraft:orchid_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:orchid_plant",
+    "parent1": "minecraft:poppy_plant",
+    "parent2": "minecraft:dandelion_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:pink_tulip_plant",
+    "parent1": "minecraft:allium_plant",
+    "parent2": "minecraft:dandelion_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:poppy_plant",
+    "parent1": "minecraft:sugarcane_plant",
+    "parent2": "minecraft:melon_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:pumpkin_plant",
+    "parent1": "minecraft:carrot_plant",
+    "parent2": "minecraft:potato_plant",
+    "chance": 0.25
+  },
+  {
+    "child": "minecraft:red_mushroom_plant",
+    "parent1": "minecraft:potato_plant",
+    "parent2": "minecraft:carrot_plant",
+    "chance": 0.5
+  },
+  {
+    "child": "minecraft:red_tulip_plant",
+    "parent1": "minecraft:poppy_plant",
+    "parent2": "minecraft:allium_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:sea_grass_plant",
+    "parent1": "minecraft:wheat_plant",
+    "parent2": "minecraft:bamboo_plant",
+    "chance": 0.5
+  },
+  {
+    "child": "minecraft:sea_pickle_plant",
+    "parent1": "minecraft:sea_grass_plant",
+    "parent2": "minecraft:carrot_plant",
+    "chance": 0.5
+  },
+  {
+    "child": "minecraft:sugarcane_plant",
+    "parent1": "minecraft:wheat_plant",
+    "parent2": "minecraft:beet_root_plant",
+    "chance": 0.5
+  },
+  {
+    "child": "minecraft:sweet_berry_plant",
+    "parent1": "minecraft:sugarcane_plant",
+    "parent2": "minecraft:beet_root_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:warped_fungus_plant",
+    "parent1": "minecraft:nether_wart_plant",
+    "parent2": "minecraft:orchid_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:white_tulip_plant",
+    "parent1": "minecraft:daisy_plant",
+    "parent2": "minecraft:dandelion_plant",
+    "chance": 0.75
+  },
+  {
+    "child": "minecraft:wither_rose_plant",
+    "parent1": "minecraft:cornflower_plant",
+    "parent2": "minecraft:poppy_plant",
+    "chance": 0.75
+  }
+]

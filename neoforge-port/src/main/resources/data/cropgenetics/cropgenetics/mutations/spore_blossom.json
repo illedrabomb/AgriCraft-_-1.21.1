@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "mods": [
+    "minecraft"
+  ],
+  "chance": 0.5,
+  "child": "minecraft:spore_blossom_plant",
+  "parent1": "minecraft:orchid_plant",
+  "parent2": "minecraft:red_mushroom_plant",
+  "conditions": []
+}

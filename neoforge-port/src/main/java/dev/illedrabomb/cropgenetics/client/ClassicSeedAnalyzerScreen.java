@@ -6,6 +6,8 @@ import dev.illedrabomb.cropgenetics.content.CropItems;
 import dev.illedrabomb.cropgenetics.content.CropSpeciesNames;
 import dev.illedrabomb.cropgenetics.genetics.Genome;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -23,6 +25,10 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
             CropGeneticsMod.MOD_ID, "textures/gui/seed_analyzer_gui.png");
     private static final int PANEL_WIDTH = 186;
     private final boolean withChest;
+    private Button readBook;
+    private SeedJournalScreen journal;
+    private boolean journalPointerEvent;
+    private boolean swallowJournalRelease;
 
     public ClassicSeedAnalyzerScreen(T menu, Inventory inventory, Component title, boolean withChest) {
         super(menu, inventory, title);
@@ -34,8 +40,110 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
     }
 
     @Override
+    protected void init() {
+        super.init();
+        readBook = addRenderableWidget(Button.builder(
+                Component.translatable("screen.cropgenetics.analyzer.read_book"), b -> openJournal())
+                .bounds(leftPos + 49, topPos + 70, 35, 18)
+                .tooltip(Tooltip.create(Component.translatable("screen.cropgenetics.analyzer.read_book_help")))
+                .build());
+        readBook.active = canReadJournal();
+        if (journal != null) journal.init(minecraft, width, height);
+    }
+
+    private boolean canReadJournal() {
+        return menu.getCarried().isEmpty() && menu.slots.get(1).getItem().is(CropItems.SEED_JOURNAL.get());
+    }
+
+    private void openJournal() {
+        if (!canReadJournal()) return;
+        // Keep this exact container screen selected. Replacing it would call
+        // AbstractContainerScreen.removed() and disturb the owning menu.
+        journal = SeedJournalScreen.embedded(menu.slots.get(1).getItem(), this::closeJournal);
+        journal.init(minecraft, width, height);
+    }
+
+    private void closeJournal() {
+        // A return-button press must not release into a hidden inventory slot.
+        swallowJournalRelease |= journalPointerEvent;
+        journal = null;
+        setDragging(false);
+        setFocused(null);
+    }
+
+    @Override protected void containerTick() {
+        super.containerTick();
+        readBook.active = canReadJournal();
+        if (journal != null) {
+            if (!menu.slots.get(1).getItem().is(CropItems.SEED_JOURNAL.get())) closeJournal();
+            else {
+                journal.updateJournal(menu.slots.get(1).getItem());
+                journal.tick();
+            }
+        }
+    }
+
+    @Override public void onClose() {
+        if (journal != null) closeJournal();
+        else super.onClose();
+    }
+
+    @Override public void removed() {
+        journal = null;
+        super.removed();
+    }
+
+    @Override public boolean mouseClicked(double x, double y, int button) {
+        if (journal == null) return super.mouseClicked(x, y, button);
+        journalPointerEvent = true;
+        try { return journal.mouseClicked(x, y, button); }
+        finally { journalPointerEvent = false; }
+    }
+    @Override public boolean mouseReleased(double x, double y, int button) {
+        if (swallowJournalRelease) { swallowJournalRelease = false; return true; }
+        return journal != null ? journal.mouseReleased(x, y, button) : super.mouseReleased(x, y, button);
+    }
+    @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+        return journal != null ? journal.mouseDragged(x, y, button, dx, dy) : super.mouseDragged(x, y, button, dx, dy);
+    }
+    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        return journal != null ? journal.mouseScrolled(x, y, dx, dy) : super.mouseScrolled(x, y, dx, dy);
+    }
+    @Override public void mouseMoved(double x, double y) {
+        if (journal != null) journal.mouseMoved(x, y); else super.mouseMoved(x, y);
+    }
+    @Override public boolean keyPressed(int key, int scan, int mods) {
+        return journal != null ? journal.keyPressed(key, scan, mods) : super.keyPressed(key, scan, mods);
+    }
+    @Override public boolean keyReleased(int key, int scan, int mods) {
+        return journal != null ? journal.keyReleased(key, scan, mods) : super.keyReleased(key, scan, mods);
+    }
+    @Override public boolean charTyped(char character, int mods) {
+        return journal != null ? journal.charTyped(character, mods) : super.charTyped(character, mods);
+    }
+    @Override public int getGuiLeft() {
+        return journal != null ? JournalLayout.fit(width, height).left() : super.getGuiLeft();
+    }
+    @Override public int getGuiTop() {
+        return journal != null ? JournalLayout.fit(width, height).top() : super.getGuiTop();
+    }
+    @Override public int getXSize() {
+        return journal != null ? JournalLayout.fit(width, height).width() : super.getXSize();
+    }
+    @Override public int getYSize() {
+        return journal != null ? JournalLayout.fit(width, height).height() : super.getYSize();
+    }
+    @Override public net.minecraft.world.inventory.Slot getSlotUnderMouse() {
+        return journal != null ? null : super.getSlotUnderMouse();
+    }
+
+    @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
+        if (journal != null) {
+            journal.render(graphics, mouseX, mouseY, partialTick);
+            return;
+        }
+        // AbstractContainerScreen renders its own background exactly once.
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
     }

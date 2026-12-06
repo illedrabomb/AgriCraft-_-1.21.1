@@ -1,0 +1,446 @@
+{
+  "upstream": "https://github.com/AgriCraft/AgriPlants",
+  "commit": "9444e75828f66bd40adabb4aeca2544765408f8a",
+  "originalSources": [
+    {
+      "path": "minecraft/mutations/allium_mutation.json",
+      "sha": "56a91176350debd9fb7bcfba9bc99e300b333c9f",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/allium_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/bamboo_mutation.json",
+      "sha": "ac34fe1dc3006b5bcea0fc800188cf803899191b",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/bamboo_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/bluet_mutation.json",
+      "sha": "3279a1bf292df064e763f69cad95f7104df29166",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/bluet_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/brown_mushroom_mutation.json",
+      "sha": "435de80ca7cb2b929242bfc9a75d4333ba87010e",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/brown_mushroom_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/cactus_mutation.json",
+      "sha": "fb75061bf1d650091620d8c99cf1217932f80a19",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/cactus_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/carrot_mutation.json",
+      "sha": "6f8b473d155b766b3b5dafe2ec7d870a041e67b9",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/carrot_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/cornflower_mutation.json",
+      "sha": "6420da7b6ff7d2e74d322ea3ebe87b666eef4848",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/cornflower_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/crimson_fungus_mutation.json",
+      "sha": "51f1c8428712505c9a65f15db6a4d422bf8cb47d",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/crimson_fungus_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/daisy_mutation.json",
+      "sha": "479b40dfd6b7570333bf47eef7db66173d3ba57d",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/daisy_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/dandelion_mutation.json",
+      "sha": "70d0c170b25fb4ee496cdc90ae8566063ffe3e36",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/dandelion_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/kelp_mutation.json",
+      "sha": "043d53712cd595f142c41a402ae478aa563f3376",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/kelp_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/lily_mutation.json",
+      "sha": "f33c59c82cc51d55396216d80717f740bb432fc3",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/lily_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/melon_mutation.json",
+      "sha": "772e55c2022dc911369beadf806d8fe49f255290",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/melon_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/orange_tulip_mutation.json",
+      "sha": "89a31b95ab12857f2c8135d9b8a682d551a11ac6",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/orange_tulip_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/orchid_mutation.json",
+      "sha": "42c9e530432aebcc05d8b79381b4fa826e7d23c7",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/orchid_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/pink_tulip_mutation.json",
+      "sha": "24f8172ceb3642a799dc14f3ce22643cc6a1db62",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/pink_tulip_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/poppy_mutation.json",
+      "sha": "1f4cc20ff5436b5613a0b379e7091cb85f9fc291",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/poppy_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/pumpkin_mutation.json",
+      "sha": "0ae9809bd31bf084d0c0f40ac9088848c51ffcfe",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/pumpkin_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/red_mushroom_mutation.json",
+      "sha": "c9799f256de62c97a88bae8bd45e212137fdeadb",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/red_mushroom_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/red_tulip_mutation.json",
+      "sha": "750796d5e48a967402c5b99bcfb1b02924d84ce8",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/red_tulip_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/sea_grass_mutation.json",
+      "sha": "18984b3cd0cdfef278a3db54ee74c9d55e8f73ef",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/sea_grass_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/sea_pickle_mutation.json",
+      "sha": "22a3d378b4a3150c9cce1e0811f0b2226f3e139e",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/sea_pickle_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/sugarcane_mutation.json",
+      "sha": "b8b510d47899601242550fedc5dfd7ec10d41054",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/sugarcane_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/sweet_berry_mutation.json",
+      "sha": "3886f5bc35af251b6b017ca3e58079e65cd73233",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/sweet_berry_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/warped_fungus_mutation.json",
+      "sha": "f468514c0699dbd429496a481908ccee5a6bb210",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/warped_fungus_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/white_tulip_mutation.json",
+      "sha": "dd5891a4aed8262ce81fa230661d31174b01c3bd",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/white_tulip_mutation.json"
+    },
+    {
+      "path": "minecraft/mutations/wither_rose_mutation.json",
+      "sha": "d1938e341a95108376c9ea112e3d30c8c748dd81",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/mutations/wither_rose_mutation.json"
+    },
+    {
+      "path": "minecraft/plants/allium_plant.json",
+      "sha": "1c0f5ff63cc1890fc63c63caf7270a68766f102a",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/allium_plant.json"
+    },
+    {
+      "path": "minecraft/plants/bamboo_plant.json",
+      "sha": "a6ac22a1150dcd9d47efd1edcb4dceeb12366f2b",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/bamboo_plant.json"
+    },
+    {
+      "path": "minecraft/plants/beet_root_plant.json",
+      "sha": "62fbd10abcbedeeb11361d024050b7daff948910",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/beet_root_plant.json"
+    },
+    {
+      "path": "minecraft/plants/bluet_plant.json",
+      "sha": "b0a13dfb2a910ad4e80cda2ab23eb22d82ae4484",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/bluet_plant.json"
+    },
+    {
+      "path": "minecraft/plants/brown_mushroom_plant.json",
+      "sha": "c41b29179220e82922a4150cea71a98c83c55122",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/brown_mushroom_plant.json"
+    },
+    {
+      "path": "minecraft/plants/cactus_plant.json",
+      "sha": "3f5c6a1a33cf54eb2369705b024ea4d201b8239c",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/cactus_plant.json"
+    },
+    {
+      "path": "minecraft/plants/carrot_plant.json",
+      "sha": "6b4c9d08d4f37608ea0ad4e60a3417fadf4165c6",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/carrot_plant.json"
+    },
+    {
+      "path": "minecraft/plants/cornflower_plant.json",
+      "sha": "ff4653d5f196af31b0c6b73f0781ddecf662d9ce",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/cornflower_plant.json"
+    },
+    {
+      "path": "minecraft/plants/crimson_fungus_plant.json",
+      "sha": "f89701a545f57ecf96674287360be95ea33fe802",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/crimson_fungus_plant.json"
+    },
+    {
+      "path": "minecraft/plants/daisy_plant.json",
+      "sha": "dfb7c39a02287a2699b2cee733df77602a98c683",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/daisy_plant.json"
+    },
+    {
+      "path": "minecraft/plants/dandelion_plant.json",
+      "sha": "8831d3b4f794108efed08baf029c0d24a8af0942",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/dandelion_plant.json"
+    },
+    {
+      "path": "minecraft/plants/kelp_plant.json",
+      "sha": "a4fdaacdc157d4832e67d06eae89c7e13d30cd47",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/kelp_plant.json"
+    },
+    {
+      "path": "minecraft/plants/lily_plant.json",
+      "sha": "5c724ca44e36f4c0f38bcb796ca3a6307b8b42bb",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/lily_plant.json"
+    },
+    {
+      "path": "minecraft/plants/melon_plant.json",
+      "sha": "9741d4f7897759d44adb5f8cd7f34062a7060e5c",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/melon_plant.json"
+    },
+    {
+      "path": "minecraft/plants/nether_wart_plant.json",
+      "sha": "4b87750c66ac22ea0d51e022ffb9f2fdc3d1910a",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/nether_wart_plant.json"
+    },
+    {
+      "path": "minecraft/plants/orange_tulip_plant.json",
+      "sha": "055fb64bc13cda63905b435d76205fa5a7348b68",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/orange_tulip_plant.json"
+    },
+    {
+      "path": "minecraft/plants/orchid_plant.json",
+      "sha": "89c59210a6e42ff6889b48e0f974678dad07b2bd",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/orchid_plant.json"
+    },
+    {
+      "path": "minecraft/plants/pink_tulip_plant.json",
+      "sha": "2a3c27014fe62632397e8fd061e1373d4c66bfd6",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/pink_tulip_plant.json"
+    },
+    {
+      "path": "minecraft/plants/poppy_plant.json",
+      "sha": "8dc0246afc4c3e32aabc08de77791092d422ced8",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/poppy_plant.json"
+    },
+    {
+      "path": "minecraft/plants/potato_plant.json",
+      "sha": "eea720c9b14f6f1f03d0d21fd63188beb196b7a3",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/potato_plant.json"
+    },
+    {
+      "path": "minecraft/plants/pumpkin_plant.json",
+      "sha": "79e4f4722177ad263cddb1e78a01a37326677e5c",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/pumpkin_plant.json"
+    },
+    {
+      "path": "minecraft/plants/red_mushroom_plant.json",
+      "sha": "d0b06654f8c568fa7172a05d716a99c13dae1627",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/red_mushroom_plant.json"
+    },
+    {
+      "path": "minecraft/plants/red_tulip_plant.json",
+      "sha": "ba4a4d7b2d4b2047c4368a73b1bbff983d7952e1",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/red_tulip_plant.json"
+    },
+    {
+      "path": "minecraft/plants/sea_grass_plant.json",
+      "sha": "4eef567c319633ee9f19e463a6e615fedb18aa3b",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/sea_grass_plant.json"
+    },
+    {
+      "path": "minecraft/plants/sea_pickle_plant.json",
+      "sha": "95672d95c9901a115ebc19fa124cc1174d25caef",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/sea_pickle_plant.json"
+    },
+    {
+      "path": "minecraft/plants/sugarcane_plant.json",
+      "sha": "83293fed05d1ac95715b9d1d0992b1f77556e460",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/sugarcane_plant.json"
+    },
+    {
+      "path": "minecraft/plants/sweet_berry_plant.json",
+      "sha": "fc3b4e71a8df59ea8ab3ed435651cebcb2f59d6d",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/sweet_berry_plant.json"
+    },
+    {
+      "path": "minecraft/plants/warped_fungus_plant.json",
+      "sha": "bae289e3fdb1db05a98c621d8be98e0f3472cc3d",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/warped_fungus_plant.json"
+    },
+    {
+      "path": "minecraft/plants/wheat_plant.json",
+      "sha": "c130eade3808af24545852c9cd031e11c1665ca6",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/wheat_plant.json"
+    },
+    {
+      "path": "minecraft/plants/white_tulip_plant.json",
+      "sha": "9c2ea32e752f248a2719363cbd32ff5cfc021606",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/white_tulip_plant.json"
+    },
+    {
+      "path": "minecraft/plants/wither_rose_plant.json",
+      "sha": "d9985c9a52c3c097580043693b1283043a9e1325",
+      "url": "https://github.com/AgriCraft/AgriPlants/blob/9444e75828f66bd40adabb4aeca2544765408f8a/minecraft/plants/wither_rose_plant.json"
+    }
+  ],
+  "speciesAliases": {
+    "minecraft:sugarcane_plant": "minecraft:sugar_cane_plant"
+  },
+  "overworldStartSpecies": [
+    "minecraft:wheat_plant",
+    "minecraft:potato_plant",
+    "minecraft:beet_root_plant"
+  ],
+  "additionalNetherStart": "minecraft:nether_wart_plant",
+  "portPolicy": [
+    "Existing 16 plants and their established requirements/products are unchanged.",
+    "New flower species follow the current port flower convention: harvest the flower, then use ordinary vanilla dye crafting. Legacy clipping, callbacks, greenhouse structures and particles are not implemented by these data records.",
+    "Additional overworld plants use explicit farmland/light rules consistent with this port; original aquatic fluid, chemistry and season parity is not claimed.",
+    "Crimson and warped fungus use their matching nylium soil. Their original giant-fungus callback is not imported.",
+    "These are crop-stick species, not tree saplings or a change to ordinary vanilla planting."
+  ],
+  "new121Recipes": [
+    {
+      "version": "1.21.1-compat",
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.75,
+      "child": "minecraft:sunflower_plant",
+      "parent1": "minecraft:dandelion_plant",
+      "parent2": "minecraft:daisy_plant",
+      "conditions": []
+    },
+    {
+      "version": "1.21.1-compat",
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.75,
+      "child": "minecraft:lilac_plant",
+      "parent1": "minecraft:allium_plant",
+      "parent2": "minecraft:orchid_plant",
+      "conditions": []
+    },
+    {
+      "version": "1.21.1-compat",
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.75,
+      "child": "minecraft:rose_bush_plant",
+      "parent1": "minecraft:poppy_plant",
+      "parent2": "minecraft:red_tulip_plant",
+      "conditions": []
+    },
+    {
+      "version": "1.21.1-compat",
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.75,
+      "child": "minecraft:peony_plant",
+      "parent1": "minecraft:pink_tulip_plant",
+      "parent2": "minecraft:allium_plant",
+      "conditions": []
+    },
+    {
+      "version": "1.21.1-compat",
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.5,
+      "child": "minecraft:torchflower_plant",
+      "parent1": "minecraft:orange_tulip_plant",
+      "parent2": "minecraft:sunflower_plant",
+      "conditions": []
+    },
+    {
+      "version": "1.21.1-compat",
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.5,
+      "child": "minecraft:pitcher_plant",
+      "parent1": "minecraft:lily_plant",
+      "parent2": "minecraft:torchflower_plant",
+      "conditions": []
+    },
+    {
+      "version": "1.21.1-compat",
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.5,
+      "child": "minecraft:cocoa_plant",
+      "parent1": "minecraft:pumpkin_plant",
+      "parent2": "minecraft:brown_mushroom_plant",
+      "conditions": []
+    },
+    {
+      "version": "1.21.1-compat",
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.5,
+      "child": "minecraft:glow_berry_plant",
+      "parent1": "minecraft:sweet_berry_plant",
+      "parent2": "minecraft:red_mushroom_plant",
+      "conditions": []
+    },
+    {
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.5,
+      "child": "minecraft:pink_petals_plant",
+      "parent1": "minecraft:peony_plant",
+      "parent2": "minecraft:rose_bush_plant",
+      "conditions": []
+    },
+    {
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.5,
+      "child": "minecraft:spore_blossom_plant",
+      "parent1": "minecraft:orchid_plant",
+      "parent2": "minecraft:red_mushroom_plant",
+      "conditions": []
+    },
+    {
+      "enabled": true,
+      "mods": [
+        "minecraft"
+      ],
+      "chance": 0.5,
+      "child": "minecraft:chorus_flower_plant",
+      "parent1": "minecraft:wither_rose_plant",
+      "parent2": "minecraft:warped_fungus_plant",
+      "conditions": [],
+      "cropgenetics_allowed_dimensions": [
+        "minecraft:the_end"
+      ]
+    }
+  ]
+}

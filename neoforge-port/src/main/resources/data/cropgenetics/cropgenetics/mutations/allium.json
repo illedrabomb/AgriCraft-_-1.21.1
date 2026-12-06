@@ -1,0 +1,12 @@
+{
+  "version": "1.21.1-compat",
+  "enabled": true,
+  "mods": [
+    "minecraft"
+  ],
+  "chance": 0.75,
+  "child": "minecraft:allium_plant",
+  "parent1": "minecraft:poppy_plant",
+  "parent2": "minecraft:orchid_plant",
+  "conditions": []
+}

@@ -25,6 +25,6 @@ class SeedAnalyzerSlotRulesTest {
             assertFalse(analyzer.canPlaceItem(slot, journal));
             assertFalse(analyzer.canPlaceItem(slot, new ItemStack(Items.STICK)));
         }
-        assertEquals(1, analyzer.getMaxStackSize());
+        assertEquals(64, analyzer.getMaxStackSize());
     }
 }

@@ -3,9 +3,9 @@ package dev.illedrabomb.cropgenetics.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.illedrabomb.cropgenetics.content.CropSpeciesNames;
 import dev.illedrabomb.cropgenetics.content.SeedJournalItem;
-import dev.illedrabomb.cropgenetics.content.SeedSpeciesCatalog;
 import dev.illedrabomb.cropgenetics.content.CropItems;
 import dev.illedrabomb.cropgenetics.content.CropComponents;
+import dev.illedrabomb.cropgenetics.data.PlantConditionsView;
 import dev.illedrabomb.cropgenetics.genetics.Genome;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -19,64 +19,85 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * A standalone, client-side book for the server-saved journal entries.
- * No extra mod or custom network channel is required: the journal ItemStack
- * already synchronizes its data component to the client.
- */
+/** Read-only book. Can also be rendered inside an existing analyzer screen. */
 public final class SeedJournalScreen extends Screen {
     private static final int ENTRIES_PER_PAGE = 7;
     private static final int GUIDE_PAGES = 4;
-    private static final int MUTATIONS_PER_PAGE = 3;
-    private final List<String> discovered;
-    private final List<SeedJournalItem.MutationHint> mutations;
+    private static final int MUTATIONS_PER_PAGE = 2;
+    private List<String> discovered;
+    private List<SeedJournalItem.MutationHint> mutations = List.of();
+    private PlantConditionsView lastRules;
+    private final Runnable embeddedClose;
+    private JournalLayout layout;
     private int page;
-    private Button previous;
-    private Button next;
-    private Button back;
-    private Button overlayKeyButton;
-    private Button mutationLinksButton;
+    private Button previous, next, back, overlayKeyButton, mutationLinksButton;
     private boolean awaitingOverlayKey;
     private String selectedSpecies;
 
-    private SeedJournalScreen(ItemStack journal) {
+    private SeedJournalScreen(ItemStack journal, Runnable embeddedClose) {
         super(Component.translatable("screen.cropgenetics.journal"));
         this.discovered = SeedJournalItem.discovered(journal);
-        this.mutations = SeedJournalItem.knownMutations(journal);
+        this.embeddedClose = embeddedClose;
     }
 
     public static void open(ItemStack journal) {
-        Minecraft.getInstance().setScreen(new SeedJournalScreen(journal.copy()));
+        Minecraft.getInstance().setScreen(new SeedJournalScreen(journal.copy(), null));
     }
 
-    private int discoveryPages() {
-        return Math.max(1, (discovered.size() + ENTRIES_PER_PAGE - 1) / ENTRIES_PER_PAGE);
+    /** Does not select a new Minecraft screen or touch a container/item. */
+    public static SeedJournalScreen embedded(ItemStack journal, Runnable close) {
+        return new SeedJournalScreen(journal.copy(), java.util.Objects.requireNonNull(close));
     }
 
+    public void updateJournal(ItemStack journal) {
+        List<String> current = SeedJournalItem.discovered(journal);
+        if (!discovered.equals(current)) {
+            discovered = current;
+            if (selectedSpecies != null && !discovered.contains(selectedSpecies)) selectedSpecies = null;
+            lastRules = null;
+            refreshRecipes();
+        }
+    }
+
+    private int discoveryPages() { return Math.max(1, (discovered.size() + 6) / 7); }
     private int totalPages() {
-        return GUIDE_PAGES + discoveryPages()
-                + Math.max(1, (mutations.size() + MUTATIONS_PER_PAGE - 1) / MUTATIONS_PER_PAGE);
+        return GUIDE_PAGES + discoveryPages() + Math.max(1, (mutations.size() + 1) / 2);
     }
 
-    @Override
-    protected void init() {
+    private void refreshRecipes() {
+        PlantConditionsView rules = ClientPlantConditions.current().orElse(null);
+        if (rules != lastRules || lastRules == null) {
+            lastRules = rules;
+            mutations = JournalRecipeView.forBook(discovered, rules);
+            page = Math.min(page, totalPages() - 1);
+            updateButtons();
+        }
+    }
+
+    @Override public void tick() { refreshRecipes(); }
+
+    @Override protected void init() {
         super.init();
-        int center = width / 2;
-        int bottom = height / 2 + 84;
-        previous = addRenderableWidget(Button.builder(Component.literal("<"),
-                button -> changePage(-1)).bounds(center - 93, bottom, 40, 20).build());
-        next = addRenderableWidget(Button.builder(Component.literal(">"),
-                button -> changePage(1)).bounds(center + 53, bottom, 40, 20).build());
-        back = addRenderableWidget(Button.builder(
-                Component.translatable("screen.cropgenetics.journal_back"),
-                button -> { selectedSpecies = null; updateButtons(); })
-                .bounds(center - 44, bottom, 88, 20).build());
+        layout = JournalLayout.fit(width, height);
+        int bottom = layout.navigationY();
+        previous = addRenderableWidget(Button.builder(Component.literal("<"), b -> changePage(-1))
+                .bounds(layout.left() + 14, bottom, 36, 20).build());
+        next = addRenderableWidget(Button.builder(Component.literal(">"), b -> changePage(1))
+                .bounds(layout.left() + layout.width() - 50, bottom, 36, 20).build());
+        back = addRenderableWidget(Button.builder(Component.translatable("screen.cropgenetics.journal_back"),
+                b -> { selectedSpecies = null; updateButtons(); })
+                .bounds(layout.firstX(), layout.top() + layout.height() - 66, layout.pageWidth(), 18).build());
         overlayKeyButton = addRenderableWidget(Button.builder(Component.empty(),
-                button -> { awaitingOverlayKey = true; updateButtons(); })
-                .bounds(center - 97, height / 2 - 64, 194, 20).build());
-        mutationLinksButton = addRenderableWidget(Button.builder(Component.empty(),
-                button -> openSelectedMutationLinks())
-                .bounds(center - 95, height / 2 + 35, 190, 18).build());
+                b -> { awaitingOverlayKey = true; updateButtons(); })
+                .bounds(layout.firstX(), layout.top() + 39, layout.pageWidth(), 20).build());
+        mutationLinksButton = addRenderableWidget(Button.builder(Component.empty(), b -> openSelectedMutationLinks())
+                .bounds(layout.spread() ? layout.secondX() : layout.firstX(),
+                        layout.top() + layout.height() - 66, layout.pageWidth(), 18).build());
+        if (embeddedClose != null) {
+            addRenderableWidget(Button.builder(Component.translatable("screen.cropgenetics.journal.return_analyzer"),
+                    b -> onClose()).bounds(width / 2 - 54, bottom, 108, 20).build());
+        }
+        refreshRecipes();
         updateButtons();
     }
 
@@ -87,19 +108,26 @@ public final class SeedJournalScreen extends Screen {
         updateButtons();
     }
 
+    private boolean relates(SeedJournalItem.MutationHint hint) {
+        return selectedSpecies != null && (selectedSpecies.equals(hint.parentA())
+                || selectedSpecies.equals(hint.parentB()) || selectedSpecies.equals(hint.child()));
+    }
+
     private void updateButtons() {
         if (previous != null) previous.active = page > 0;
         if (next != null) next.active = page + 1 < totalPages();
         if (back != null) back.visible = selectedSpecies != null;
         if (mutationLinksButton != null) {
-            long related = mutations.stream().filter(hint -> relatesToSelectedSpecies(hint)).count();
+            long related = mutations.stream().filter(this::relates).count();
             mutationLinksButton.visible = selectedSpecies != null;
             mutationLinksButton.active = related > 0;
-            mutationLinksButton.setMessage(Component.translatable(
-                    "screen.cropgenetics.journal_related_mutations", related));
+            mutationLinksButton.setMessage(Component.translatable("screen.cropgenetics.journal_related_mutations", related));
+            // In compact mode leave the return-to-list action above this one.
+            if (layout != null && !layout.spread())
+                mutationLinksButton.setY(layout.top() + layout.height() - 88);
         }
         if (overlayKeyButton != null) {
-            overlayKeyButton.visible = page == 3;
+            overlayKeyButton.visible = page == 3 && selectedSpecies == null;
             overlayKeyButton.setMessage(awaitingOverlayKey
                     ? Component.translatable("screen.cropgenetics.overlay_key_waiting")
                     : Component.translatable("screen.cropgenetics.overlay_key_current",
@@ -107,170 +135,181 @@ public final class SeedJournalScreen extends Screen {
         }
     }
 
-    private boolean relatesToSelectedSpecies(SeedJournalItem.MutationHint hint) {
-        return selectedSpecies != null && (selectedSpecies.equals(hint.parentA())
-                || selectedSpecies.equals(hint.parentB()) || selectedSpecies.equals(hint.child()));
-    }
-
     private void openSelectedMutationLinks() {
-        for (int index = 0; index < mutations.size(); index++) {
-            if (!relatesToSelectedSpecies(mutations.get(index))) continue;
-            page = GUIDE_PAGES + discoveryPages() + index / MUTATIONS_PER_PAGE;
+        for (int i = 0; i < mutations.size(); i++) {
+            if (!relates(mutations.get(i))) continue;
+            page = GUIDE_PAGES + discoveryPages() + i / MUTATIONS_PER_PAGE;
             selectedSpecies = null;
             updateButtons();
             return;
         }
     }
 
-    @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        // Screen.render() calls this before rendering its widgets in 1.21.1.
-        // Drawing the book in render() and calling super.render() afterward
-        // would blur the already drawn text a second time.
+    @Override public void onClose() {
+        if (embeddedClose != null) embeddedClose.run();
+        else super.onClose();
+    }
+
+    @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        // Draw only from Screen.render's background hook: never blur drawn text twice.
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
-        int left = width / 2 - 112;
-        int top = height / 2 - 101;
-        graphics.fill(left, top, left + 224, top + 206, 0xFF3A2415);
-        graphics.fill(left + 5, top + 5, left + 219, top + 201, 0xFFE6D4A8);
-        if (page < GUIDE_PAGES) {
-            renderGuidePage(graphics, left, top);
-        } else if (page < GUIDE_PAGES + discoveryPages()) {
-            renderDiscoveredPage(graphics, left, top, mouseX, mouseY);
-        } else {
-            renderMutationPage(graphics, left, top);
+        int l = layout.left(), t = layout.top(), w = layout.width(), h = layout.height();
+        graphics.fill(l, t, l + w, t + h, 0xFF493322);
+        graphics.fill(l + 4, t + 3, l + w - 4, t + h - 4, 0xFFCAB486);
+        graphics.fill(l + 8, t + 7, l + w - 8, t + h - 8, 0xFFF0E3C4);
+        if (layout.spread()) {
+            graphics.fill(l + w / 2 - 3, t + 8, l + w / 2 + 3, t + h - 8, 0xFFBAA67D);
+            graphics.fill(l + w / 2 - 1, t + 8, l + w / 2 + 1, t + h - 8, 0xFF8F7756);
         }
+        if (page < GUIDE_PAGES) renderGuide(graphics, mouseX, mouseY);
+        else if (page < GUIDE_PAGES + discoveryPages()) renderDiscovered(graphics, mouseX, mouseY);
+        else renderMutations(graphics, mouseX, mouseY);
         graphics.drawCenteredString(font, Component.literal((page + 1) + " / " + totalPages()),
-                width / 2, top + 166, 0x694B30);
+                width / 2, t + h - 42, 0x796342);
     }
 
-    private void renderGuidePage(GuiGraphics graphics, int left, int top) {
-        String heading = switch (page) {
-            case 0 -> "screen.cropgenetics.journal_intro";
-            case 1 -> "screen.cropgenetics.journal_genetics";
-            case 2 -> "screen.cropgenetics.journal_crossing";
-            default -> "screen.cropgenetics.journal_overlay";
+    private void heading(GuiGraphics g, Component text, int x) {
+        g.drawString(font, font.plainSubstrByWidth(text.getString(), layout.pageWidth()),
+                x, layout.top() + 17, 0x54351C, false);
+    }
+
+    private void paragraph(GuiGraphics g, Component text, int x, int y, int maxWidth, int bottom) {
+        if (y + font.lineHeight > bottom) return;
+        var lines = font.split(text, maxWidth);
+        for (var line : lines) {
+            if (y + font.lineHeight > bottom) break;
+            g.drawString(font, line, x, y, 0x49301C, false);
+            y += font.lineHeight + 2;
+        }
+    }
+
+    private void icon(GuiGraphics g, ItemStack stack, int x, int y, float scale) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(scale, scale, 1);
+        g.renderItem(stack, 0, 0);
+        g.pose().popPose();
+    }
+
+    private void renderGuide(GuiGraphics g, int mouseX, int mouseY) {
+        String key = switch (page) {
+            case 0 -> "intro"; case 1 -> "genetics"; case 2 -> "crossing"; default -> "overlay";
         };
-        graphics.drawCenteredString(font, Component.translatable(heading), width / 2,
-                top + 18, 0x54351C);
-        for (int line = 0; line < 6; line++) {
-            // On the overlay page, the live editable key label replaces line 0.
-            if (page == 3 && line == 0) continue;
-            graphics.drawString(font, Component.translatable(
-                    "screen.cropgenetics.guide_" + page + "_" + line),
-                    left + 15, top + 45 + line * 19, 0x49301C, false);
+        heading(g, Component.translatable("screen.cropgenetics.journal_" + key), layout.firstX());
+        int y = layout.top() + (page == 3 ? 66 : 43);
+        for (int line = page == 3 ? 1 : 0; line < 6; line++) {
+            Component text = Component.translatable("screen.cropgenetics.guide_" + page + "_" + line);
+            paragraph(g, text, layout.firstX(), y, layout.pageWidth(), layout.top() + layout.height() - 50);
+            y += Math.max(18, font.split(text, layout.pageWidth()).size() * (font.lineHeight + 2) + 4);
         }
-    }
-
-    @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (awaitingOverlayKey) {
-            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
-                awaitingOverlayKey = false;
-            } else if (keyCode == GLFW.GLFW_KEY_BACKSPACE
-                    || keyCode == GLFW.GLFW_KEY_DELETE) {
-                applyOverlayKey(InputConstants.UNKNOWN);
-            } else if (keyCode != GLFW.GLFW_KEY_UNKNOWN || scanCode > 0) {
-                // Non-standard keyboard layouts can report a scan code
-                // without a GLFW key symbol; allow Vanilla's SCANCODE binding.
-                applyOverlayKey(JournalKeyInput.resolve(keyCode, scanCode));
-            }
-            updateButtons();
-            return true;
-        }
-        return super.keyPressed(keyCode, scanCode, modifiers);
-    }
-
-    private void applyOverlayKey(InputConstants.Key key) {
-        // Use Vanilla's own options path so the Controls screen, dispatch
-        // lookup and options.txt agree immediately and across restarts.
-        Minecraft client = Minecraft.getInstance();
-        KeyMapping binding = CropGeneticsClient.TOGGLE_CROP_OVERLAY;
-        client.options.setKey(binding, key);
-        KeyMapping.resetMapping();
-        client.options.save();
-        awaitingOverlayKey = false;
-    }
-
-    private void renderDiscoveredPage(GuiGraphics graphics, int left, int top, int mouseX, int mouseY) {
-        if (selectedSpecies != null) {
-            renderPlantDetail(graphics, left, top, selectedSpecies);
-            return;
-        }
-        graphics.drawCenteredString(font, title, width / 2, top + 15, 0x54351C);
-        graphics.drawCenteredString(font,
-                Component.translatable("screen.cropgenetics.journal_count", discovered.size()),
-                width / 2, top + 32, 0x694B30);
-        if (discovered.isEmpty()) {
-            graphics.drawCenteredString(font,
-                    Component.translatable("screen.cropgenetics.journal_empty"),
-                    width / 2, top + 80, 0x674A31);
-            return;
-        }
-        int start = (page - GUIDE_PAGES) * ENTRIES_PER_PAGE;
-        int end = Math.min(start + ENTRIES_PER_PAGE, discovered.size());
-        for (int i = start; i < end; i++) {
-            String species = discovered.get(i);
-            int y = top + 48 + (i - start) * 17;
-            boolean hovered = mouseX >= left + 15 && mouseX < left + 209
-                    && mouseY >= y - 4 && mouseY < y + 13;
-            // Make the selectable research entries visible as interactive
-            // rows. The hover region matches mouseClicked exactly.
-            if (hovered) graphics.fill(left + 13, y - 5, left + 210, y + 13, 0x40694B30);
-            graphics.renderItem(iconFor(species), left + 17, y - 4);
-            Component speciesLabel = CropSpeciesNames.label(species);
-            String text = speciesLabel.getString();
-            graphics.drawString(font, font.plainSubstrByWidth(text, 159),
-                    left + 39, y, 0x49301C, false);
-            if (hovered && font.width(text) > 159) {
-                // Names from optional datapacks can exceed a book column.
-                // Keep the full localized name accessible without clipping.
-                graphics.renderTooltip(font, speciesLabel, mouseX, mouseY);
+        if (layout.spread()) {
+            heading(g, Component.translatable("screen.cropgenetics.journal.pictures"), layout.secondX());
+            var pictures = List.of(CropItems.CROP_STICKS.get().getDefaultInstance(),
+                    CropItems.SEED_ANALYZER.get().getDefaultInstance(), CropItems.SEED_JOURNAL.get().getDefaultInstance());
+            for (int i = 0; i < pictures.size(); i++) {
+                int iy = layout.top() + 42 + i * 44;
+                icon(g, pictures.get(i), layout.secondX() + 3, iy, 1.5F);
+                paragraph(g, pictures.get(i).getHoverName(), layout.secondX() + 34, iy + 3,
+                        layout.pageWidth() - 34, iy + 36);
             }
         }
     }
 
-    private void renderMutationPage(GuiGraphics graphics, int left, int top) {
-        graphics.drawCenteredString(font,
-                Component.translatable("screen.cropgenetics.journal_mutations"),
-                width / 2, top + 15, 0x54351C);
+    private void renderDiscovered(GuiGraphics g, int mouseX, int mouseY) {
+        if (selectedSpecies != null) { renderDetail(g, mouseX, mouseY); return; }
+        heading(g, Component.translatable("screen.cropgenetics.journal_count", discovered.size()), layout.firstX());
+        int first = (page - GUIDE_PAGES) * ENTRIES_PER_PAGE;
+        if (discovered.isEmpty()) paragraph(g, Component.translatable("screen.cropgenetics.journal_empty"),
+                layout.firstX(), layout.top() + 65, layout.pageWidth(), layout.top() + 150);
+        for (int row = 0; row < ENTRIES_PER_PAGE && first + row < discovered.size(); row++) {
+            String species = discovered.get(first + row);
+            int y = layout.top() + 42 + row * 20;
+            boolean hover = mouseX >= layout.firstX() && mouseX < layout.firstX() + layout.pageWidth()
+                    && mouseY >= y - 2 && mouseY < y + 18;
+            g.fill(layout.firstX(), y - 2, layout.firstX() + layout.pageWidth(), y + 18,
+                    hover ? 0xFFE0CCA6 : 0xFFF7EED9);
+            g.renderItem(iconFor(species), layout.firstX() + 2, y);
+            g.drawString(font, font.plainSubstrByWidth(CropSpeciesNames.label(species).getString(), layout.pageWidth() - 25),
+                    layout.firstX() + 23, y + 4, 0x49301C, false);
+            if (hover) g.renderTooltip(font, CropSpeciesNames.label(species), mouseX, mouseY);
+        }
+        if (layout.spread()) {
+            heading(g, Component.translatable("screen.cropgenetics.journal.select_plant"), layout.secondX());
+            icon(g, CropItems.SEED_JOURNAL.get().getDefaultInstance(), layout.secondX() + 12, layout.top() + 45, 2);
+            paragraph(g, Component.translatable("screen.cropgenetics.journal.select_help"), layout.secondX(),
+                    layout.top() + 91, layout.pageWidth(), layout.top() + 167);
+        }
+    }
+
+    private void renderDetail(GuiGraphics g, int mouseX, int mouseY) {
+        heading(g, Component.translatable("screen.cropgenetics.journal_plant_detail"), layout.firstX());
+        icon(g, iconFor(selectedSpecies), layout.firstX() + 3, layout.top() + 42, 2);
+        paragraph(g, CropSpeciesNames.label(selectedSpecies), layout.firstX() + 43, layout.top() + 43,
+                layout.pageWidth() - 43, layout.top() + 78);
+        paragraph(g, Component.translatable("screen.cropgenetics.journal_unlocked"), layout.firstX(),
+                layout.top() + 86, layout.pageWidth(), layout.top() + 112);
+        paragraph(g, Component.translatable("screen.cropgenetics.journal_seed_values"), layout.firstX(),
+                layout.top() + 113, layout.pageWidth(), layout.top() + 138);
+        if (layout.spread()) {
+            heading(g, Component.translatable("screen.cropgenetics.journal_mutations"), layout.secondX());
+            var related = mutations.stream().filter(this::relates).limit(2).toList();
+            if (related.isEmpty()) paragraph(g, Component.translatable("screen.cropgenetics.journal_no_mutations"),
+                    layout.secondX(), layout.top() + 45, layout.pageWidth(), layout.top() + 150);
+            for (int i = 0; i < related.size(); i++) recipeCard(g, related.get(i), layout.secondX(),
+                    layout.top() + 37 + i * 59, layout.pageWidth(), mouseX, mouseY);
+        }
+    }
+
+    private void renderMutations(GuiGraphics g, int mouseX, int mouseY) {
+        int x = layout.secondX();
+        heading(g, Component.translatable("screen.cropgenetics.journal_mutations"), x);
         if (mutations.isEmpty()) {
-            graphics.drawWordWrap(font,
-                    Component.translatable("screen.cropgenetics.journal_no_mutations"),
-                    left + 17, top + 70, 190, 0x674A31);
-            return;
+            paragraph(g, Component.translatable(lastRules == null ? "jei.cropgenetics.conditions.pending"
+                    : "screen.cropgenetics.journal_no_mutations"), x, layout.top() + 45,
+                    layout.pageWidth(), layout.top() + 160);
         }
-        int mutationPage = page - GUIDE_PAGES - discoveryPages();
-        int start = mutationPage * MUTATIONS_PER_PAGE;
-        int end = Math.min(start + MUTATIONS_PER_PAGE, mutations.size());
-        for (int i = start; i < end; i++) {
-            SeedJournalItem.MutationHint hint = mutations.get(i);
-            int y = top + 37 + (i - start) * 41;
-            graphics.drawString(font, CropSpeciesNames.label(hint.parentA()),
-                    left + 17, y, 0x49301C, false);
-            graphics.drawString(font, Component.literal("+").append(
-                    CropSpeciesNames.label(hint.parentB())),
-                    left + 17, y + 12, 0x49301C, false);
-            graphics.drawString(font, Component.literal("→ ").append(
-                    CropSpeciesNames.label(hint.child())),
-                    left + 17, y + 24, 0x34502A, false);
+        int first = (page - GUIDE_PAGES - discoveryPages()) * MUTATIONS_PER_PAGE;
+        for (int row = 0; row < MUTATIONS_PER_PAGE && first + row < mutations.size(); row++)
+            recipeCard(g, mutations.get(first + row), x, layout.top() + 37 + row * 62,
+                    layout.pageWidth(), mouseX, mouseY);
+        if (layout.spread()) {
+            heading(g, Component.translatable("screen.cropgenetics.journal_crossing"), layout.firstX());
+            icon(g, CropItems.CROP_STICKS.get().getDefaultInstance(), layout.firstX() + 4, layout.top() + 42, 2);
+            paragraph(g, Component.translatable("screen.cropgenetics.journal.recipe_setup"),
+                    layout.firstX(), layout.top() + 84, layout.pageWidth(), layout.top() + 167);
         }
-        graphics.drawString(font,
-                Component.translatable("screen.cropgenetics.journal_conditions"),
-                left + 15, top + 154, 0x694B30, false);
+        g.drawString(font, font.plainSubstrByWidth(Component.translatable(
+                "screen.cropgenetics.journal.site_note").getString(), layout.pageWidth()),
+                x, layout.top() + layout.height() - 58, 0x796342, false);
     }
 
-    /** Click a discovered plant to open its species page. */
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0 && selectedSpecies == null && page >= GUIDE_PAGES
-                && page < GUIDE_PAGES + discoveryPages()) {
-            int left = width / 2 - 112;
-            int top = height / 2 - 101;
+    private void recipeCard(GuiGraphics g, SeedJournalItem.MutationHint hint, int x, int y, int w,
+                            int mouseX, int mouseY) {
+        g.fill(x, y, x + w, y + 56, 0xFFE1D0AD);
+        g.fill(x + 1, y + 1, x + w - 1, y + 55, 0xFFF8EFD9);
+        String[] species = {hint.parentA(), hint.parentB(), hint.child()};
+        for (int i = 0; i < 3; i++) {
+            int center = x + w * (2 * i + 1) / 6;
+            g.fill(center - 11, y + 5, center + 11, y + 27, i == 2 ? 0xFFD8E1B7 : 0xFFE8D9BC);
+            g.renderItem(iconFor(species[i]), center - 8, y + 8);
+            Component name = CropSpeciesNames.label(species[i]);
+            String clipped = font.plainSubstrByWidth(name.getString(), w / 3 - 6);
+            g.drawString(font, clipped, center - font.width(clipped) / 2, y + 34,
+                    i == 2 ? 0x34502A : 0x49301C, false);
+            if (mouseX >= center - w / 6 && mouseX < center + w / 6 && mouseY >= y && mouseY < y + 56)
+                g.renderTooltip(font, name, mouseX, mouseY);
+        }
+        g.drawString(font, "+", x + w / 3 - 3, y + 12, 0x796342, false);
+        g.drawString(font, "→", x + w * 2 / 3 - 3, y + 12, 0x796342, false);
+    }
+
+    @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && selectedSpecies == null && page >= GUIDE_PAGES && page < GUIDE_PAGES + discoveryPages()) {
             int first = (page - GUIDE_PAGES) * ENTRIES_PER_PAGE;
-            if (mouseX >= left + 15 && mouseX < left + 209) {
+            if (mouseX >= layout.firstX() && mouseX < layout.firstX() + layout.pageWidth()) {
                 for (int row = 0; row < ENTRIES_PER_PAGE && first + row < discovered.size(); row++) {
-                    int y = top + 48 + row * 17;
-                    if (mouseY >= y - 4 && mouseY < y + 13) {
+                    int y = layout.top() + 42 + row * 20;
+                    if (mouseY >= y - 2 && mouseY < y + 18) {
                         selectedSpecies = discovered.get(first + row);
                         updateButtons();
                         return true;
@@ -281,66 +320,39 @@ public final class SeedJournalScreen extends Screen {
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private void renderPlantDetail(GuiGraphics graphics, int left, int top, String species) {
-        graphics.drawCenteredString(font,
-                Component.translatable("screen.cropgenetics.journal_plant_detail"),
-                width / 2, top + 18, 0x54351C);
-        graphics.renderItem(iconFor(species), left + 17, top + 43);
-        graphics.drawString(font,
-                font.plainSubstrByWidth(CropSpeciesNames.label(species).getString(), 163),
-                left + 40, top + 47, 0x49301C, false);
-        graphics.drawString(font, Component.translatable("screen.cropgenetics.journal_unlocked"),
-                left + 17, top + 76, 0x49301C, false);
-        graphics.drawString(font, Component.translatable("screen.cropgenetics.journal_seed_values"),
-                left + 17, top + 100, 0x49301C, false);
-        graphics.drawString(font, Component.translatable("screen.cropgenetics.journal_analyzer_values"),
-                left + 17, top + 118, 0x49301C, false);
-
-        // Research pages show only recipes whose complete parent/child
-        // combination has already been unlocked by this very journal.
-        List<SeedJournalItem.MutationHint> related = mutations.stream()
-                .filter(hint -> species.equals(hint.parentA())
-                        || species.equals(hint.parentB())
-                        || species.equals(hint.child()))
-                .toList();
-        // The related-link button opens the full parent + parent -> child page;
-        // a lone child name here used to hide the actual breeding combination.
-        if (!related.isEmpty()) {
-            graphics.drawString(font,
-                    Component.literal("→ ").append(CropSpeciesNames.label(related.get(0).child())),
-                    left + 17, top + 155, 0x34502A, false);
+    @Override public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (awaitingOverlayKey) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) awaitingOverlayKey = false;
+            else if (keyCode == GLFW.GLFW_KEY_BACKSPACE || keyCode == GLFW.GLFW_KEY_DELETE)
+                applyOverlayKey(InputConstants.UNKNOWN);
+            else if (keyCode != GLFW.GLFW_KEY_UNKNOWN || scanCode > 0)
+                applyOverlayKey(JournalKeyInput.resolve(keyCode, scanCode));
+            updateButtons();
+            return true;
         }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
-    /** Prefer a familiar Vanilla seed icon; unknown datapack species use our seed. */
+    private void applyOverlayKey(InputConstants.Key key) {
+        Minecraft client = Minecraft.getInstance();
+        KeyMapping binding = CropGeneticsClient.TOGGLE_CROP_OVERLAY;
+        client.options.setKey(binding, key);
+        KeyMapping.resetMapping();
+        client.options.save();
+        awaitingOverlayKey = false;
+    }
+
     private static ItemStack iconFor(String species) {
-        String source = SeedSpeciesCatalog.vanillaSeedForSpecies(species);
-        if (source != null) {
-            ResourceLocation key = ResourceLocation.tryParse(source);
-            if (key != null) {
-                var item = BuiltInRegistries.ITEM.getOptional(key);
-                if (item.isPresent()) return new ItemStack(item.get());
-            }
+        String itemId = dev.illedrabomb.cropgenetics.content.SeedSpeciesCatalog.vanillaProduceForSpecies(species);
+        if (itemId == null) itemId = CropSpeciesNames.preferredProduceItem(species);
+        if (itemId != null) {
+            var item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(itemId));
+            if (item.isPresent() && item.get() != net.minecraft.world.item.Items.AIR) return new ItemStack(item.get());
         }
-        // Optional mod species use their actual localized produce icon when
-        // the item exists. A missing integration remains a genetic-seed icon.
-        String modProduce = CropSpeciesNames.preferredProduceItem(species);
-        if (modProduce != null) {
-            ResourceLocation key = ResourceLocation.tryParse(modProduce);
-            if (key != null) {
-                var item = BuiltInRegistries.ITEM.getOptional(key);
-                if (item.isPresent() && item.get() != net.minecraft.world.item.Items.AIR) {
-                    return new ItemStack(item.get());
-                }
-            }
-        }
-        ItemStack fallback = CropItems.GENETIC_SEED.get().getDefaultInstance();
+        var fallback = CropItems.GENETIC_SEED.get().getDefaultInstance();
         fallback.set(CropComponents.GENOME.get(), Genome.basic(species));
         return fallback;
     }
 
-    @Override
-    public boolean isPauseScreen() {
-        return false;
-    }
+    @Override public boolean isPauseScreen() { return false; }
 }

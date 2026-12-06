@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:sea_pickle_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/sea_pickle",
+    "minecraft:block/sea_pickle",
+    "minecraft:block/sea_pickle",
+    "minecraft:block/sea_pickle",
+    "minecraft:block/sea_pickle",
+    "minecraft:block/sea_pickle",
+    "minecraft:block/sea_pickle",
+    "minecraft:block/sea_pickle"
+  ]
+}

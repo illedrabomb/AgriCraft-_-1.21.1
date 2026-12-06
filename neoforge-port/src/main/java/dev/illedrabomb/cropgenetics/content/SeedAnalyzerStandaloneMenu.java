@@ -46,7 +46,7 @@ public final class SeedAnalyzerStandaloneMenu extends AbstractContainerMenu {
 
                 @Override
                 public int getMaxStackSize() {
-                    return 1;
+                    return SeedAnalyzerCapacity.forSlot(slotIndex);
                 }
             });
         }

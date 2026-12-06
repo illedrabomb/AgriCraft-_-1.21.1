@@ -1,0 +1,12 @@
+{
+  "version": "1.21.1-compat",
+  "enabled": true,
+  "mods": [
+    "minecraft"
+  ],
+  "chance": 0.75,
+  "child": "minecraft:warped_fungus_plant",
+  "parent1": "minecraft:nether_wart_plant",
+  "parent2": "minecraft:orchid_plant",
+  "conditions": []
+}

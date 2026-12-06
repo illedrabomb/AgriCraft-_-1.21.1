@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:cocoa_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/cocoa_stage2",
+    "minecraft:block/cocoa_stage2",
+    "minecraft:block/cocoa_stage2",
+    "minecraft:block/cocoa_stage2",
+    "minecraft:block/cocoa_stage2",
+    "minecraft:block/cocoa_stage2",
+    "minecraft:block/cocoa_stage2",
+    "minecraft:block/cocoa_stage2"
+  ]
+}

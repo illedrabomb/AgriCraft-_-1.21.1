@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:torchflower_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/torchflower",
+    "minecraft:block/torchflower",
+    "minecraft:block/torchflower",
+    "minecraft:block/torchflower",
+    "minecraft:block/torchflower",
+    "minecraft:block/torchflower",
+    "minecraft:block/torchflower",
+    "minecraft:block/torchflower"
+  ]
+}

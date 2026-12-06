@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:glow_berry_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/cave_vines_lit",
+    "minecraft:block/cave_vines_lit",
+    "minecraft:block/cave_vines_lit",
+    "minecraft:block/cave_vines_lit",
+    "minecraft:block/cave_vines_lit",
+    "minecraft:block/cave_vines_lit",
+    "minecraft:block/cave_vines_lit",
+    "minecraft:block/cave_vines_lit"
+  ]
+}

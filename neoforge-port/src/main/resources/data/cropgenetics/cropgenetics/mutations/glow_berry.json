@@ -1,0 +1,12 @@
+{
+  "version": "1.21.1-compat",
+  "enabled": true,
+  "mods": [
+    "minecraft"
+  ],
+  "chance": 0.5,
+  "child": "minecraft:glow_berry_plant",
+  "parent1": "minecraft:sweet_berry_plant",
+  "parent2": "minecraft:red_mushroom_plant",
+  "conditions": []
+}

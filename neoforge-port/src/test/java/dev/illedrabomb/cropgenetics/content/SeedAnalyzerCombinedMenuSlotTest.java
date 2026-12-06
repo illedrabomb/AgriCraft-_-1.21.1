@@ -10,9 +10,10 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class SeedAnalyzerCombinedMenuSlotTest {
     @Test
-    void analyzerTopRowHasOnlyOneItemPerSlot() {
+    void analyzerSeedSlotAcceptsBatchAndOtherSlotsStaySingle() {
         assertEquals(9, SeedAnalyzerCombinedMenu.ANALYZER_SLOTS);
-        for (int slot = 0; slot < 9; slot++) {
+        assertEquals(64, SeedAnalyzerCombinedMenu.maxStorageSlotCount(0));
+        for (int slot = 1; slot < 9; slot++) {
             assertEquals(1, SeedAnalyzerCombinedMenu.maxStorageSlotCount(slot));
         }
     }

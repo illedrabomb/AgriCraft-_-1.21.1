@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:peony_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/peony_top",
+    "minecraft:block/peony_top",
+    "minecraft:block/peony_top",
+    "minecraft:block/peony_top",
+    "minecraft:block/peony_top",
+    "minecraft:block/peony_top",
+    "minecraft:block/peony_top",
+    "minecraft:block/peony_top"
+  ]
+}

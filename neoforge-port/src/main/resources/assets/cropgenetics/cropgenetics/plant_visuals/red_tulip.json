@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:red_tulip_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/red_tulip",
+    "minecraft:block/red_tulip",
+    "minecraft:block/red_tulip",
+    "minecraft:block/red_tulip",
+    "minecraft:block/red_tulip",
+    "minecraft:block/red_tulip",
+    "minecraft:block/red_tulip",
+    "minecraft:block/red_tulip"
+  ]
+}

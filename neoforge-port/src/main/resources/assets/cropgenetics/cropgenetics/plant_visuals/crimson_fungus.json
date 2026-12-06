@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:crimson_fungus_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/crimson_fungus",
+    "minecraft:block/crimson_fungus",
+    "minecraft:block/crimson_fungus",
+    "minecraft:block/crimson_fungus",
+    "minecraft:block/crimson_fungus",
+    "minecraft:block/crimson_fungus",
+    "minecraft:block/crimson_fungus",
+    "minecraft:block/crimson_fungus"
+  ]
+}

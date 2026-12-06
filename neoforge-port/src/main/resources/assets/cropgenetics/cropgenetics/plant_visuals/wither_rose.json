@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:wither_rose_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/wither_rose",
+    "minecraft:block/wither_rose",
+    "minecraft:block/wither_rose",
+    "minecraft:block/wither_rose",
+    "minecraft:block/wither_rose",
+    "minecraft:block/wither_rose",
+    "minecraft:block/wither_rose",
+    "minecraft:block/wither_rose"
+  ]
+}

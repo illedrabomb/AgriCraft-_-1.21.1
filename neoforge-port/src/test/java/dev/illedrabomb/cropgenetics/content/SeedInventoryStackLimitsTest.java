@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class SeedInventoryStackLimitsTest {
     @Test
-    void geneticSeedCanFillChestStackButNotAnalyzerSlot() {
+    void geneticSeedCanFillChestAndAnalyzerSeedSlots() {
         ItemStack seed = new ItemStack(CropItems.GENETIC_SEED.get());
         assertEquals(64, SeedInventoryStackLimits.allowedCount(seed, 64));
-        assertEquals(1, SeedInventoryStackLimits.allowedCount(seed, 1));
+        assertEquals(64, SeedInventoryStackLimits.allowedCount(seed, SeedAnalyzerCapacity.forSlot(0)));
     }
 
     @Test
@@ -21,9 +21,9 @@ class SeedInventoryStackLimitsTest {
     }
 
     @Test
-    void analyzerIsStillLimitedToOneOrdinarySeed() {
-        assertEquals(1, SeedInventoryStackLimits.allowedCount(
-                new ItemStack(Items.WHEAT_SEEDS), 1));
+    void analyzerAcceptsOrdinarySeedBatch() {
+        assertEquals(64, SeedInventoryStackLimits.allowedCount(
+                new ItemStack(Items.WHEAT_SEEDS), SeedAnalyzerCapacity.forSlot(0)));
     }
 
     @Test

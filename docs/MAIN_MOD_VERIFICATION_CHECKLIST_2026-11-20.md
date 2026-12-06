@@ -1,5 +1,12 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Gebündelter Kandidat 0.2.18-alpha (06.12.2026):** 251/251 Hauptmod- und
+14/14 Pam-Tests, beide Builds erfolgreich. Stapelanalyse, eingebettetes Buch,
+Journalbilder und 42-Arten-/38-Rezepte-Vanilla-Katalog technisch geprüft.
+Kein neuer Spiel-PASS, keine Installation, keine Release-Freigabe.
+[Umfang und Nachweise](CORE_BUNDLE_0218_2026-12-06.md) ·
+[Sechs spätere Nachtests v1.11](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-06-v1.11.json).
+
 **0.2.17-alpha / Konfig- und Pam-Audit (06.12.2026):** Hauptmod 240/240 Tests,
 separates Pam-Add-on 14/14 mit echter Crops-JAR 1.0.9; Builds erfolgreich.
 Generische Ergänzung fehlender Herkunft und getrennte Add-on-Paketierung

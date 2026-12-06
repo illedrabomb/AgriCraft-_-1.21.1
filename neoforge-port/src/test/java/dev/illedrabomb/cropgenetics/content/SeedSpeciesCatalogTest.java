@@ -51,21 +51,44 @@ class SeedSpeciesCatalogTest {
     }
 
     /**
-     * The client seed_species property is index / 16, and Minecraft chooses
+     * The client seed_species property uses the stable species order and its catalogue size, and Minecraft chooses
      * the last matching item-model override. Verify every JSON threshold and
      * target model against the catalog used by JEI and the creative tab.
      */
     @Test
     void allBuiltInSeedModelsMatchTheSharedCatalog() throws Exception {
         List<String> species = SeedSpeciesCatalog.DEFAULT_SPECIES;
-        assertEquals(16, species.size());
-        assertEquals(16, new HashSet<>(species).size(), "Duplicate JEI subtype species");
+        assertEquals(42, species.size());
+        assertEquals(42, new HashSet<>(species).size(), "Duplicate JEI subtype species");
 
         List<String> modelNames = List.of(
                 "wheat", "carrot", "potato", "beetroot", "nether_wart",
                 "melon", "pumpkin", "cornflower", "poppy", "dandelion",
                 "cactus", "sugar_cane", "bamboo", "sweet_berry",
-                "brown_mushroom", "red_mushroom");
+                "brown_mushroom", "red_mushroom",
+                "allium",
+                "bluet",
+                "daisy",
+                "lily",
+                "orchid",
+                "orange_tulip",
+                "pink_tulip",
+                "red_tulip",
+                "white_tulip",
+                "wither_rose",
+                "crimson_fungus",
+                "warped_fungus",
+                "kelp",
+                "sea_grass",
+                "sea_pickle",
+                "sunflower",
+                "lilac",
+                "rose_bush",
+                "peony",
+                "torchflower",
+                "pitcher",
+                "cocoa",
+                "glow_berry", "pink_petals", "spore_blossom", "chorus_flower");
         assertEquals("minecraft:wheat_plant", species.get(0));
 
         var loader = getClass().getClassLoader();
@@ -95,7 +118,8 @@ class SeedSpeciesCatalogTest {
                     var modelJson = JsonParser.parseReader(
                             new InputStreamReader(modelStream, StandardCharsets.UTF_8))
                             .getAsJsonObject();
-                    assertTrue(modelJson.getAsJsonObject("textures").has("layer0"),
+                    assertTrue(modelJson.has("parent") && (modelJson.get("parent").getAsString().startsWith("minecraft:item/")
+                                    || modelJson.has("textures") && modelJson.getAsJsonObject("textures").has("layer0")),
                             "Missing item texture for " + species.get(i));
                 }
             }

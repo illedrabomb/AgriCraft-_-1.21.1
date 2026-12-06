@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:sunflower_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/sunflower_front",
+    "minecraft:block/sunflower_front",
+    "minecraft:block/sunflower_front",
+    "minecraft:block/sunflower_front",
+    "minecraft:block/sunflower_front",
+    "minecraft:block/sunflower_front",
+    "minecraft:block/sunflower_front",
+    "minecraft:block/sunflower_front"
+  ]
+}

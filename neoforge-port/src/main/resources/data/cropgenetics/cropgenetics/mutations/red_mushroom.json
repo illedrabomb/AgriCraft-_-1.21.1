@@ -1,0 +1,12 @@
+{
+  "version": "1.21.1-compat",
+  "enabled": true,
+  "mods": [
+    "minecraft"
+  ],
+  "chance": 0.5,
+  "child": "minecraft:red_mushroom_plant",
+  "parent1": "minecraft:potato_plant",
+  "parent2": "minecraft:carrot_plant",
+  "conditions": []
+}

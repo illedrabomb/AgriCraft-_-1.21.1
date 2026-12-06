@@ -1,0 +1,12 @@
+{
+  "version": "1.21.1-compat",
+  "enabled": true,
+  "mods": [
+    "minecraft"
+  ],
+  "chance": 0.25,
+  "child": "minecraft:pumpkin_plant",
+  "parent1": "minecraft:carrot_plant",
+  "parent2": "minecraft:potato_plant",
+  "conditions": []
+}

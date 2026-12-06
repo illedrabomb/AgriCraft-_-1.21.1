@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:pink_petals_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/pink_petals",
+    "minecraft:block/pink_petals",
+    "minecraft:block/pink_petals",
+    "minecraft:block/pink_petals",
+    "minecraft:block/pink_petals",
+    "minecraft:block/pink_petals",
+    "minecraft:block/pink_petals",
+    "minecraft:block/pink_petals"
+  ]
+}

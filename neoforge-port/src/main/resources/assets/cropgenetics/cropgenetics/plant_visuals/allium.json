@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:allium_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/allium",
+    "minecraft:block/allium",
+    "minecraft:block/allium",
+    "minecraft:block/allium",
+    "minecraft:block/allium",
+    "minecraft:block/allium",
+    "minecraft:block/allium",
+    "minecraft:block/allium"
+  ]
+}

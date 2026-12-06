@@ -45,7 +45,7 @@ abstract class SeedInventoryBlockEntity extends BlockEntity implements Container
         if (!stored.isEmpty()) {
             // A container's own limit must never override an item's smaller
             // stack size (especially the unstackable genetic seed).
-            int limit = SeedInventoryStackLimits.allowedCount(stored, getMaxStackSize());
+            int limit = SeedInventoryStackLimits.allowedCount(stored, maxStackSizeForSlot(slot));
             if (stored.getCount() > limit) stored.setCount(limit);
         }
         items.set(slot, stored);
@@ -53,6 +53,7 @@ abstract class SeedInventoryBlockEntity extends BlockEntity implements Container
         setChanged();
     }
     protected void onStored(int slot, ItemStack stack) {}
+    protected int maxStackSizeForSlot(int slot) { return getMaxStackSize(); }
     @Override public boolean stillValid(Player player) {
         return level != null && level.getBlockEntity(worldPosition) == this
                 && player.distanceToSqr(worldPosition.getX() + 0.5D,

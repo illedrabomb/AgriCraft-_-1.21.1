@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:warped_fungus_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/warped_fungus",
+    "minecraft:block/warped_fungus",
+    "minecraft:block/warped_fungus",
+    "minecraft:block/warped_fungus",
+    "minecraft:block/warped_fungus",
+    "minecraft:block/warped_fungus",
+    "minecraft:block/warped_fungus",
+    "minecraft:block/warped_fungus"
+  ]
+}

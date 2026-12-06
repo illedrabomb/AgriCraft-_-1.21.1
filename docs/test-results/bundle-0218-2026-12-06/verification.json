@@ -1,0 +1,79 @@
+{
+  "version": "0.2.18-alpha",
+  "date": "2026-12-06",
+  "installed": false,
+  "newGameplayTestsPerformed": false,
+  "suiteValidation": "TestGUI validate(data): OK, six unique IDs",
+  "coreTests": {
+    "tests": 251,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pamTests": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\bundle-0.2.18-alpha-2026-12-06\\cropgenetics-0.2.18-alpha.jar",
+      "sha256": "e31fbfc7ffd6249b30a14595b8f18982d839d34c8bf3fa2f74993ee025fe2115",
+      "mod": {
+        "modId": "cropgenetics",
+        "version": "0.2.18-alpha",
+        "displayName": "Crop Genetics",
+        "authors": "AgriCraft contributors; NeoForge fork contributors",
+        "description": "AgriCraft-derived crop genetics for NeoForge 1.21.1. Early development."
+      },
+      "plants": 42,
+      "mutations": 38
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\bundle-0.2.18-alpha-2026-12-06\\cropgenetics_pam-0.2.18-alpha.jar",
+      "sha256": "f541e2bd037fe9b57428e1dd791183e69dd682f9ead61a8f9a0d15841ae5ba39",
+      "mod": {
+        "modId": "cropgenetics_pam",
+        "version": "0.2.18-alpha",
+        "displayName": "Crop Genetics - Pam's HarvestCraft 2",
+        "authors": "Crop Genetics contributors",
+        "description": "Optional crop integration for Crop Genetics. Requires the named source mod."
+      },
+      "plants": 37,
+      "mutations": 33
+    }
+  ],
+  "readOnlyUpgradeGuards": [
+    {
+      "status": "UPGRADE",
+      "installed": {
+        "file": "G:\\Curse Forge Minecraft\\Instances\\Playtest- Eiegne Mods\\mods\\cropgenetics-0.2.16-alpha.jar",
+        "modId": "cropgenetics",
+        "version": "0.2.16-alpha",
+        "sha256": "66211cbff5a2c5cbb4230b85790158050c81d96f2f7dd6897f4dcca7e108c188"
+      },
+      "candidate": {
+        "file": "D:\\local-agent\\minecraft\\bundle-0.2.18-alpha-2026-12-06\\cropgenetics-0.2.18-alpha.jar",
+        "modId": "cropgenetics",
+        "version": "0.2.18-alpha",
+        "sha256": "e31fbfc7ffd6249b30a14595b8f18982d839d34c8bf3fa2f74993ee025fe2115"
+      }
+    },
+    {
+      "status": "UPGRADE",
+      "installed": {
+        "file": "D:\\guthub repositorys\\AgriCraft-core-regression-2026-11-23\\neoforge-port\\run\\playtest-server\\mods\\cropgenetics-0.2.16-alpha.jar",
+        "modId": "cropgenetics",
+        "version": "0.2.16-alpha",
+        "sha256": "66211cbff5a2c5cbb4230b85790158050c81d96f2f7dd6897f4dcca7e108c188"
+      },
+      "candidate": {
+        "file": "D:\\local-agent\\minecraft\\bundle-0.2.18-alpha-2026-12-06\\cropgenetics-0.2.18-alpha.jar",
+        "modId": "cropgenetics",
+        "version": "0.2.18-alpha",
+        "sha256": "e31fbfc7ffd6249b30a14595b8f18982d839d34c8bf3fa2f74993ee025fe2115"
+      }
+    }
+  ]
+}

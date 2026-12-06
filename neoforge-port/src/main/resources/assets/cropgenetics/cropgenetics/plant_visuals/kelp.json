@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:kelp_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/kelp",
+    "minecraft:block/kelp",
+    "minecraft:block/kelp",
+    "minecraft:block/kelp",
+    "minecraft:block/kelp",
+    "minecraft:block/kelp",
+    "minecraft:block/kelp",
+    "minecraft:block/kelp"
+  ]
+}

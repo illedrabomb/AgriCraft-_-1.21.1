@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:chorus_flower_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/chorus_flower",
+    "minecraft:block/chorus_flower",
+    "minecraft:block/chorus_flower",
+    "minecraft:block/chorus_flower",
+    "minecraft:block/chorus_flower",
+    "minecraft:block/chorus_flower",
+    "minecraft:block/chorus_flower",
+    "minecraft:block/chorus_flower"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:orange_tulip_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/orange_tulip",
+    "minecraft:block/orange_tulip",
+    "minecraft:block/orange_tulip",
+    "minecraft:block/orange_tulip",
+    "minecraft:block/orange_tulip",
+    "minecraft:block/orange_tulip",
+    "minecraft:block/orange_tulip",
+    "minecraft:block/orange_tulip"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:lilac_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/lilac_top",
+    "minecraft:block/lilac_top",
+    "minecraft:block/lilac_top",
+    "minecraft:block/lilac_top",
+    "minecraft:block/lilac_top",
+    "minecraft:block/lilac_top",
+    "minecraft:block/lilac_top",
+    "minecraft:block/lilac_top"
+  ]
+}

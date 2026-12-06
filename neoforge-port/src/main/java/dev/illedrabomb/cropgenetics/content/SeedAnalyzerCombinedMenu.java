@@ -22,7 +22,7 @@ public final class SeedAnalyzerCombinedMenu extends AbstractContainerMenu {
     static int maxStorageSlotCount(int combinedIndex) {
         if (combinedIndex < 0 || combinedIndex >= STORAGE_SLOTS)
             throw new IllegalArgumentException("Invalid combined storage slot " + combinedIndex);
-        return combinedIndex < ANALYZER_SLOTS ? 1 : 64;
+        return combinedIndex < ANALYZER_SLOTS ? SeedAnalyzerCapacity.forSlot(combinedIndex) : 64;
     }
 
     private final Container analyzer;
@@ -62,8 +62,8 @@ public final class SeedAnalyzerCombinedMenu extends AbstractContainerMenu {
                 @Override
                 public int getMaxStackSize() {
                     // Slot zero: seed; slot one: journal; remaining slots
-                    // disabled by analyzer.canPlaceItem. Never accept 64
-                    // from a shift-click or a carried stack here.
+                    // disabled by analyzer.canPlaceItem. The journal stays
+                    // single-item while identical seed stacks may fill slot 0.
                     return maxStorageSlotCount(combinedIndex);
                 }
             });

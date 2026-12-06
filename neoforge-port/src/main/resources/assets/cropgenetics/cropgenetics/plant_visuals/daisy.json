@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:daisy_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/oxeye_daisy",
+    "minecraft:block/oxeye_daisy",
+    "minecraft:block/oxeye_daisy",
+    "minecraft:block/oxeye_daisy",
+    "minecraft:block/oxeye_daisy",
+    "minecraft:block/oxeye_daisy",
+    "minecraft:block/oxeye_daisy",
+    "minecraft:block/oxeye_daisy"
+  ]
+}

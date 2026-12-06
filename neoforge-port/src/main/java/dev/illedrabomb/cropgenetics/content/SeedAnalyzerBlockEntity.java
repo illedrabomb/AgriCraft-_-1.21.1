@@ -104,7 +104,8 @@ public final class SeedAnalyzerBlockEntity extends SeedInventoryBlockEntity {
         if (updateJournalFromStoredSeed(journal)) setChanged();
     }
 
-    @Override public int getMaxStackSize() { return 1; }
+    @Override public int getMaxStackSize() { return 64; }
+    @Override protected int maxStackSizeForSlot(int slot) { return SeedAnalyzerCapacity.forSlot(slot); }
     @Override public void setItem(int slot, ItemStack stack) {
         // Only the server replaces the stored stack's item identity; the normal
         // container sync carries the result to the owning menu. The base method

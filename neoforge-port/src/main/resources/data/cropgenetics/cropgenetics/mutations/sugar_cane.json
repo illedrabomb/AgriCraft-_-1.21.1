@@ -1,0 +1,12 @@
+{
+  "version": "1.21.1-compat",
+  "enabled": true,
+  "mods": [
+    "minecraft"
+  ],
+  "chance": 0.5,
+  "child": "minecraft:sugar_cane_plant",
+  "parent1": "minecraft:wheat_plant",
+  "parent2": "minecraft:beet_root_plant",
+  "conditions": []
+}

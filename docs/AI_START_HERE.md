@@ -1,12 +1,22 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Aktuell: gebündelter Kandidat 0.2.18-alpha (06.12.2026), nicht installiert.**
+Stapelanalyse bis 64, Buch direkt im Analysator, bebildertes Journal und vollständiger
+Vanilla-Zuchtkatalog: 42 Arten/38 Rezepte einschließlich 22 Blumen. Drei Startsaaten
+für alle Oberwelt-Arten; Nether/End gesondert. Hauptmod 251/251 und Pam 14/14,
+beide Builds grün. Client/Server weiterhin 0.2.16. Erst alle Probleme bündeln,
+danach gemeinsam installieren/spielen; jetzt keinen Neustart verlangen.
+[Bericht und Nachweise](CORE_BUNDLE_0218_2026-12-06.md) ·
+[Zuchtanleitung](VANILLA_BREEDING_0218_DE.md) ·
+[Sechs spätere Nachtests v1.11](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-06-v1.11.json).
+
 **Audit / Kandidat 0.2.17-alpha (06.12.2026):** Nutzer testet im **Singleplayer**.
 Client enthält Pam Crops, aber keinen Pam-Adapter. Fehlende eindeutige Samenherkunft
 wird beim erneuten Analysieren ergänzt. Hauptmod 240/240, getrenntes Pam-Add-on
 14/14 Tests mit echter Pam-JAR 1.0.9; beide Builds erfolgreich. Keine Pam-Definitionen
 in Haupt-JAR. Gefundene Konfigwerte entsprechen Standard, keine Live-Override-Abfrage.
-Beide 0.2.17-JARs bereitgelegt, noch nicht installiert; Minecraft vor Austausch
-regulär beenden. [Audit, Absprachen, Hashes und Grenzen](CORE_PAM_CONFIG_AUDIT_2026-12-06.md)
+Beide 0.2.17-JARs wurden bereitgelegt, nie installiert und durch den obigen
+0.2.18-Kandidaten ergänzt. [Audit, Absprachen, Hashes und Grenzen](CORE_PAM_CONFIG_AUDIT_2026-12-06.md)
 · [Nachtests v1.10](test-tracker/CropGenetics-Herkunft-Pam-Nachtest-2026-12-06-v1.10.json).
 
 **Neuer v1.9-Export (06.12.2026, 20:34):** 6 pass, 1 fail, 3 blocked laut Nutzer.

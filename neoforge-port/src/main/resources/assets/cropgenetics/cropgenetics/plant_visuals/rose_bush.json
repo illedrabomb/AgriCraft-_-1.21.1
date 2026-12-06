@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:rose_bush_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/rose_bush_top",
+    "minecraft:block/rose_bush_top",
+    "minecraft:block/rose_bush_top",
+    "minecraft:block/rose_bush_top",
+    "minecraft:block/rose_bush_top",
+    "minecraft:block/rose_bush_top",
+    "minecraft:block/rose_bush_top",
+    "minecraft:block/rose_bush_top"
+  ]
+}

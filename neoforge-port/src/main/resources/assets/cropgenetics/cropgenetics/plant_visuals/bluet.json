@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:bluet_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/azure_bluet",
+    "minecraft:block/azure_bluet",
+    "minecraft:block/azure_bluet",
+    "minecraft:block/azure_bluet",
+    "minecraft:block/azure_bluet",
+    "minecraft:block/azure_bluet",
+    "minecraft:block/azure_bluet",
+    "minecraft:block/azure_bluet"
+  ]
+}

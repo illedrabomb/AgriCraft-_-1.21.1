@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:pitcher_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/pitcher_crop_top",
+    "minecraft:block/pitcher_crop_top",
+    "minecraft:block/pitcher_crop_top",
+    "minecraft:block/pitcher_crop_top",
+    "minecraft:block/pitcher_crop_top",
+    "minecraft:block/pitcher_crop_top",
+    "minecraft:block/pitcher_crop_top",
+    "minecraft:block/pitcher_crop_top"
+  ]
+}

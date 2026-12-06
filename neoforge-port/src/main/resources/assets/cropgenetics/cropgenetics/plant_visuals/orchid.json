@@ -1,0 +1,14 @@
+{
+  "plant": "minecraft:orchid_plant",
+  "geometry": "plus",
+  "stages": [
+    "minecraft:block/blue_orchid",
+    "minecraft:block/blue_orchid",
+    "minecraft:block/blue_orchid",
+    "minecraft:block/blue_orchid",
+    "minecraft:block/blue_orchid",
+    "minecraft:block/blue_orchid",
+    "minecraft:block/blue_orchid",
+    "minecraft:block/blue_orchid"
+  ]
+}
