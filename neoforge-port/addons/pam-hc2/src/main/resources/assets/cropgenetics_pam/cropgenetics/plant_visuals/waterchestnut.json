@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:waterchestnut_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/waterchestnut_stage_0",
+    "pamhc2crops:block/waterchestnut_stage_1",
+    "pamhc2crops:block/waterchestnut_stage_1",
+    "pamhc2crops:block/waterchestnut_stage_1",
+    "pamhc2crops:block/waterchestnut_stage_1",
+    "pamhc2crops:block/waterchestnut_stage_1",
+    "pamhc2crops:block/waterchestnut_stage_1",
+    "pamhc2crops:block/waterchestnut_stage_3"
+  ]
+}

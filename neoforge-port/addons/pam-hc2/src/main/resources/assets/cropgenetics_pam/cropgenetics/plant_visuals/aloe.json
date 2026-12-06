@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:aloe_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/aloe_stage_0",
+    "pamhc2crops:block/aloe_stage_1",
+    "pamhc2crops:block/aloe_stage_1",
+    "pamhc2crops:block/aloe_stage_1",
+    "pamhc2crops:block/aloe_stage_1",
+    "pamhc2crops:block/aloe_stage_1",
+    "pamhc2crops:block/aloe_stage_1",
+    "pamhc2crops:block/aloe_stage_3"
+  ]
+}

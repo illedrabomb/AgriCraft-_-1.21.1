@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:jicama_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/jicama_stage_0",
+    "pamhc2crops:block/jicama_stage_1",
+    "pamhc2crops:block/jicama_stage_1",
+    "pamhc2crops:block/jicama_stage_1",
+    "pamhc2crops:block/jicama_stage_1",
+    "pamhc2crops:block/jicama_stage_1",
+    "pamhc2crops:block/jicama_stage_1",
+    "pamhc2crops:block/jicama_stage_3"
+  ]
+}

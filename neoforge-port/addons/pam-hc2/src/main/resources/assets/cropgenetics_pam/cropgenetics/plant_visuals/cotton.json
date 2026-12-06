@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:cotton_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/cotton_stage_0",
+    "pamhc2crops:block/cotton_stage_1",
+    "pamhc2crops:block/cotton_stage_1",
+    "pamhc2crops:block/cotton_stage_1",
+    "pamhc2crops:block/cotton_stage_1",
+    "pamhc2crops:block/cotton_stage_1",
+    "pamhc2crops:block/cotton_stage_1",
+    "pamhc2crops:block/cotton_stage_3"
+  ]
+}

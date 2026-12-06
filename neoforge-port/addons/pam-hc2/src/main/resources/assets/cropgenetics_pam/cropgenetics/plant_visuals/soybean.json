@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:soybean_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/soybean_stage_0",
+    "pamhc2crops:block/soybean_stage_1",
+    "pamhc2crops:block/soybean_stage_1",
+    "pamhc2crops:block/soybean_stage_1",
+    "pamhc2crops:block/soybean_stage_1",
+    "pamhc2crops:block/soybean_stage_1",
+    "pamhc2crops:block/soybean_stage_1",
+    "pamhc2crops:block/soybean_stage_3"
+  ]
+}

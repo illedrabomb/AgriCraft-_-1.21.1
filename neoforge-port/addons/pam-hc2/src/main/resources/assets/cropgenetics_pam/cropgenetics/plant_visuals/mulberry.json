@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:mulberry_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/mulberry_stage_0",
+    "pamhc2crops:block/mulberry_stage_1",
+    "pamhc2crops:block/mulberry_stage_1",
+    "pamhc2crops:block/mulberry_stage_1",
+    "pamhc2crops:block/mulberry_stage_1",
+    "pamhc2crops:block/mulberry_stage_1",
+    "pamhc2crops:block/mulberry_stage_1",
+    "pamhc2crops:block/mulberry_stage_3"
+  ]
+}

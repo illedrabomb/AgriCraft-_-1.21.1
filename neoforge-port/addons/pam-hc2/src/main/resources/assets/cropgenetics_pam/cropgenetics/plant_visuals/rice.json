@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:rice_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/rice_stage_0",
+    "pamhc2crops:block/rice_stage_1",
+    "pamhc2crops:block/rice_stage_1",
+    "pamhc2crops:block/rice_stage_1",
+    "pamhc2crops:block/rice_stage_1",
+    "pamhc2crops:block/rice_stage_1",
+    "pamhc2crops:block/rice_stage_1",
+    "pamhc2crops:block/rice_stage_3"
+  ]
+}

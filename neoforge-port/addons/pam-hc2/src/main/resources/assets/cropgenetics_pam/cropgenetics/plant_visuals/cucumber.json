@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:cucumber_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/cucumber_stage_0",
+    "pamhc2crops:block/cucumber_stage_1",
+    "pamhc2crops:block/cucumber_stage_1",
+    "pamhc2crops:block/cucumber_stage_1",
+    "pamhc2crops:block/cucumber_stage_1",
+    "pamhc2crops:block/cucumber_stage_1",
+    "pamhc2crops:block/cucumber_stage_1",
+    "pamhc2crops:block/cucumber_stage_3"
+  ]
+}

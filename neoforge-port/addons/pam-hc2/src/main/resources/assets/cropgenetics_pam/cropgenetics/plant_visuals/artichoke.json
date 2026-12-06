@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:artichoke_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/artichoke_stage_0",
+    "pamhc2crops:block/artichoke_stage_1",
+    "pamhc2crops:block/artichoke_stage_1",
+    "pamhc2crops:block/artichoke_stage_1",
+    "pamhc2crops:block/artichoke_stage_1",
+    "pamhc2crops:block/artichoke_stage_1",
+    "pamhc2crops:block/artichoke_stage_1",
+    "pamhc2crops:block/artichoke_stage_3"
+  ]
+}

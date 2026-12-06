@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:wintersquash_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/wintersquash_stage_0",
+    "pamhc2crops:block/wintersquash_stage_1",
+    "pamhc2crops:block/wintersquash_stage_1",
+    "pamhc2crops:block/wintersquash_stage_1",
+    "pamhc2crops:block/wintersquash_stage_1",
+    "pamhc2crops:block/wintersquash_stage_1",
+    "pamhc2crops:block/wintersquash_stage_1",
+    "pamhc2crops:block/wintersquash_stage_3"
+  ]
+}

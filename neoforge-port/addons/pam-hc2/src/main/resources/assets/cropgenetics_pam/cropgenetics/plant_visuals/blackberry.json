@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:blackberry_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/blackberry_stage_0",
+    "pamhc2crops:block/blackberry_stage_1",
+    "pamhc2crops:block/blackberry_stage_1",
+    "pamhc2crops:block/blackberry_stage_1",
+    "pamhc2crops:block/blackberry_stage_1",
+    "pamhc2crops:block/blackberry_stage_1",
+    "pamhc2crops:block/blackberry_stage_1",
+    "pamhc2crops:block/blackberry_stage_3"
+  ]
+}

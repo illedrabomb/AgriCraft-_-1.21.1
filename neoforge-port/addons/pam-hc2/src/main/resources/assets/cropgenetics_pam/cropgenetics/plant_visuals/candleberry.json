@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:candleberry_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/candleberry_stage_0",
+    "pamhc2crops:block/candleberry_stage_1",
+    "pamhc2crops:block/candleberry_stage_1",
+    "pamhc2crops:block/candleberry_stage_1",
+    "pamhc2crops:block/candleberry_stage_1",
+    "pamhc2crops:block/candleberry_stage_1",
+    "pamhc2crops:block/candleberry_stage_1",
+    "pamhc2crops:block/candleberry_stage_3"
+  ]
+}

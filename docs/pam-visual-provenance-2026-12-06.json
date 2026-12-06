@@ -1,0 +1,2044 @@
+{
+  "source": "pamhc2crops-NEOFORGE-1.21.1-1.0.9.jar",
+  "sha256": "ebdb8aaf2bda8d4a46fb655af57b546f285a1ff15411bba691c18420064b84b5",
+  "policy": "References only; no source textures, model files or third-party classes copied. One HASH visual per registered naming candidate; actual item registry checked by JUnit.",
+  "crops": [
+    {
+      "crop": "agave",
+      "seed": "pamhc2crops:agaveseeditem",
+      "produce": "pamhc2crops:agaveitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamagavecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/agave_stage_0.json",
+        "assets/pamhc2crops/models/block/agave_stage_1.json",
+        "assets/pamhc2crops/models/block/agave_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/agave_stage_0",
+        "pamhc2crops:block/agave_stage_1",
+        "pamhc2crops:block/agave_stage_1",
+        "pamhc2crops:block/agave_stage_1",
+        "pamhc2crops:block/agave_stage_1",
+        "pamhc2crops:block/agave_stage_1",
+        "pamhc2crops:block/agave_stage_1",
+        "pamhc2crops:block/agave_stage_3"
+      ]
+    },
+    {
+      "crop": "alfalfa",
+      "seed": "pamhc2crops:alfalfaseeditem",
+      "produce": "pamhc2crops:alfalfaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamalfalfacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/alfalfa_stage_0.json",
+        "assets/pamhc2crops/models/block/alfalfa_stage_1.json",
+        "assets/pamhc2crops/models/block/alfalfa_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/alfalfa_stage_0",
+        "pamhc2crops:block/alfalfa_stage_1",
+        "pamhc2crops:block/alfalfa_stage_1",
+        "pamhc2crops:block/alfalfa_stage_1",
+        "pamhc2crops:block/alfalfa_stage_1",
+        "pamhc2crops:block/alfalfa_stage_1",
+        "pamhc2crops:block/alfalfa_stage_1",
+        "pamhc2crops:block/alfalfa_stage_3"
+      ]
+    },
+    {
+      "crop": "aloe",
+      "seed": "pamhc2crops:aloeseeditem",
+      "produce": "pamhc2crops:aloeitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamaloecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/aloe_stage_0.json",
+        "assets/pamhc2crops/models/block/aloe_stage_1.json",
+        "assets/pamhc2crops/models/block/aloe_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/aloe_stage_0",
+        "pamhc2crops:block/aloe_stage_1",
+        "pamhc2crops:block/aloe_stage_1",
+        "pamhc2crops:block/aloe_stage_1",
+        "pamhc2crops:block/aloe_stage_1",
+        "pamhc2crops:block/aloe_stage_1",
+        "pamhc2crops:block/aloe_stage_1",
+        "pamhc2crops:block/aloe_stage_3"
+      ]
+    },
+    {
+      "crop": "amaranth",
+      "seed": "pamhc2crops:amaranthseeditem",
+      "produce": "pamhc2crops:amaranthitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamamaranthcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/amaranth_stage_0.json",
+        "assets/pamhc2crops/models/block/amaranth_stage_1.json",
+        "assets/pamhc2crops/models/block/amaranth_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/amaranth_stage_0",
+        "pamhc2crops:block/amaranth_stage_1",
+        "pamhc2crops:block/amaranth_stage_1",
+        "pamhc2crops:block/amaranth_stage_1",
+        "pamhc2crops:block/amaranth_stage_1",
+        "pamhc2crops:block/amaranth_stage_1",
+        "pamhc2crops:block/amaranth_stage_1",
+        "pamhc2crops:block/amaranth_stage_3"
+      ]
+    },
+    {
+      "crop": "arrowroot",
+      "seed": "pamhc2crops:arrowrootseeditem",
+      "produce": "pamhc2crops:arrowrootitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamarrowrootcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/arrowroot_stage_0.json",
+        "assets/pamhc2crops/models/block/arrowroot_stage_1.json",
+        "assets/pamhc2crops/models/block/arrowroot_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/arrowroot_stage_0",
+        "pamhc2crops:block/arrowroot_stage_1",
+        "pamhc2crops:block/arrowroot_stage_1",
+        "pamhc2crops:block/arrowroot_stage_1",
+        "pamhc2crops:block/arrowroot_stage_1",
+        "pamhc2crops:block/arrowroot_stage_1",
+        "pamhc2crops:block/arrowroot_stage_1",
+        "pamhc2crops:block/arrowroot_stage_3"
+      ]
+    },
+    {
+      "crop": "artichoke",
+      "seed": "pamhc2crops:artichokeseeditem",
+      "produce": "pamhc2crops:artichokeitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamartichokecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/artichoke_stage_0.json",
+        "assets/pamhc2crops/models/block/artichoke_stage_1.json",
+        "assets/pamhc2crops/models/block/artichoke_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/artichoke_stage_0",
+        "pamhc2crops:block/artichoke_stage_1",
+        "pamhc2crops:block/artichoke_stage_1",
+        "pamhc2crops:block/artichoke_stage_1",
+        "pamhc2crops:block/artichoke_stage_1",
+        "pamhc2crops:block/artichoke_stage_1",
+        "pamhc2crops:block/artichoke_stage_1",
+        "pamhc2crops:block/artichoke_stage_3"
+      ]
+    },
+    {
+      "crop": "asparagus",
+      "seed": "pamhc2crops:asparagusseeditem",
+      "produce": "pamhc2crops:asparagusitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamasparaguscrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/asparagus_stage_0.json",
+        "assets/pamhc2crops/models/block/asparagus_stage_1.json",
+        "assets/pamhc2crops/models/block/asparagus_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/asparagus_stage_0",
+        "pamhc2crops:block/asparagus_stage_1",
+        "pamhc2crops:block/asparagus_stage_1",
+        "pamhc2crops:block/asparagus_stage_1",
+        "pamhc2crops:block/asparagus_stage_1",
+        "pamhc2crops:block/asparagus_stage_1",
+        "pamhc2crops:block/asparagus_stage_1",
+        "pamhc2crops:block/asparagus_stage_3"
+      ]
+    },
+    {
+      "crop": "barley",
+      "seed": "pamhc2crops:barleyseeditem",
+      "produce": "pamhc2crops:barleyitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pambarleycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/barley_stage_0.json",
+        "assets/pamhc2crops/models/block/barley_stage_1.json",
+        "assets/pamhc2crops/models/block/barley_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/barley_stage_0",
+        "pamhc2crops:block/barley_stage_1",
+        "pamhc2crops:block/barley_stage_1",
+        "pamhc2crops:block/barley_stage_1",
+        "pamhc2crops:block/barley_stage_1",
+        "pamhc2crops:block/barley_stage_1",
+        "pamhc2crops:block/barley_stage_1",
+        "pamhc2crops:block/barley_stage_3"
+      ]
+    },
+    {
+      "crop": "barrelcactus",
+      "seed": "pamhc2crops:barrelcactusseeditem",
+      "produce": "pamhc2crops:barrelcactusitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pambarrelcactuscrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/barrelcactus_stage_0.json",
+        "assets/pamhc2crops/models/block/barrelcactus_stage_1.json",
+        "assets/pamhc2crops/models/block/barrelcactus_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/barrelcactus_stage_0",
+        "pamhc2crops:block/barrelcactus_stage_1",
+        "pamhc2crops:block/barrelcactus_stage_1",
+        "pamhc2crops:block/barrelcactus_stage_1",
+        "pamhc2crops:block/barrelcactus_stage_1",
+        "pamhc2crops:block/barrelcactus_stage_1",
+        "pamhc2crops:block/barrelcactus_stage_1",
+        "pamhc2crops:block/barrelcactus_stage_3"
+      ]
+    },
+    {
+      "crop": "bean",
+      "seed": "pamhc2crops:beanseeditem",
+      "produce": "pamhc2crops:beanitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pambeancrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/bean_stage_0.json",
+        "assets/pamhc2crops/models/block/bean_stage_1.json",
+        "assets/pamhc2crops/models/block/bean_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/bean_stage_0",
+        "pamhc2crops:block/bean_stage_1",
+        "pamhc2crops:block/bean_stage_1",
+        "pamhc2crops:block/bean_stage_1",
+        "pamhc2crops:block/bean_stage_1",
+        "pamhc2crops:block/bean_stage_1",
+        "pamhc2crops:block/bean_stage_1",
+        "pamhc2crops:block/bean_stage_3"
+      ]
+    },
+    {
+      "crop": "bellpepper",
+      "seed": "pamhc2crops:bellpepperseeditem",
+      "produce": "pamhc2crops:bellpepperitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pambellpeppercrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/bellpepper_stage_0.json",
+        "assets/pamhc2crops/models/block/bellpepper_stage_1.json",
+        "assets/pamhc2crops/models/block/bellpepper_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/bellpepper_stage_0",
+        "pamhc2crops:block/bellpepper_stage_1",
+        "pamhc2crops:block/bellpepper_stage_1",
+        "pamhc2crops:block/bellpepper_stage_1",
+        "pamhc2crops:block/bellpepper_stage_1",
+        "pamhc2crops:block/bellpepper_stage_1",
+        "pamhc2crops:block/bellpepper_stage_1",
+        "pamhc2crops:block/bellpepper_stage_3"
+      ]
+    },
+    {
+      "crop": "blackberry",
+      "seed": "pamhc2crops:blackberryseeditem",
+      "produce": "pamhc2crops:blackberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamblackberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/blackberry_stage_0.json",
+        "assets/pamhc2crops/models/block/blackberry_stage_1.json",
+        "assets/pamhc2crops/models/block/blackberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/blackberry_stage_0",
+        "pamhc2crops:block/blackberry_stage_1",
+        "pamhc2crops:block/blackberry_stage_1",
+        "pamhc2crops:block/blackberry_stage_1",
+        "pamhc2crops:block/blackberry_stage_1",
+        "pamhc2crops:block/blackberry_stage_1",
+        "pamhc2crops:block/blackberry_stage_1",
+        "pamhc2crops:block/blackberry_stage_3"
+      ]
+    },
+    {
+      "crop": "blueberry",
+      "seed": "pamhc2crops:blueberryseeditem",
+      "produce": "pamhc2crops:blueberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamblueberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/blueberry_stage_0.json",
+        "assets/pamhc2crops/models/block/blueberry_stage_1.json",
+        "assets/pamhc2crops/models/block/blueberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/blueberry_stage_0",
+        "pamhc2crops:block/blueberry_stage_1",
+        "pamhc2crops:block/blueberry_stage_1",
+        "pamhc2crops:block/blueberry_stage_1",
+        "pamhc2crops:block/blueberry_stage_1",
+        "pamhc2crops:block/blueberry_stage_1",
+        "pamhc2crops:block/blueberry_stage_1",
+        "pamhc2crops:block/blueberry_stage_3"
+      ]
+    },
+    {
+      "crop": "bokchoy",
+      "seed": "pamhc2crops:bokchoyseeditem",
+      "produce": "pamhc2crops:bokchoyitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pambokchoycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/bokchoy_stage_0.json",
+        "assets/pamhc2crops/models/block/bokchoy_stage_1.json",
+        "assets/pamhc2crops/models/block/bokchoy_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/bokchoy_stage_0",
+        "pamhc2crops:block/bokchoy_stage_1",
+        "pamhc2crops:block/bokchoy_stage_1",
+        "pamhc2crops:block/bokchoy_stage_1",
+        "pamhc2crops:block/bokchoy_stage_1",
+        "pamhc2crops:block/bokchoy_stage_1",
+        "pamhc2crops:block/bokchoy_stage_1",
+        "pamhc2crops:block/bokchoy_stage_3"
+      ]
+    },
+    {
+      "crop": "broccoli",
+      "seed": "pamhc2crops:broccoliseeditem",
+      "produce": "pamhc2crops:broccoliitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pambroccolicrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/broccoli_stage_0.json",
+        "assets/pamhc2crops/models/block/broccoli_stage_1.json",
+        "assets/pamhc2crops/models/block/broccoli_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/broccoli_stage_0",
+        "pamhc2crops:block/broccoli_stage_1",
+        "pamhc2crops:block/broccoli_stage_1",
+        "pamhc2crops:block/broccoli_stage_1",
+        "pamhc2crops:block/broccoli_stage_1",
+        "pamhc2crops:block/broccoli_stage_1",
+        "pamhc2crops:block/broccoli_stage_1",
+        "pamhc2crops:block/broccoli_stage_3"
+      ]
+    },
+    {
+      "crop": "brusselsprout",
+      "seed": "pamhc2crops:brusselsproutseeditem",
+      "produce": "pamhc2crops:brusselsproutitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pambrusselsproutcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/brusselsprout_stage_0.json",
+        "assets/pamhc2crops/models/block/brusselsprout_stage_1.json",
+        "assets/pamhc2crops/models/block/brusselsprout_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/brusselsprout_stage_0",
+        "pamhc2crops:block/brusselsprout_stage_1",
+        "pamhc2crops:block/brusselsprout_stage_1",
+        "pamhc2crops:block/brusselsprout_stage_1",
+        "pamhc2crops:block/brusselsprout_stage_1",
+        "pamhc2crops:block/brusselsprout_stage_1",
+        "pamhc2crops:block/brusselsprout_stage_1",
+        "pamhc2crops:block/brusselsprout_stage_3"
+      ]
+    },
+    {
+      "crop": "cabbage",
+      "seed": "pamhc2crops:cabbageseeditem",
+      "produce": "pamhc2crops:cabbageitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcabbagecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cabbage_stage_0.json",
+        "assets/pamhc2crops/models/block/cabbage_stage_1.json",
+        "assets/pamhc2crops/models/block/cabbage_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cabbage_stage_0",
+        "pamhc2crops:block/cabbage_stage_1",
+        "pamhc2crops:block/cabbage_stage_1",
+        "pamhc2crops:block/cabbage_stage_1",
+        "pamhc2crops:block/cabbage_stage_1",
+        "pamhc2crops:block/cabbage_stage_1",
+        "pamhc2crops:block/cabbage_stage_1",
+        "pamhc2crops:block/cabbage_stage_3"
+      ]
+    },
+    {
+      "crop": "cactusfruit",
+      "seed": "pamhc2crops:cactusfruitseeditem",
+      "produce": "pamhc2crops:cactusfruititem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcactusfruitcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cactusfruit_stage_0.json",
+        "assets/pamhc2crops/models/block/cactusfruit_stage_1.json",
+        "assets/pamhc2crops/models/block/cactusfruit_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cactusfruit_stage_0",
+        "pamhc2crops:block/cactusfruit_stage_1",
+        "pamhc2crops:block/cactusfruit_stage_1",
+        "pamhc2crops:block/cactusfruit_stage_1",
+        "pamhc2crops:block/cactusfruit_stage_1",
+        "pamhc2crops:block/cactusfruit_stage_1",
+        "pamhc2crops:block/cactusfruit_stage_1",
+        "pamhc2crops:block/cactusfruit_stage_3"
+      ]
+    },
+    {
+      "crop": "calabash",
+      "seed": "pamhc2crops:calabashseeditem",
+      "produce": "pamhc2crops:calabashitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcalabashcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/calabash_stage_0.json",
+        "assets/pamhc2crops/models/block/calabash_stage_1.json",
+        "assets/pamhc2crops/models/block/calabash_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/calabash_stage_0",
+        "pamhc2crops:block/calabash_stage_1",
+        "pamhc2crops:block/calabash_stage_1",
+        "pamhc2crops:block/calabash_stage_1",
+        "pamhc2crops:block/calabash_stage_1",
+        "pamhc2crops:block/calabash_stage_1",
+        "pamhc2crops:block/calabash_stage_1",
+        "pamhc2crops:block/calabash_stage_3"
+      ]
+    },
+    {
+      "crop": "candleberry",
+      "seed": "pamhc2crops:candleberryseeditem",
+      "produce": "pamhc2crops:candleberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcandleberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/candleberry_stage_0.json",
+        "assets/pamhc2crops/models/block/candleberry_stage_1.json",
+        "assets/pamhc2crops/models/block/candleberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/candleberry_stage_0",
+        "pamhc2crops:block/candleberry_stage_1",
+        "pamhc2crops:block/candleberry_stage_1",
+        "pamhc2crops:block/candleberry_stage_1",
+        "pamhc2crops:block/candleberry_stage_1",
+        "pamhc2crops:block/candleberry_stage_1",
+        "pamhc2crops:block/candleberry_stage_1",
+        "pamhc2crops:block/candleberry_stage_3"
+      ]
+    },
+    {
+      "crop": "canola",
+      "seed": "pamhc2crops:canolaseeditem",
+      "produce": "pamhc2crops:canolaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcanolacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/canola_stage_0.json",
+        "assets/pamhc2crops/models/block/canola_stage_1.json",
+        "assets/pamhc2crops/models/block/canola_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/canola_stage_0",
+        "pamhc2crops:block/canola_stage_1",
+        "pamhc2crops:block/canola_stage_1",
+        "pamhc2crops:block/canola_stage_1",
+        "pamhc2crops:block/canola_stage_1",
+        "pamhc2crops:block/canola_stage_1",
+        "pamhc2crops:block/canola_stage_1",
+        "pamhc2crops:block/canola_stage_3"
+      ]
+    },
+    {
+      "crop": "cantaloupe",
+      "seed": "pamhc2crops:cantaloupeseeditem",
+      "produce": "pamhc2crops:cantaloupeitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcantaloupecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cantaloupe_stage_0.json",
+        "assets/pamhc2crops/models/block/cantaloupe_stage_1.json",
+        "assets/pamhc2crops/models/block/cantaloupe_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cantaloupe_stage_0",
+        "pamhc2crops:block/cantaloupe_stage_1",
+        "pamhc2crops:block/cantaloupe_stage_1",
+        "pamhc2crops:block/cantaloupe_stage_1",
+        "pamhc2crops:block/cantaloupe_stage_1",
+        "pamhc2crops:block/cantaloupe_stage_1",
+        "pamhc2crops:block/cantaloupe_stage_1",
+        "pamhc2crops:block/cantaloupe_stage_3"
+      ]
+    },
+    {
+      "crop": "cassava",
+      "seed": "pamhc2crops:cassavaseeditem",
+      "produce": "pamhc2crops:cassavaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcassavacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cassava_stage_0.json",
+        "assets/pamhc2crops/models/block/cassava_stage_1.json",
+        "assets/pamhc2crops/models/block/cassava_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cassava_stage_0",
+        "pamhc2crops:block/cassava_stage_1",
+        "pamhc2crops:block/cassava_stage_1",
+        "pamhc2crops:block/cassava_stage_1",
+        "pamhc2crops:block/cassava_stage_1",
+        "pamhc2crops:block/cassava_stage_1",
+        "pamhc2crops:block/cassava_stage_1",
+        "pamhc2crops:block/cassava_stage_3"
+      ]
+    },
+    {
+      "crop": "cattail",
+      "seed": "pamhc2crops:cattailseeditem",
+      "produce": "pamhc2crops:cattailitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcattailcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cattail_stage_0.json",
+        "assets/pamhc2crops/models/block/cattail_stage_1.json",
+        "assets/pamhc2crops/models/block/cattail_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cattail_stage_0",
+        "pamhc2crops:block/cattail_stage_1",
+        "pamhc2crops:block/cattail_stage_1",
+        "pamhc2crops:block/cattail_stage_1",
+        "pamhc2crops:block/cattail_stage_1",
+        "pamhc2crops:block/cattail_stage_1",
+        "pamhc2crops:block/cattail_stage_1",
+        "pamhc2crops:block/cattail_stage_3"
+      ]
+    },
+    {
+      "crop": "cauliflower",
+      "seed": "pamhc2crops:cauliflowerseeditem",
+      "produce": "pamhc2crops:caulifloweritem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcauliflowercrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cauliflower_stage_0.json",
+        "assets/pamhc2crops/models/block/cauliflower_stage_1.json",
+        "assets/pamhc2crops/models/block/cauliflower_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cauliflower_stage_0",
+        "pamhc2crops:block/cauliflower_stage_1",
+        "pamhc2crops:block/cauliflower_stage_1",
+        "pamhc2crops:block/cauliflower_stage_1",
+        "pamhc2crops:block/cauliflower_stage_1",
+        "pamhc2crops:block/cauliflower_stage_1",
+        "pamhc2crops:block/cauliflower_stage_1",
+        "pamhc2crops:block/cauliflower_stage_3"
+      ]
+    },
+    {
+      "crop": "celery",
+      "seed": "pamhc2crops:celeryseeditem",
+      "produce": "pamhc2crops:celeryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcelerycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/celery_stage_0.json",
+        "assets/pamhc2crops/models/block/celery_stage_1.json",
+        "assets/pamhc2crops/models/block/celery_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/celery_stage_0",
+        "pamhc2crops:block/celery_stage_1",
+        "pamhc2crops:block/celery_stage_1",
+        "pamhc2crops:block/celery_stage_1",
+        "pamhc2crops:block/celery_stage_1",
+        "pamhc2crops:block/celery_stage_1",
+        "pamhc2crops:block/celery_stage_1",
+        "pamhc2crops:block/celery_stage_3"
+      ]
+    },
+    {
+      "crop": "chia",
+      "seed": "pamhc2crops:chiaseeditem",
+      "produce": "pamhc2crops:chiaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamchiacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/chia_stage_0.json",
+        "assets/pamhc2crops/models/block/chia_stage_1.json",
+        "assets/pamhc2crops/models/block/chia_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/chia_stage_0",
+        "pamhc2crops:block/chia_stage_1",
+        "pamhc2crops:block/chia_stage_1",
+        "pamhc2crops:block/chia_stage_1",
+        "pamhc2crops:block/chia_stage_1",
+        "pamhc2crops:block/chia_stage_1",
+        "pamhc2crops:block/chia_stage_1",
+        "pamhc2crops:block/chia_stage_3"
+      ]
+    },
+    {
+      "crop": "chickpea",
+      "seed": "pamhc2crops:chickpeaseeditem",
+      "produce": "pamhc2crops:chickpeaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamchickpeacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/chickpea_stage_0.json",
+        "assets/pamhc2crops/models/block/chickpea_stage_1.json",
+        "assets/pamhc2crops/models/block/chickpea_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/chickpea_stage_0",
+        "pamhc2crops:block/chickpea_stage_1",
+        "pamhc2crops:block/chickpea_stage_1",
+        "pamhc2crops:block/chickpea_stage_1",
+        "pamhc2crops:block/chickpea_stage_1",
+        "pamhc2crops:block/chickpea_stage_1",
+        "pamhc2crops:block/chickpea_stage_1",
+        "pamhc2crops:block/chickpea_stage_3"
+      ]
+    },
+    {
+      "crop": "chilipepper",
+      "seed": "pamhc2crops:chilipepperseeditem",
+      "produce": "pamhc2crops:chilipepperitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamchilipeppercrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/chilipepper_stage_0.json",
+        "assets/pamhc2crops/models/block/chilipepper_stage_1.json",
+        "assets/pamhc2crops/models/block/chilipepper_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/chilipepper_stage_0",
+        "pamhc2crops:block/chilipepper_stage_1",
+        "pamhc2crops:block/chilipepper_stage_1",
+        "pamhc2crops:block/chilipepper_stage_1",
+        "pamhc2crops:block/chilipepper_stage_1",
+        "pamhc2crops:block/chilipepper_stage_1",
+        "pamhc2crops:block/chilipepper_stage_1",
+        "pamhc2crops:block/chilipepper_stage_3"
+      ]
+    },
+    {
+      "crop": "cloudberry",
+      "seed": "pamhc2crops:cloudberryseeditem",
+      "produce": "pamhc2crops:cloudberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcloudberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cloudberry_stage_0.json",
+        "assets/pamhc2crops/models/block/cloudberry_stage_1.json",
+        "assets/pamhc2crops/models/block/cloudberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cloudberry_stage_0",
+        "pamhc2crops:block/cloudberry_stage_1",
+        "pamhc2crops:block/cloudberry_stage_1",
+        "pamhc2crops:block/cloudberry_stage_1",
+        "pamhc2crops:block/cloudberry_stage_1",
+        "pamhc2crops:block/cloudberry_stage_1",
+        "pamhc2crops:block/cloudberry_stage_1",
+        "pamhc2crops:block/cloudberry_stage_3"
+      ]
+    },
+    {
+      "crop": "coffeebean",
+      "seed": "pamhc2crops:coffeebeanseeditem",
+      "produce": "pamhc2crops:coffeebeanitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcoffeebeancrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/coffeebean_stage_0.json",
+        "assets/pamhc2crops/models/block/coffeebean_stage_1.json",
+        "assets/pamhc2crops/models/block/coffeebean_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/coffeebean_stage_0",
+        "pamhc2crops:block/coffeebean_stage_1",
+        "pamhc2crops:block/coffeebean_stage_1",
+        "pamhc2crops:block/coffeebean_stage_1",
+        "pamhc2crops:block/coffeebean_stage_1",
+        "pamhc2crops:block/coffeebean_stage_1",
+        "pamhc2crops:block/coffeebean_stage_1",
+        "pamhc2crops:block/coffeebean_stage_3"
+      ]
+    },
+    {
+      "crop": "corn",
+      "seed": "pamhc2crops:cornseeditem",
+      "produce": "pamhc2crops:cornitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcorncrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/corn_stage_0.json",
+        "assets/pamhc2crops/models/block/corn_stage_1.json",
+        "assets/pamhc2crops/models/block/corn_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/corn_stage_0",
+        "pamhc2crops:block/corn_stage_1",
+        "pamhc2crops:block/corn_stage_1",
+        "pamhc2crops:block/corn_stage_1",
+        "pamhc2crops:block/corn_stage_1",
+        "pamhc2crops:block/corn_stage_1",
+        "pamhc2crops:block/corn_stage_1",
+        "pamhc2crops:block/corn_stage_3"
+      ]
+    },
+    {
+      "crop": "cotton",
+      "seed": "pamhc2crops:cottonseeditem",
+      "produce": "pamhc2crops:cottonitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcottoncrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cotton_stage_0.json",
+        "assets/pamhc2crops/models/block/cotton_stage_1.json",
+        "assets/pamhc2crops/models/block/cotton_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cotton_stage_0",
+        "pamhc2crops:block/cotton_stage_1",
+        "pamhc2crops:block/cotton_stage_1",
+        "pamhc2crops:block/cotton_stage_1",
+        "pamhc2crops:block/cotton_stage_1",
+        "pamhc2crops:block/cotton_stage_1",
+        "pamhc2crops:block/cotton_stage_1",
+        "pamhc2crops:block/cotton_stage_3"
+      ]
+    },
+    {
+      "crop": "cranberry",
+      "seed": "pamhc2crops:cranberryseeditem",
+      "produce": "pamhc2crops:cranberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcranberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cranberry_stage_0.json",
+        "assets/pamhc2crops/models/block/cranberry_stage_1.json",
+        "assets/pamhc2crops/models/block/cranberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cranberry_stage_0",
+        "pamhc2crops:block/cranberry_stage_1",
+        "pamhc2crops:block/cranberry_stage_1",
+        "pamhc2crops:block/cranberry_stage_1",
+        "pamhc2crops:block/cranberry_stage_1",
+        "pamhc2crops:block/cranberry_stage_1",
+        "pamhc2crops:block/cranberry_stage_1",
+        "pamhc2crops:block/cranberry_stage_3"
+      ]
+    },
+    {
+      "crop": "cucumber",
+      "seed": "pamhc2crops:cucumberseeditem",
+      "produce": "pamhc2crops:cucumberitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamcucumbercrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/cucumber_stage_0.json",
+        "assets/pamhc2crops/models/block/cucumber_stage_1.json",
+        "assets/pamhc2crops/models/block/cucumber_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/cucumber_stage_0",
+        "pamhc2crops:block/cucumber_stage_1",
+        "pamhc2crops:block/cucumber_stage_1",
+        "pamhc2crops:block/cucumber_stage_1",
+        "pamhc2crops:block/cucumber_stage_1",
+        "pamhc2crops:block/cucumber_stage_1",
+        "pamhc2crops:block/cucumber_stage_1",
+        "pamhc2crops:block/cucumber_stage_3"
+      ]
+    },
+    {
+      "crop": "eggplant",
+      "seed": "pamhc2crops:eggplantseeditem",
+      "produce": "pamhc2crops:eggplantitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pameggplantcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/eggplant_stage_0.json",
+        "assets/pamhc2crops/models/block/eggplant_stage_1.json",
+        "assets/pamhc2crops/models/block/eggplant_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/eggplant_stage_0",
+        "pamhc2crops:block/eggplant_stage_1",
+        "pamhc2crops:block/eggplant_stage_1",
+        "pamhc2crops:block/eggplant_stage_1",
+        "pamhc2crops:block/eggplant_stage_1",
+        "pamhc2crops:block/eggplant_stage_1",
+        "pamhc2crops:block/eggplant_stage_1",
+        "pamhc2crops:block/eggplant_stage_3"
+      ]
+    },
+    {
+      "crop": "elderberry",
+      "seed": "pamhc2crops:elderberryseeditem",
+      "produce": "pamhc2crops:elderberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamelderberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/elderberry_stage_0.json",
+        "assets/pamhc2crops/models/block/elderberry_stage_1.json",
+        "assets/pamhc2crops/models/block/elderberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/elderberry_stage_0",
+        "pamhc2crops:block/elderberry_stage_1",
+        "pamhc2crops:block/elderberry_stage_1",
+        "pamhc2crops:block/elderberry_stage_1",
+        "pamhc2crops:block/elderberry_stage_1",
+        "pamhc2crops:block/elderberry_stage_1",
+        "pamhc2crops:block/elderberry_stage_1",
+        "pamhc2crops:block/elderberry_stage_3"
+      ]
+    },
+    {
+      "crop": "flax",
+      "seed": "pamhc2crops:flaxseeditem",
+      "produce": "pamhc2crops:flaxitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamflaxcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/flax_stage_0.json",
+        "assets/pamhc2crops/models/block/flax_stage_1.json",
+        "assets/pamhc2crops/models/block/flax_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/flax_stage_0",
+        "pamhc2crops:block/flax_stage_1",
+        "pamhc2crops:block/flax_stage_1",
+        "pamhc2crops:block/flax_stage_1",
+        "pamhc2crops:block/flax_stage_1",
+        "pamhc2crops:block/flax_stage_1",
+        "pamhc2crops:block/flax_stage_1",
+        "pamhc2crops:block/flax_stage_3"
+      ]
+    },
+    {
+      "crop": "garlic",
+      "seed": "pamhc2crops:garlicseeditem",
+      "produce": "pamhc2crops:garlicitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamgarliccrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/garlic_stage_0.json",
+        "assets/pamhc2crops/models/block/garlic_stage_1.json",
+        "assets/pamhc2crops/models/block/garlic_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/garlic_stage_0",
+        "pamhc2crops:block/garlic_stage_1",
+        "pamhc2crops:block/garlic_stage_1",
+        "pamhc2crops:block/garlic_stage_1",
+        "pamhc2crops:block/garlic_stage_1",
+        "pamhc2crops:block/garlic_stage_1",
+        "pamhc2crops:block/garlic_stage_1",
+        "pamhc2crops:block/garlic_stage_3"
+      ]
+    },
+    {
+      "crop": "ginger",
+      "seed": "pamhc2crops:gingerseeditem",
+      "produce": "pamhc2crops:gingeritem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamgingercrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/ginger_stage_0.json",
+        "assets/pamhc2crops/models/block/ginger_stage_1.json",
+        "assets/pamhc2crops/models/block/ginger_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/ginger_stage_0",
+        "pamhc2crops:block/ginger_stage_1",
+        "pamhc2crops:block/ginger_stage_1",
+        "pamhc2crops:block/ginger_stage_1",
+        "pamhc2crops:block/ginger_stage_1",
+        "pamhc2crops:block/ginger_stage_1",
+        "pamhc2crops:block/ginger_stage_1",
+        "pamhc2crops:block/ginger_stage_3"
+      ]
+    },
+    {
+      "crop": "grape",
+      "seed": "pamhc2crops:grapeseeditem",
+      "produce": "pamhc2crops:grapeitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamgrapecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/grape_stage_0.json",
+        "assets/pamhc2crops/models/block/grape_stage_1.json",
+        "assets/pamhc2crops/models/block/grape_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/grape_stage_0",
+        "pamhc2crops:block/grape_stage_1",
+        "pamhc2crops:block/grape_stage_1",
+        "pamhc2crops:block/grape_stage_1",
+        "pamhc2crops:block/grape_stage_1",
+        "pamhc2crops:block/grape_stage_1",
+        "pamhc2crops:block/grape_stage_1",
+        "pamhc2crops:block/grape_stage_3"
+      ]
+    },
+    {
+      "crop": "greengrape",
+      "seed": "pamhc2crops:greengrapeseeditem",
+      "produce": "pamhc2crops:greengrapeitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamgreengrapecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/greengrape_stage_0.json",
+        "assets/pamhc2crops/models/block/greengrape_stage_1.json",
+        "assets/pamhc2crops/models/block/greengrape_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/greengrape_stage_0",
+        "pamhc2crops:block/greengrape_stage_1",
+        "pamhc2crops:block/greengrape_stage_1",
+        "pamhc2crops:block/greengrape_stage_1",
+        "pamhc2crops:block/greengrape_stage_1",
+        "pamhc2crops:block/greengrape_stage_1",
+        "pamhc2crops:block/greengrape_stage_1",
+        "pamhc2crops:block/greengrape_stage_3"
+      ]
+    },
+    {
+      "crop": "guarana",
+      "seed": "pamhc2crops:guaranaseeditem",
+      "produce": "pamhc2crops:guaranaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamguaranacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/guarana_stage_0.json",
+        "assets/pamhc2crops/models/block/guarana_stage_1.json",
+        "assets/pamhc2crops/models/block/guarana_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/guarana_stage_0",
+        "pamhc2crops:block/guarana_stage_1",
+        "pamhc2crops:block/guarana_stage_1",
+        "pamhc2crops:block/guarana_stage_1",
+        "pamhc2crops:block/guarana_stage_1",
+        "pamhc2crops:block/guarana_stage_1",
+        "pamhc2crops:block/guarana_stage_1",
+        "pamhc2crops:block/guarana_stage_3"
+      ]
+    },
+    {
+      "crop": "huckleberry",
+      "seed": "pamhc2crops:huckleberryseeditem",
+      "produce": "pamhc2crops:huckleberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamhuckleberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/huckleberry_stage_0.json",
+        "assets/pamhc2crops/models/block/huckleberry_stage_1.json",
+        "assets/pamhc2crops/models/block/huckleberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/huckleberry_stage_0",
+        "pamhc2crops:block/huckleberry_stage_1",
+        "pamhc2crops:block/huckleberry_stage_1",
+        "pamhc2crops:block/huckleberry_stage_1",
+        "pamhc2crops:block/huckleberry_stage_1",
+        "pamhc2crops:block/huckleberry_stage_1",
+        "pamhc2crops:block/huckleberry_stage_1",
+        "pamhc2crops:block/huckleberry_stage_3"
+      ]
+    },
+    {
+      "crop": "jicama",
+      "seed": "pamhc2crops:jicamaseeditem",
+      "produce": "pamhc2crops:jicamaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamjicamacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/jicama_stage_0.json",
+        "assets/pamhc2crops/models/block/jicama_stage_1.json",
+        "assets/pamhc2crops/models/block/jicama_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/jicama_stage_0",
+        "pamhc2crops:block/jicama_stage_1",
+        "pamhc2crops:block/jicama_stage_1",
+        "pamhc2crops:block/jicama_stage_1",
+        "pamhc2crops:block/jicama_stage_1",
+        "pamhc2crops:block/jicama_stage_1",
+        "pamhc2crops:block/jicama_stage_1",
+        "pamhc2crops:block/jicama_stage_3"
+      ]
+    },
+    {
+      "crop": "juniperberry",
+      "seed": "pamhc2crops:juniperberryseeditem",
+      "produce": "pamhc2crops:juniperberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamjuniperberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/juniperberry_stage_0.json",
+        "assets/pamhc2crops/models/block/juniperberry_stage_1.json",
+        "assets/pamhc2crops/models/block/juniperberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/juniperberry_stage_0",
+        "pamhc2crops:block/juniperberry_stage_1",
+        "pamhc2crops:block/juniperberry_stage_1",
+        "pamhc2crops:block/juniperberry_stage_1",
+        "pamhc2crops:block/juniperberry_stage_1",
+        "pamhc2crops:block/juniperberry_stage_1",
+        "pamhc2crops:block/juniperberry_stage_1",
+        "pamhc2crops:block/juniperberry_stage_3"
+      ]
+    },
+    {
+      "crop": "jute",
+      "seed": "pamhc2crops:juteseeditem",
+      "produce": "pamhc2crops:juteitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamjutecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/jute_stage_0.json",
+        "assets/pamhc2crops/models/block/jute_stage_1.json",
+        "assets/pamhc2crops/models/block/jute_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/jute_stage_0",
+        "pamhc2crops:block/jute_stage_1",
+        "pamhc2crops:block/jute_stage_1",
+        "pamhc2crops:block/jute_stage_1",
+        "pamhc2crops:block/jute_stage_1",
+        "pamhc2crops:block/jute_stage_1",
+        "pamhc2crops:block/jute_stage_1",
+        "pamhc2crops:block/jute_stage_3"
+      ]
+    },
+    {
+      "crop": "kale",
+      "seed": "pamhc2crops:kaleseeditem",
+      "produce": "pamhc2crops:kaleitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamkalecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/kale_stage_0.json",
+        "assets/pamhc2crops/models/block/kale_stage_1.json",
+        "assets/pamhc2crops/models/block/kale_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/kale_stage_0",
+        "pamhc2crops:block/kale_stage_1",
+        "pamhc2crops:block/kale_stage_1",
+        "pamhc2crops:block/kale_stage_1",
+        "pamhc2crops:block/kale_stage_1",
+        "pamhc2crops:block/kale_stage_1",
+        "pamhc2crops:block/kale_stage_1",
+        "pamhc2crops:block/kale_stage_3"
+      ]
+    },
+    {
+      "crop": "kenaf",
+      "seed": "pamhc2crops:kenafseeditem",
+      "produce": "pamhc2crops:kenafitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamkenafcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/kenaf_stage_0.json",
+        "assets/pamhc2crops/models/block/kenaf_stage_1.json",
+        "assets/pamhc2crops/models/block/kenaf_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/kenaf_stage_0",
+        "pamhc2crops:block/kenaf_stage_1",
+        "pamhc2crops:block/kenaf_stage_1",
+        "pamhc2crops:block/kenaf_stage_1",
+        "pamhc2crops:block/kenaf_stage_1",
+        "pamhc2crops:block/kenaf_stage_1",
+        "pamhc2crops:block/kenaf_stage_1",
+        "pamhc2crops:block/kenaf_stage_3"
+      ]
+    },
+    {
+      "crop": "kiwi",
+      "seed": "pamhc2crops:kiwiseeditem",
+      "produce": "pamhc2crops:kiwiitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamkiwicrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/kiwi_stage_0.json",
+        "assets/pamhc2crops/models/block/kiwi_stage_1.json",
+        "assets/pamhc2crops/models/block/kiwi_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/kiwi_stage_0",
+        "pamhc2crops:block/kiwi_stage_1",
+        "pamhc2crops:block/kiwi_stage_1",
+        "pamhc2crops:block/kiwi_stage_1",
+        "pamhc2crops:block/kiwi_stage_1",
+        "pamhc2crops:block/kiwi_stage_1",
+        "pamhc2crops:block/kiwi_stage_1",
+        "pamhc2crops:block/kiwi_stage_3"
+      ]
+    },
+    {
+      "crop": "kohlrabi",
+      "seed": "pamhc2crops:kohlrabiseeditem",
+      "produce": "pamhc2crops:kohlrabiitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamkohlrabicrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/kohlrabi_stage_0.json",
+        "assets/pamhc2crops/models/block/kohlrabi_stage_1.json",
+        "assets/pamhc2crops/models/block/kohlrabi_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/kohlrabi_stage_0",
+        "pamhc2crops:block/kohlrabi_stage_1",
+        "pamhc2crops:block/kohlrabi_stage_1",
+        "pamhc2crops:block/kohlrabi_stage_1",
+        "pamhc2crops:block/kohlrabi_stage_1",
+        "pamhc2crops:block/kohlrabi_stage_1",
+        "pamhc2crops:block/kohlrabi_stage_1",
+        "pamhc2crops:block/kohlrabi_stage_3"
+      ]
+    },
+    {
+      "crop": "leek",
+      "seed": "pamhc2crops:leekseeditem",
+      "produce": "pamhc2crops:leekitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamleekcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/leek_stage_0.json",
+        "assets/pamhc2crops/models/block/leek_stage_1.json",
+        "assets/pamhc2crops/models/block/leek_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/leek_stage_0",
+        "pamhc2crops:block/leek_stage_1",
+        "pamhc2crops:block/leek_stage_1",
+        "pamhc2crops:block/leek_stage_1",
+        "pamhc2crops:block/leek_stage_1",
+        "pamhc2crops:block/leek_stage_1",
+        "pamhc2crops:block/leek_stage_1",
+        "pamhc2crops:block/leek_stage_3"
+      ]
+    },
+    {
+      "crop": "lentil",
+      "seed": "pamhc2crops:lentilseeditem",
+      "produce": "pamhc2crops:lentilitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamlentilcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/lentil_stage_0.json",
+        "assets/pamhc2crops/models/block/lentil_stage_1.json",
+        "assets/pamhc2crops/models/block/lentil_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/lentil_stage_0",
+        "pamhc2crops:block/lentil_stage_1",
+        "pamhc2crops:block/lentil_stage_1",
+        "pamhc2crops:block/lentil_stage_1",
+        "pamhc2crops:block/lentil_stage_1",
+        "pamhc2crops:block/lentil_stage_1",
+        "pamhc2crops:block/lentil_stage_1",
+        "pamhc2crops:block/lentil_stage_3"
+      ]
+    },
+    {
+      "crop": "lettuce",
+      "seed": "pamhc2crops:lettuceseeditem",
+      "produce": "pamhc2crops:lettuceitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamlettucecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/lettuce_stage_0.json",
+        "assets/pamhc2crops/models/block/lettuce_stage_1.json",
+        "assets/pamhc2crops/models/block/lettuce_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/lettuce_stage_0",
+        "pamhc2crops:block/lettuce_stage_1",
+        "pamhc2crops:block/lettuce_stage_1",
+        "pamhc2crops:block/lettuce_stage_1",
+        "pamhc2crops:block/lettuce_stage_1",
+        "pamhc2crops:block/lettuce_stage_1",
+        "pamhc2crops:block/lettuce_stage_1",
+        "pamhc2crops:block/lettuce_stage_3"
+      ]
+    },
+    {
+      "crop": "lotus",
+      "seed": "pamhc2crops:lotusseeditem",
+      "produce": "pamhc2crops:lotusitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamlotuscrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/lotus_stage_0.json",
+        "assets/pamhc2crops/models/block/lotus_stage_1.json",
+        "assets/pamhc2crops/models/block/lotus_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/lotus_stage_0",
+        "pamhc2crops:block/lotus_stage_1",
+        "pamhc2crops:block/lotus_stage_1",
+        "pamhc2crops:block/lotus_stage_1",
+        "pamhc2crops:block/lotus_stage_1",
+        "pamhc2crops:block/lotus_stage_1",
+        "pamhc2crops:block/lotus_stage_1",
+        "pamhc2crops:block/lotus_stage_3"
+      ]
+    },
+    {
+      "crop": "millet",
+      "seed": "pamhc2crops:milletseeditem",
+      "produce": "pamhc2crops:milletitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pammilletcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/millet_stage_0.json",
+        "assets/pamhc2crops/models/block/millet_stage_1.json",
+        "assets/pamhc2crops/models/block/millet_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/millet_stage_0",
+        "pamhc2crops:block/millet_stage_1",
+        "pamhc2crops:block/millet_stage_1",
+        "pamhc2crops:block/millet_stage_1",
+        "pamhc2crops:block/millet_stage_1",
+        "pamhc2crops:block/millet_stage_1",
+        "pamhc2crops:block/millet_stage_1",
+        "pamhc2crops:block/millet_stage_3"
+      ]
+    },
+    {
+      "crop": "mulberry",
+      "seed": "pamhc2crops:mulberryseeditem",
+      "produce": "pamhc2crops:mulberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pammulberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/mulberry_stage_0.json",
+        "assets/pamhc2crops/models/block/mulberry_stage_1.json",
+        "assets/pamhc2crops/models/block/mulberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/mulberry_stage_0",
+        "pamhc2crops:block/mulberry_stage_1",
+        "pamhc2crops:block/mulberry_stage_1",
+        "pamhc2crops:block/mulberry_stage_1",
+        "pamhc2crops:block/mulberry_stage_1",
+        "pamhc2crops:block/mulberry_stage_1",
+        "pamhc2crops:block/mulberry_stage_1",
+        "pamhc2crops:block/mulberry_stage_3"
+      ]
+    },
+    {
+      "crop": "mustardseeds",
+      "seed": "pamhc2crops:mustardseedsseeditem",
+      "produce": "pamhc2crops:mustardseedsitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pammustardseedscrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/mustardseeds_stage_0.json",
+        "assets/pamhc2crops/models/block/mustardseeds_stage_1.json",
+        "assets/pamhc2crops/models/block/mustardseeds_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/mustardseeds_stage_0",
+        "pamhc2crops:block/mustardseeds_stage_1",
+        "pamhc2crops:block/mustardseeds_stage_1",
+        "pamhc2crops:block/mustardseeds_stage_1",
+        "pamhc2crops:block/mustardseeds_stage_1",
+        "pamhc2crops:block/mustardseeds_stage_1",
+        "pamhc2crops:block/mustardseeds_stage_1",
+        "pamhc2crops:block/mustardseeds_stage_3"
+      ]
+    },
+    {
+      "crop": "nettles",
+      "seed": "pamhc2crops:nettlesseeditem",
+      "produce": "pamhc2crops:nettlesitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamnettlescrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/nettles_stage_0.json",
+        "assets/pamhc2crops/models/block/nettles_stage_1.json",
+        "assets/pamhc2crops/models/block/nettles_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/nettles_stage_0",
+        "pamhc2crops:block/nettles_stage_1",
+        "pamhc2crops:block/nettles_stage_1",
+        "pamhc2crops:block/nettles_stage_1",
+        "pamhc2crops:block/nettles_stage_1",
+        "pamhc2crops:block/nettles_stage_1",
+        "pamhc2crops:block/nettles_stage_1",
+        "pamhc2crops:block/nettles_stage_3"
+      ]
+    },
+    {
+      "crop": "nopales",
+      "seed": "pamhc2crops:nopalesseeditem",
+      "produce": "pamhc2crops:nopalesitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamnopalescrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/nopales_stage_0.json",
+        "assets/pamhc2crops/models/block/nopales_stage_1.json",
+        "assets/pamhc2crops/models/block/nopales_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/nopales_stage_0",
+        "pamhc2crops:block/nopales_stage_1",
+        "pamhc2crops:block/nopales_stage_1",
+        "pamhc2crops:block/nopales_stage_1",
+        "pamhc2crops:block/nopales_stage_1",
+        "pamhc2crops:block/nopales_stage_1",
+        "pamhc2crops:block/nopales_stage_1",
+        "pamhc2crops:block/nopales_stage_3"
+      ]
+    },
+    {
+      "crop": "oats",
+      "seed": "pamhc2crops:oatsseeditem",
+      "produce": "pamhc2crops:oatsitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamoatscrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/oats_stage_0.json",
+        "assets/pamhc2crops/models/block/oats_stage_1.json",
+        "assets/pamhc2crops/models/block/oats_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/oats_stage_0",
+        "pamhc2crops:block/oats_stage_1",
+        "pamhc2crops:block/oats_stage_1",
+        "pamhc2crops:block/oats_stage_1",
+        "pamhc2crops:block/oats_stage_1",
+        "pamhc2crops:block/oats_stage_1",
+        "pamhc2crops:block/oats_stage_1",
+        "pamhc2crops:block/oats_stage_3"
+      ]
+    },
+    {
+      "crop": "okra",
+      "seed": "pamhc2crops:okraseeditem",
+      "produce": "pamhc2crops:okraitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamokracrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/okra_stage_0.json",
+        "assets/pamhc2crops/models/block/okra_stage_1.json",
+        "assets/pamhc2crops/models/block/okra_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/okra_stage_0",
+        "pamhc2crops:block/okra_stage_1",
+        "pamhc2crops:block/okra_stage_1",
+        "pamhc2crops:block/okra_stage_1",
+        "pamhc2crops:block/okra_stage_1",
+        "pamhc2crops:block/okra_stage_1",
+        "pamhc2crops:block/okra_stage_1",
+        "pamhc2crops:block/okra_stage_3"
+      ]
+    },
+    {
+      "crop": "onion",
+      "seed": "pamhc2crops:onionseeditem",
+      "produce": "pamhc2crops:onionitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamonioncrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/onion_stage_0.json",
+        "assets/pamhc2crops/models/block/onion_stage_1.json",
+        "assets/pamhc2crops/models/block/onion_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/onion_stage_0",
+        "pamhc2crops:block/onion_stage_1",
+        "pamhc2crops:block/onion_stage_1",
+        "pamhc2crops:block/onion_stage_1",
+        "pamhc2crops:block/onion_stage_1",
+        "pamhc2crops:block/onion_stage_1",
+        "pamhc2crops:block/onion_stage_1",
+        "pamhc2crops:block/onion_stage_3"
+      ]
+    },
+    {
+      "crop": "papyrus",
+      "seed": "pamhc2crops:papyrusseeditem",
+      "produce": "pamhc2crops:papyrusitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pampapyruscrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/papyrus_stage_0.json",
+        "assets/pamhc2crops/models/block/papyrus_stage_1.json",
+        "assets/pamhc2crops/models/block/papyrus_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/papyrus_stage_0",
+        "pamhc2crops:block/papyrus_stage_1",
+        "pamhc2crops:block/papyrus_stage_1",
+        "pamhc2crops:block/papyrus_stage_1",
+        "pamhc2crops:block/papyrus_stage_1",
+        "pamhc2crops:block/papyrus_stage_1",
+        "pamhc2crops:block/papyrus_stage_1",
+        "pamhc2crops:block/papyrus_stage_3"
+      ]
+    },
+    {
+      "crop": "parsnip",
+      "seed": "pamhc2crops:parsnipseeditem",
+      "produce": "pamhc2crops:parsnipitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamparsnipcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/parsnip_stage_0.json",
+        "assets/pamhc2crops/models/block/parsnip_stage_1.json",
+        "assets/pamhc2crops/models/block/parsnip_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/parsnip_stage_0",
+        "pamhc2crops:block/parsnip_stage_1",
+        "pamhc2crops:block/parsnip_stage_1",
+        "pamhc2crops:block/parsnip_stage_1",
+        "pamhc2crops:block/parsnip_stage_1",
+        "pamhc2crops:block/parsnip_stage_1",
+        "pamhc2crops:block/parsnip_stage_1",
+        "pamhc2crops:block/parsnip_stage_3"
+      ]
+    },
+    {
+      "crop": "peanut",
+      "seed": "pamhc2crops:peanutseeditem",
+      "produce": "pamhc2crops:peanutitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pampeanutcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/peanut_stage_0.json",
+        "assets/pamhc2crops/models/block/peanut_stage_1.json",
+        "assets/pamhc2crops/models/block/peanut_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/peanut_stage_0",
+        "pamhc2crops:block/peanut_stage_1",
+        "pamhc2crops:block/peanut_stage_1",
+        "pamhc2crops:block/peanut_stage_1",
+        "pamhc2crops:block/peanut_stage_1",
+        "pamhc2crops:block/peanut_stage_1",
+        "pamhc2crops:block/peanut_stage_1",
+        "pamhc2crops:block/peanut_stage_3"
+      ]
+    },
+    {
+      "crop": "peas",
+      "seed": "pamhc2crops:peasseeditem",
+      "produce": "pamhc2crops:peasitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pampeascrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/peas_stage_0.json",
+        "assets/pamhc2crops/models/block/peas_stage_1.json",
+        "assets/pamhc2crops/models/block/peas_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/peas_stage_0",
+        "pamhc2crops:block/peas_stage_1",
+        "pamhc2crops:block/peas_stage_1",
+        "pamhc2crops:block/peas_stage_1",
+        "pamhc2crops:block/peas_stage_1",
+        "pamhc2crops:block/peas_stage_1",
+        "pamhc2crops:block/peas_stage_1",
+        "pamhc2crops:block/peas_stage_3"
+      ]
+    },
+    {
+      "crop": "pineapple",
+      "seed": "pamhc2crops:pineappleseeditem",
+      "produce": "pamhc2crops:pineappleitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pampineapplecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/pineapple_stage_0.json",
+        "assets/pamhc2crops/models/block/pineapple_stage_1.json",
+        "assets/pamhc2crops/models/block/pineapple_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/pineapple_stage_0",
+        "pamhc2crops:block/pineapple_stage_1",
+        "pamhc2crops:block/pineapple_stage_1",
+        "pamhc2crops:block/pineapple_stage_1",
+        "pamhc2crops:block/pineapple_stage_1",
+        "pamhc2crops:block/pineapple_stage_1",
+        "pamhc2crops:block/pineapple_stage_1",
+        "pamhc2crops:block/pineapple_stage_3"
+      ]
+    },
+    {
+      "crop": "quinoa",
+      "seed": "pamhc2crops:quinoaseeditem",
+      "produce": "pamhc2crops:quinoaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamquinoacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/quinoa_stage_0.json",
+        "assets/pamhc2crops/models/block/quinoa_stage_1.json",
+        "assets/pamhc2crops/models/block/quinoa_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/quinoa_stage_0",
+        "pamhc2crops:block/quinoa_stage_1",
+        "pamhc2crops:block/quinoa_stage_1",
+        "pamhc2crops:block/quinoa_stage_1",
+        "pamhc2crops:block/quinoa_stage_1",
+        "pamhc2crops:block/quinoa_stage_1",
+        "pamhc2crops:block/quinoa_stage_1",
+        "pamhc2crops:block/quinoa_stage_3"
+      ]
+    },
+    {
+      "crop": "radish",
+      "seed": "pamhc2crops:radishseeditem",
+      "produce": "pamhc2crops:radishitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamradishcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/radish_stage_0.json",
+        "assets/pamhc2crops/models/block/radish_stage_1.json",
+        "assets/pamhc2crops/models/block/radish_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/radish_stage_0",
+        "pamhc2crops:block/radish_stage_1",
+        "pamhc2crops:block/radish_stage_1",
+        "pamhc2crops:block/radish_stage_1",
+        "pamhc2crops:block/radish_stage_1",
+        "pamhc2crops:block/radish_stage_1",
+        "pamhc2crops:block/radish_stage_1",
+        "pamhc2crops:block/radish_stage_3"
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "seed": "pamhc2crops:raspberryseeditem",
+      "produce": "pamhc2crops:raspberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamraspberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/raspberry_stage_0.json",
+        "assets/pamhc2crops/models/block/raspberry_stage_1.json",
+        "assets/pamhc2crops/models/block/raspberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/raspberry_stage_0",
+        "pamhc2crops:block/raspberry_stage_1",
+        "pamhc2crops:block/raspberry_stage_1",
+        "pamhc2crops:block/raspberry_stage_1",
+        "pamhc2crops:block/raspberry_stage_1",
+        "pamhc2crops:block/raspberry_stage_1",
+        "pamhc2crops:block/raspberry_stage_1",
+        "pamhc2crops:block/raspberry_stage_3"
+      ]
+    },
+    {
+      "crop": "rhubarb",
+      "seed": "pamhc2crops:rhubarbseeditem",
+      "produce": "pamhc2crops:rhubarbitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamrhubarbcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/rhubarb_stage_0.json",
+        "assets/pamhc2crops/models/block/rhubarb_stage_1.json",
+        "assets/pamhc2crops/models/block/rhubarb_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/rhubarb_stage_0",
+        "pamhc2crops:block/rhubarb_stage_1",
+        "pamhc2crops:block/rhubarb_stage_1",
+        "pamhc2crops:block/rhubarb_stage_1",
+        "pamhc2crops:block/rhubarb_stage_1",
+        "pamhc2crops:block/rhubarb_stage_1",
+        "pamhc2crops:block/rhubarb_stage_1",
+        "pamhc2crops:block/rhubarb_stage_3"
+      ]
+    },
+    {
+      "crop": "rice",
+      "seed": "pamhc2crops:riceseeditem",
+      "produce": "pamhc2crops:riceitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamricecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/rice_stage_0.json",
+        "assets/pamhc2crops/models/block/rice_stage_1.json",
+        "assets/pamhc2crops/models/block/rice_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/rice_stage_0",
+        "pamhc2crops:block/rice_stage_1",
+        "pamhc2crops:block/rice_stage_1",
+        "pamhc2crops:block/rice_stage_1",
+        "pamhc2crops:block/rice_stage_1",
+        "pamhc2crops:block/rice_stage_1",
+        "pamhc2crops:block/rice_stage_1",
+        "pamhc2crops:block/rice_stage_3"
+      ]
+    },
+    {
+      "crop": "rutabaga",
+      "seed": "pamhc2crops:rutabagaseeditem",
+      "produce": "pamhc2crops:rutabagaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamrutabagacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/rutabaga_stage_0.json",
+        "assets/pamhc2crops/models/block/rutabaga_stage_1.json",
+        "assets/pamhc2crops/models/block/rutabaga_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/rutabaga_stage_0",
+        "pamhc2crops:block/rutabaga_stage_1",
+        "pamhc2crops:block/rutabaga_stage_1",
+        "pamhc2crops:block/rutabaga_stage_1",
+        "pamhc2crops:block/rutabaga_stage_1",
+        "pamhc2crops:block/rutabaga_stage_1",
+        "pamhc2crops:block/rutabaga_stage_1",
+        "pamhc2crops:block/rutabaga_stage_3"
+      ]
+    },
+    {
+      "crop": "rye",
+      "seed": "pamhc2crops:ryeseeditem",
+      "produce": "pamhc2crops:ryeitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamryecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/rye_stage_0.json",
+        "assets/pamhc2crops/models/block/rye_stage_1.json",
+        "assets/pamhc2crops/models/block/rye_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/rye_stage_0",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_3"
+      ]
+    },
+    {
+      "crop": "scallion",
+      "seed": "pamhc2crops:scallionseeditem",
+      "produce": "pamhc2crops:scallionitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamscallioncrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/scallion_stage_0.json",
+        "assets/pamhc2crops/models/block/scallion_stage_1.json",
+        "assets/pamhc2crops/models/block/scallion_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/rye_stage_0",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/rye_stage_1",
+        "pamhc2crops:block/scallion_stage_3"
+      ]
+    },
+    {
+      "crop": "sesameseeds",
+      "seed": "pamhc2crops:sesameseedsseeditem",
+      "produce": "pamhc2crops:sesameseedsitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamsesameseedscrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/sesameseeds_stage_0.json",
+        "assets/pamhc2crops/models/block/sesameseeds_stage_1.json",
+        "assets/pamhc2crops/models/block/sesameseeds_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/sesameseeds_stage_0",
+        "pamhc2crops:block/sesameseeds_stage_1",
+        "pamhc2crops:block/sesameseeds_stage_1",
+        "pamhc2crops:block/sesameseeds_stage_1",
+        "pamhc2crops:block/sesameseeds_stage_1",
+        "pamhc2crops:block/sesameseeds_stage_1",
+        "pamhc2crops:block/sesameseeds_stage_1",
+        "pamhc2crops:block/sesameseeds_stage_3"
+      ]
+    },
+    {
+      "crop": "sisal",
+      "seed": "pamhc2crops:sisalseeditem",
+      "produce": "pamhc2crops:sisalitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamsisalcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/sisal_stage_0.json",
+        "assets/pamhc2crops/models/block/sisal_stage_1.json",
+        "assets/pamhc2crops/models/block/sisal_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/sisal_stage_0",
+        "pamhc2crops:block/sisal_stage_1",
+        "pamhc2crops:block/sisal_stage_1",
+        "pamhc2crops:block/sisal_stage_1",
+        "pamhc2crops:block/sisal_stage_1",
+        "pamhc2crops:block/sisal_stage_1",
+        "pamhc2crops:block/sisal_stage_1",
+        "pamhc2crops:block/sisal_stage_3"
+      ]
+    },
+    {
+      "crop": "sorghum",
+      "seed": "pamhc2crops:sorghumseeditem",
+      "produce": "pamhc2crops:sorghumitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamsorghumcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/sorghum_stage_0.json",
+        "assets/pamhc2crops/models/block/sorghum_stage_1.json",
+        "assets/pamhc2crops/models/block/sorghum_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/sorghum_stage_0",
+        "pamhc2crops:block/sorghum_stage_1",
+        "pamhc2crops:block/sorghum_stage_1",
+        "pamhc2crops:block/sorghum_stage_1",
+        "pamhc2crops:block/sorghum_stage_1",
+        "pamhc2crops:block/sorghum_stage_1",
+        "pamhc2crops:block/sorghum_stage_1",
+        "pamhc2crops:block/sorghum_stage_3"
+      ]
+    },
+    {
+      "crop": "soybean",
+      "seed": "pamhc2crops:soybeanseeditem",
+      "produce": "pamhc2crops:soybeanitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamsoybeancrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/soybean_stage_0.json",
+        "assets/pamhc2crops/models/block/soybean_stage_1.json",
+        "assets/pamhc2crops/models/block/soybean_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/soybean_stage_0",
+        "pamhc2crops:block/soybean_stage_1",
+        "pamhc2crops:block/soybean_stage_1",
+        "pamhc2crops:block/soybean_stage_1",
+        "pamhc2crops:block/soybean_stage_1",
+        "pamhc2crops:block/soybean_stage_1",
+        "pamhc2crops:block/soybean_stage_1",
+        "pamhc2crops:block/soybean_stage_3"
+      ]
+    },
+    {
+      "crop": "spiceleaf",
+      "seed": "pamhc2crops:spiceleafseeditem",
+      "produce": "pamhc2crops:spiceleafitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamspiceleafcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/spiceleaf_stage_0.json",
+        "assets/pamhc2crops/models/block/spiceleaf_stage_1.json",
+        "assets/pamhc2crops/models/block/spiceleaf_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/spiceleaf_stage_0",
+        "pamhc2crops:block/spiceleaf_stage_1",
+        "pamhc2crops:block/spiceleaf_stage_1",
+        "pamhc2crops:block/spiceleaf_stage_1",
+        "pamhc2crops:block/spiceleaf_stage_1",
+        "pamhc2crops:block/spiceleaf_stage_1",
+        "pamhc2crops:block/spiceleaf_stage_1",
+        "pamhc2crops:block/spiceleaf_stage_3"
+      ]
+    },
+    {
+      "crop": "spinach",
+      "seed": "pamhc2crops:spinachseeditem",
+      "produce": "pamhc2crops:spinachitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamspinachcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/spinach_stage_0.json",
+        "assets/pamhc2crops/models/block/spinach_stage_1.json",
+        "assets/pamhc2crops/models/block/spinach_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/spinach_stage_0",
+        "pamhc2crops:block/spinach_stage_1",
+        "pamhc2crops:block/spinach_stage_1",
+        "pamhc2crops:block/spinach_stage_1",
+        "pamhc2crops:block/spinach_stage_1",
+        "pamhc2crops:block/spinach_stage_1",
+        "pamhc2crops:block/spinach_stage_1",
+        "pamhc2crops:block/spinach_stage_3"
+      ]
+    },
+    {
+      "crop": "strawberry",
+      "seed": "pamhc2crops:strawberryseeditem",
+      "produce": "pamhc2crops:strawberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamstrawberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/strawberry_stage_0.json",
+        "assets/pamhc2crops/models/block/strawberry_stage_1.json",
+        "assets/pamhc2crops/models/block/strawberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/strawberry_stage_0",
+        "pamhc2crops:block/strawberry_stage_1",
+        "pamhc2crops:block/strawberry_stage_1",
+        "pamhc2crops:block/strawberry_stage_1",
+        "pamhc2crops:block/strawberry_stage_1",
+        "pamhc2crops:block/strawberry_stage_1",
+        "pamhc2crops:block/strawberry_stage_1",
+        "pamhc2crops:block/strawberry_stage_3"
+      ]
+    },
+    {
+      "crop": "sunchoke",
+      "seed": "pamhc2crops:sunchokeseeditem",
+      "produce": "pamhc2crops:sunchokeitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamsunchokecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/sunchoke_stage_0.json",
+        "assets/pamhc2crops/models/block/sunchoke_stage_1.json",
+        "assets/pamhc2crops/models/block/sunchoke_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/sunchoke_stage_0",
+        "pamhc2crops:block/sunchoke_stage_1",
+        "pamhc2crops:block/sunchoke_stage_1",
+        "pamhc2crops:block/sunchoke_stage_1",
+        "pamhc2crops:block/sunchoke_stage_1",
+        "pamhc2crops:block/sunchoke_stage_1",
+        "pamhc2crops:block/sunchoke_stage_1",
+        "pamhc2crops:block/sunchoke_stage_3"
+      ]
+    },
+    {
+      "crop": "sweetpotato",
+      "seed": "pamhc2crops:sweetpotatoseeditem",
+      "produce": "pamhc2crops:sweetpotatoitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamsweetpotatocrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/sweetpotato_stage_0.json",
+        "assets/pamhc2crops/models/block/sweetpotato_stage_1.json",
+        "assets/pamhc2crops/models/block/sweetpotato_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/sweetpotato_stage_0",
+        "pamhc2crops:block/sweetpotato_stage_1",
+        "pamhc2crops:block/sweetpotato_stage_1",
+        "pamhc2crops:block/sweetpotato_stage_1",
+        "pamhc2crops:block/sweetpotato_stage_1",
+        "pamhc2crops:block/sweetpotato_stage_1",
+        "pamhc2crops:block/sweetpotato_stage_1",
+        "pamhc2crops:block/sweetpotato_stage_3"
+      ]
+    },
+    {
+      "crop": "taro",
+      "seed": "pamhc2crops:taroseeditem",
+      "produce": "pamhc2crops:taroitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamtarocrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/taro_stage_0.json",
+        "assets/pamhc2crops/models/block/taro_stage_1.json",
+        "assets/pamhc2crops/models/block/taro_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/taro_stage_0",
+        "pamhc2crops:block/taro_stage_1",
+        "pamhc2crops:block/taro_stage_1",
+        "pamhc2crops:block/taro_stage_1",
+        "pamhc2crops:block/taro_stage_1",
+        "pamhc2crops:block/taro_stage_1",
+        "pamhc2crops:block/taro_stage_1",
+        "pamhc2crops:block/taro_stage_3"
+      ]
+    },
+    {
+      "crop": "tealeaf",
+      "seed": "pamhc2crops:tealeafseeditem",
+      "produce": "pamhc2crops:tealeafitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamtealeafcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/tealeaf_stage_0.json",
+        "assets/pamhc2crops/models/block/tealeaf_stage_1.json",
+        "assets/pamhc2crops/models/block/tealeaf_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/tealeaf_stage_0",
+        "pamhc2crops:block/tealeaf_stage_1",
+        "pamhc2crops:block/tealeaf_stage_1",
+        "pamhc2crops:block/tealeaf_stage_1",
+        "pamhc2crops:block/tealeaf_stage_1",
+        "pamhc2crops:block/tealeaf_stage_1",
+        "pamhc2crops:block/tealeaf_stage_1",
+        "pamhc2crops:block/tealeaf_stage_3"
+      ]
+    },
+    {
+      "crop": "tomatillo",
+      "seed": "pamhc2crops:tomatilloseeditem",
+      "produce": "pamhc2crops:tomatilloitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamtomatillocrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/tomatillo_stage_0.json",
+        "assets/pamhc2crops/models/block/tomatillo_stage_1.json",
+        "assets/pamhc2crops/models/block/tomatillo_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/tomatillo_stage_0",
+        "pamhc2crops:block/tomatillo_stage_1",
+        "pamhc2crops:block/tomatillo_stage_1",
+        "pamhc2crops:block/tomatillo_stage_1",
+        "pamhc2crops:block/tomatillo_stage_1",
+        "pamhc2crops:block/tomatillo_stage_1",
+        "pamhc2crops:block/tomatillo_stage_1",
+        "pamhc2crops:block/tomatillo_stage_3"
+      ]
+    },
+    {
+      "crop": "tomato",
+      "seed": "pamhc2crops:tomatoseeditem",
+      "produce": "pamhc2crops:tomatoitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamtomatocrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/tomato_stage_0.json",
+        "assets/pamhc2crops/models/block/tomato_stage_1.json",
+        "assets/pamhc2crops/models/block/tomato_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/tomato_stage_0",
+        "pamhc2crops:block/tomato_stage_1",
+        "pamhc2crops:block/tomato_stage_1",
+        "pamhc2crops:block/tomato_stage_1",
+        "pamhc2crops:block/tomato_stage_1",
+        "pamhc2crops:block/tomato_stage_1",
+        "pamhc2crops:block/tomato_stage_1",
+        "pamhc2crops:block/tomato_stage_3"
+      ]
+    },
+    {
+      "crop": "truffle",
+      "seed": "pamhc2crops:truffleseeditem",
+      "produce": "pamhc2crops:truffleitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamtrufflecrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/truffle_stage_0.json",
+        "assets/pamhc2crops/models/block/truffle_stage_1.json",
+        "assets/pamhc2crops/models/block/truffle_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/truffle_stage_0",
+        "pamhc2crops:block/truffle_stage_1",
+        "pamhc2crops:block/truffle_stage_1",
+        "pamhc2crops:block/truffle_stage_1",
+        "pamhc2crops:block/truffle_stage_1",
+        "pamhc2crops:block/truffle_stage_1",
+        "pamhc2crops:block/truffle_stage_1",
+        "pamhc2crops:block/truffle_stage_3"
+      ]
+    },
+    {
+      "crop": "turnip",
+      "seed": "pamhc2crops:turnipseeditem",
+      "produce": "pamhc2crops:turnipitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamturnipcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/turnip_stage_0.json",
+        "assets/pamhc2crops/models/block/turnip_stage_1.json",
+        "assets/pamhc2crops/models/block/turnip_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/turnip_stage_0",
+        "pamhc2crops:block/turnip_stage_1",
+        "pamhc2crops:block/turnip_stage_1",
+        "pamhc2crops:block/turnip_stage_1",
+        "pamhc2crops:block/turnip_stage_1",
+        "pamhc2crops:block/turnip_stage_1",
+        "pamhc2crops:block/turnip_stage_1",
+        "pamhc2crops:block/turnip_stage_3"
+      ]
+    },
+    {
+      "crop": "waterchestnut",
+      "seed": "pamhc2crops:waterchestnutseeditem",
+      "produce": "pamhc2crops:waterchestnutitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamwaterchestnutcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/waterchestnut_stage_0.json",
+        "assets/pamhc2crops/models/block/waterchestnut_stage_1.json",
+        "assets/pamhc2crops/models/block/waterchestnut_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/waterchestnut_stage_0",
+        "pamhc2crops:block/waterchestnut_stage_1",
+        "pamhc2crops:block/waterchestnut_stage_1",
+        "pamhc2crops:block/waterchestnut_stage_1",
+        "pamhc2crops:block/waterchestnut_stage_1",
+        "pamhc2crops:block/waterchestnut_stage_1",
+        "pamhc2crops:block/waterchestnut_stage_1",
+        "pamhc2crops:block/waterchestnut_stage_3"
+      ]
+    },
+    {
+      "crop": "whitemushroom",
+      "seed": "pamhc2crops:whitemushroomseeditem",
+      "produce": "pamhc2crops:whitemushroomitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamwhitemushroomcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/whitemushroom_stage_0.json",
+        "assets/pamhc2crops/models/block/whitemushroom_stage_1.json",
+        "assets/pamhc2crops/models/block/whitemushroom_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/whitemushroom_stage_0",
+        "pamhc2crops:block/whitemushroom_stage_1",
+        "pamhc2crops:block/whitemushroom_stage_1",
+        "pamhc2crops:block/whitemushroom_stage_1",
+        "pamhc2crops:block/whitemushroom_stage_1",
+        "pamhc2crops:block/whitemushroom_stage_1",
+        "pamhc2crops:block/whitemushroom_stage_1",
+        "pamhc2crops:block/whitemushroom_stage_3"
+      ]
+    },
+    {
+      "crop": "wintersquash",
+      "seed": "pamhc2crops:wintersquashseeditem",
+      "produce": "pamhc2crops:wintersquashitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamwintersquashcrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/wintersquash_stage_0.json",
+        "assets/pamhc2crops/models/block/wintersquash_stage_1.json",
+        "assets/pamhc2crops/models/block/wintersquash_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/wintersquash_stage_0",
+        "pamhc2crops:block/wintersquash_stage_1",
+        "pamhc2crops:block/wintersquash_stage_1",
+        "pamhc2crops:block/wintersquash_stage_1",
+        "pamhc2crops:block/wintersquash_stage_1",
+        "pamhc2crops:block/wintersquash_stage_1",
+        "pamhc2crops:block/wintersquash_stage_1",
+        "pamhc2crops:block/wintersquash_stage_3"
+      ]
+    },
+    {
+      "crop": "wolfberry",
+      "seed": "pamhc2crops:wolfberryseeditem",
+      "produce": "pamhc2crops:wolfberryitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamwolfberrycrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/wolfberry_stage_0.json",
+        "assets/pamhc2crops/models/block/wolfberry_stage_1.json",
+        "assets/pamhc2crops/models/block/wolfberry_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/wolfberry_stage_0",
+        "pamhc2crops:block/wolfberry_stage_1",
+        "pamhc2crops:block/wolfberry_stage_1",
+        "pamhc2crops:block/wolfberry_stage_1",
+        "pamhc2crops:block/wolfberry_stage_1",
+        "pamhc2crops:block/wolfberry_stage_1",
+        "pamhc2crops:block/wolfberry_stage_1",
+        "pamhc2crops:block/wolfberry_stage_3"
+      ]
+    },
+    {
+      "crop": "yucca",
+      "seed": "pamhc2crops:yuccaseeditem",
+      "produce": "pamhc2crops:yuccaitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamyuccacrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/yucca_stage_0.json",
+        "assets/pamhc2crops/models/block/yucca_stage_1.json",
+        "assets/pamhc2crops/models/block/yucca_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/yucca_stage_0",
+        "pamhc2crops:block/yucca_stage_1",
+        "pamhc2crops:block/yucca_stage_1",
+        "pamhc2crops:block/yucca_stage_1",
+        "pamhc2crops:block/yucca_stage_1",
+        "pamhc2crops:block/yucca_stage_1",
+        "pamhc2crops:block/yucca_stage_1",
+        "pamhc2crops:block/yucca_stage_3"
+      ]
+    },
+    {
+      "crop": "zucchini",
+      "seed": "pamhc2crops:zucchiniseeditem",
+      "produce": "pamhc2crops:zucchiniitem",
+      "blockstate": "assets/pamhc2crops/blockstates/pamzucchinicrop.json",
+      "models": [
+        "assets/pamhc2crops/models/block/zucchini_stage_0.json",
+        "assets/pamhc2crops/models/block/zucchini_stage_1.json",
+        "assets/pamhc2crops/models/block/zucchini_stage_3.json"
+      ],
+      "textures": [
+        "pamhc2crops:block/zucchini_stage_0",
+        "pamhc2crops:block/zucchini_stage_1",
+        "pamhc2crops:block/zucchini_stage_1",
+        "pamhc2crops:block/zucchini_stage_1",
+        "pamhc2crops:block/zucchini_stage_1",
+        "pamhc2crops:block/zucchini_stage_1",
+        "pamhc2crops:block/zucchini_stage_1",
+        "pamhc2crops:block/zucchini_stage_3"
+      ]
+    }
+  ]
+}

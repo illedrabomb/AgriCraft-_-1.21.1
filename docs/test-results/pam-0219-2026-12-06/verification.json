@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "baseCommit": "c4229a491856ad9971395b5cc27bc5aa5b3d7e6a",
+  "pamTests": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coreGate": "251/251 at c4229a491, not repeated: core source and core binary unchanged",
+  "installedByThisTask": false,
+  "gameplayTestsPerformed": false,
+  "testGuiValidation": "OK: six unique cases in v1.12",
+  "registeredPamSpecies": 97,
+  "explicitPamSpecies": 37,
+  "discoveredPamSpecies": 60,
+  "pamMutations": 33,
+  "visualMappings": 97,
+  "growthFrameComparisons": 776,
+  "distinctSourceTexturePaths": 289,
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\pam-0.2.19-alpha-core-0.2.18-alpha-2026-12-06\\cropgenetics-0.2.18-alpha.jar",
+      "modId": "cropgenetics",
+      "version": "0.2.18-alpha",
+      "sha256": "e31fbfc7ffd6249b30a14595b8f18982d839d34c8bf3fa2f74993ee025fe2115"
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\pam-0.2.19-alpha-core-0.2.18-alpha-2026-12-06\\cropgenetics_pam-0.2.19-alpha.jar",
+      "modId": "cropgenetics_pam",
+      "version": "0.2.19-alpha",
+      "sha256": "6ff0c24a290edff13ccbb8fd528259103e4acc27f212e34df87a8087c513d298"
+    }
+  ]
+}

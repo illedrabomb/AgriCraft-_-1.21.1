@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:asparagus_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/asparagus_stage_0",
+    "pamhc2crops:block/asparagus_stage_1",
+    "pamhc2crops:block/asparagus_stage_1",
+    "pamhc2crops:block/asparagus_stage_1",
+    "pamhc2crops:block/asparagus_stage_1",
+    "pamhc2crops:block/asparagus_stage_1",
+    "pamhc2crops:block/asparagus_stage_1",
+    "pamhc2crops:block/asparagus_stage_3"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:kiwi_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/kiwi_stage_0",
+    "pamhc2crops:block/kiwi_stage_1",
+    "pamhc2crops:block/kiwi_stage_1",
+    "pamhc2crops:block/kiwi_stage_1",
+    "pamhc2crops:block/kiwi_stage_1",
+    "pamhc2crops:block/kiwi_stage_1",
+    "pamhc2crops:block/kiwi_stage_1",
+    "pamhc2crops:block/kiwi_stage_3"
+  ]
+}

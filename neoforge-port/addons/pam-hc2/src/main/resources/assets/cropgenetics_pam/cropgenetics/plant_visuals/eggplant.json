@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:eggplant_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/eggplant_stage_0",
+    "pamhc2crops:block/eggplant_stage_1",
+    "pamhc2crops:block/eggplant_stage_1",
+    "pamhc2crops:block/eggplant_stage_1",
+    "pamhc2crops:block/eggplant_stage_1",
+    "pamhc2crops:block/eggplant_stage_1",
+    "pamhc2crops:block/eggplant_stage_1",
+    "pamhc2crops:block/eggplant_stage_3"
+  ]
+}

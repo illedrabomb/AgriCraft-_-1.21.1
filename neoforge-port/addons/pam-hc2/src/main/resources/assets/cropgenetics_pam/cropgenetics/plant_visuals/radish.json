@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:radish_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/radish_stage_0",
+    "pamhc2crops:block/radish_stage_1",
+    "pamhc2crops:block/radish_stage_1",
+    "pamhc2crops:block/radish_stage_1",
+    "pamhc2crops:block/radish_stage_1",
+    "pamhc2crops:block/radish_stage_1",
+    "pamhc2crops:block/radish_stage_1",
+    "pamhc2crops:block/radish_stage_3"
+  ]
+}

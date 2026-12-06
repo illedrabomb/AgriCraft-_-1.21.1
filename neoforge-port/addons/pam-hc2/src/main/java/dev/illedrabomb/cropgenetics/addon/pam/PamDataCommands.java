@@ -18,14 +18,10 @@ public final class PamDataCommands {
         }
         CropReloadReport.AutoDiscoveryStats stats = snapshot.report()
                 .autoDiscoveryStats("auto_pam/", "cropgenetics/pam_auto_discovery.json");
-        long explicitLoaded = snapshot.report().entries().stream()
-                .filter(entry -> entry.kind() == CropReloadReport.Kind.PLANT
-                        && entry.source().getPath().startsWith("cropgenetics/plants/")
-                        && (entry.status() == CropReloadReport.Status.LOADED
-                            || entry.status() == CropReloadReport.Status.WARNING))
-                .count();
         tell(source, "Pam's HarvestCraft 2 Crops - last server reload:");
-        tell(source, "  Explicit plants loaded: " + explicitLoaded);
+        tell(source, "  Explicit Pam plants loaded: " + explicitPamPlantsLoaded(snapshot));
+        tell(source, "  Total active Pam species: " + snapshot.plants().keySet().stream()
+                .filter(id -> id.startsWith("pamhc2crops:")).count());
         tell(source, "  Auto-discovered species: " + stats.discovered());
         tell(source, "  Auto candidates in conflict: " + stats.conflicts());
         tell(source, "  Configured pairs missing registered items: " + stats.missingItems());
@@ -35,6 +31,16 @@ public final class PamDataCommands {
         tell(source, "  Total active species (all mods): " + snapshot.plants().size());
         tell(source, "Details: /cropgenetics data errors [page] or all [page].");
         return stats.discovered();
+    }
+
+    static long explicitPamPlantsLoaded(AgriPlantsRegistry.Snapshot snapshot) {
+        return snapshot.report().entries().stream()
+                .filter(entry -> entry.kind() == CropReloadReport.Kind.PLANT
+                        && entry.plantId().startsWith("pamhc2crops:")
+                        && snapshot.plants().containsKey(entry.plantId())
+                        && (entry.status() == CropReloadReport.Status.LOADED
+                            || entry.status() == CropReloadReport.Status.WARNING))
+                .map(CropReloadReport.Entry::plantId).distinct().count();
     }
 
     private static boolean notLoaded(AgriPlantsRegistry.Snapshot snapshot) {

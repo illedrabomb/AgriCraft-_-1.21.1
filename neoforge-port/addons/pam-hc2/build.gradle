@@ -4,7 +4,8 @@ plugins {
 }
 
 group = rootProject.mod_group_id
-version = rootProject.mod_version
+// Add-on fixes can ship without changing the already verified core binary.
+version = rootProject.pam_mod_version
 base { archivesName = 'cropgenetics_pam' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -36,14 +37,22 @@ dependencies {
     if (project.hasProperty('pamJar')) testRuntimeOnly files(project.property('pamJar'))
 }
 
-tasks.named('test', Test) { useJUnitPlatform() }
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    // ModDev starts tests from its game directory, not this Gradle project.
+    systemProperty 'cropgenetics.test.pamResources', layout.projectDirectory.dir('src/main/resources').asFile.absolutePath
+    systemProperty 'cropgenetics.test.coreResources', rootProject.layout.projectDirectory.dir('src/main/resources').asFile.absolutePath
+    if (project.hasProperty('pamJar')) {
+        systemProperty 'cropgenetics.test.pamJar', file(project.property('pamJar')).absolutePath
+    }
+}
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 def addonMetadata = tasks.register('generateModMetadata', ProcessResources) {
     def values = [
         mod_id: 'cropgenetics_pam',
         mod_name: "Crop Genetics - Pam's HarvestCraft 2",
-        mod_version: rootProject.mod_version,
+        mod_version: project.version,
         core_version: rootProject.mod_version,
         mod_license: rootProject.mod_license,
         neo_version: rootProject.neo_version,

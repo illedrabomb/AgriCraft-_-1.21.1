@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.illedrabomb.cropgenetics.addon.pam.PamCatalogContractTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T21:06:47.615Z" hostname="DESKTOP-WORKSTA" time="0.466">
+  <properties/>
+  <testcase name="allPublishedMutationsResolveWithCurrentVanillaCatalog()" classname="dev.illedrabomb.cropgenetics.addon.pam.PamCatalogContractTest" time="0.193"/>
+  <testcase name="everyCropSupportsStackAnalysisAndKeepsGeneticIdentityOnReanalysis()" classname="dev.illedrabomb.cropgenetics.addon.pam.PamCatalogContractTest" time="0.079"/>
+  <testcase name="diagnosticsCountOnlyActiveExplicitPamSpeciesOnce()" classname="dev.illedrabomb.cropgenetics.addon.pam.PamCatalogContractTest" time="0.03"/>
+  <testcase name="everyGrowthFrameMatchesRealPamModelAndExistingTexture()" classname="dev.illedrabomb.cropgenetics.addon.pam.PamCatalogContractTest" time="0.123"/>
+  <testcase name="allRegisteredSeedProducePairsAreUnambiguousAndExplicitRulesWin()" classname="dev.illedrabomb.cropgenetics.addon.pam.PamCatalogContractTest" time="0.037"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

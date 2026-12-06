@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:amaranth_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/amaranth_stage_0",
+    "pamhc2crops:block/amaranth_stage_1",
+    "pamhc2crops:block/amaranth_stage_1",
+    "pamhc2crops:block/amaranth_stage_1",
+    "pamhc2crops:block/amaranth_stage_1",
+    "pamhc2crops:block/amaranth_stage_1",
+    "pamhc2crops:block/amaranth_stage_1",
+    "pamhc2crops:block/amaranth_stage_3"
+  ]
+}

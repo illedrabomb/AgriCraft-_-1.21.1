@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:sweetpotato_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/sweetpotato_stage_0",
+    "pamhc2crops:block/sweetpotato_stage_1",
+    "pamhc2crops:block/sweetpotato_stage_1",
+    "pamhc2crops:block/sweetpotato_stage_1",
+    "pamhc2crops:block/sweetpotato_stage_1",
+    "pamhc2crops:block/sweetpotato_stage_1",
+    "pamhc2crops:block/sweetpotato_stage_1",
+    "pamhc2crops:block/sweetpotato_stage_3"
+  ]
+}

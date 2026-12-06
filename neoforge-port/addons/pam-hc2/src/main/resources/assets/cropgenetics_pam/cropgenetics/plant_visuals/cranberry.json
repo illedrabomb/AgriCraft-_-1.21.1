@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:cranberry_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/cranberry_stage_0",
+    "pamhc2crops:block/cranberry_stage_1",
+    "pamhc2crops:block/cranberry_stage_1",
+    "pamhc2crops:block/cranberry_stage_1",
+    "pamhc2crops:block/cranberry_stage_1",
+    "pamhc2crops:block/cranberry_stage_1",
+    "pamhc2crops:block/cranberry_stage_1",
+    "pamhc2crops:block/cranberry_stage_3"
+  ]
+}

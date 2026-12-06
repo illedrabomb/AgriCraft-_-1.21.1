@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:cloudberry_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/cloudberry_stage_0",
+    "pamhc2crops:block/cloudberry_stage_1",
+    "pamhc2crops:block/cloudberry_stage_1",
+    "pamhc2crops:block/cloudberry_stage_1",
+    "pamhc2crops:block/cloudberry_stage_1",
+    "pamhc2crops:block/cloudberry_stage_1",
+    "pamhc2crops:block/cloudberry_stage_1",
+    "pamhc2crops:block/cloudberry_stage_3"
+  ]
+}

@@ -1,5 +1,14 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Pam-Add-on 0.2.19-alpha (06.12.2026), nicht installiert:** Benötigt weiterhin
+die unveränderte Hauptmod 0.2.18-alpha. 97 Pam-Arten mit passenden Wachstumsbildern;
+Diagnose zählt jetzt nur Pam. 19/19 Tests und Add-on-Build erfolgreich, Hauptmod-JAR
+bytegleich zum 251/251-Kandidaten. 37 explizite + 60 erkannte Arten, 33 Pam-Rezepte.
+Keine Spielabnahme. [Bericht](PAM_ADDON_0219_2026-12-06.md) ·
+[Anleitung](PAM_ADDON_GUIDE_DE.md) ·
+[Pam-Nachtests v1.12](test-tracker/CropGenetics-Pam-Addon-Nachtest-2026-12-06-v1.12.json).
+Der ältere Pam-Fall MOD-01 aus v1.11 wird dadurch ersetzt; dessen fünf Hauptmod-Fälle bleiben gültig.
+
 **Aktuell: gebündelter Kandidat 0.2.18-alpha (06.12.2026), nicht installiert.**
 Stapelanalyse bis 64, Buch direkt im Analysator, bebildertes Journal und vollständiger
 Vanilla-Zuchtkatalog: 42 Arten/38 Rezepte einschließlich 22 Blumen. Drei Startsaaten

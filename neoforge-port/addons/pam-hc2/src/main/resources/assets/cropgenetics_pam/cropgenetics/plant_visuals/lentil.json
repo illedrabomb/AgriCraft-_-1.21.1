@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:lentil_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/lentil_stage_0",
+    "pamhc2crops:block/lentil_stage_1",
+    "pamhc2crops:block/lentil_stage_1",
+    "pamhc2crops:block/lentil_stage_1",
+    "pamhc2crops:block/lentil_stage_1",
+    "pamhc2crops:block/lentil_stage_1",
+    "pamhc2crops:block/lentil_stage_1",
+    "pamhc2crops:block/lentil_stage_3"
+  ]
+}

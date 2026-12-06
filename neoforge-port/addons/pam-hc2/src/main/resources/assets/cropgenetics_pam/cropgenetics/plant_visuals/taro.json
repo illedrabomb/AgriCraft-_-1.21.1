@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:taro_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/taro_stage_0",
+    "pamhc2crops:block/taro_stage_1",
+    "pamhc2crops:block/taro_stage_1",
+    "pamhc2crops:block/taro_stage_1",
+    "pamhc2crops:block/taro_stage_1",
+    "pamhc2crops:block/taro_stage_1",
+    "pamhc2crops:block/taro_stage_1",
+    "pamhc2crops:block/taro_stage_3"
+  ]
+}

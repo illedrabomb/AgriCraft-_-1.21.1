@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:lotus_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/lotus_stage_0",
+    "pamhc2crops:block/lotus_stage_1",
+    "pamhc2crops:block/lotus_stage_1",
+    "pamhc2crops:block/lotus_stage_1",
+    "pamhc2crops:block/lotus_stage_1",
+    "pamhc2crops:block/lotus_stage_1",
+    "pamhc2crops:block/lotus_stage_1",
+    "pamhc2crops:block/lotus_stage_3"
+  ]
+}

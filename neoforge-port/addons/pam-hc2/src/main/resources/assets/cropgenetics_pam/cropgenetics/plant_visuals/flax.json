@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:flax_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/flax_stage_0",
+    "pamhc2crops:block/flax_stage_1",
+    "pamhc2crops:block/flax_stage_1",
+    "pamhc2crops:block/flax_stage_1",
+    "pamhc2crops:block/flax_stage_1",
+    "pamhc2crops:block/flax_stage_1",
+    "pamhc2crops:block/flax_stage_1",
+    "pamhc2crops:block/flax_stage_3"
+  ]
+}

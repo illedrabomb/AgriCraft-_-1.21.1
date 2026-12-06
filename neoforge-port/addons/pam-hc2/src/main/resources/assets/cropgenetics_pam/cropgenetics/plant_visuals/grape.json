@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:grape_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/grape_stage_0",
+    "pamhc2crops:block/grape_stage_1",
+    "pamhc2crops:block/grape_stage_1",
+    "pamhc2crops:block/grape_stage_1",
+    "pamhc2crops:block/grape_stage_1",
+    "pamhc2crops:block/grape_stage_1",
+    "pamhc2crops:block/grape_stage_1",
+    "pamhc2crops:block/grape_stage_3"
+  ]
+}

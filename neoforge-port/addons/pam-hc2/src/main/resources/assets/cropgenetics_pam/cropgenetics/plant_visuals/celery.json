@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:celery_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/celery_stage_0",
+    "pamhc2crops:block/celery_stage_1",
+    "pamhc2crops:block/celery_stage_1",
+    "pamhc2crops:block/celery_stage_1",
+    "pamhc2crops:block/celery_stage_1",
+    "pamhc2crops:block/celery_stage_1",
+    "pamhc2crops:block/celery_stage_1",
+    "pamhc2crops:block/celery_stage_3"
+  ]
+}

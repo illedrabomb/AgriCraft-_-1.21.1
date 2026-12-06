@@ -1,0 +1,51 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :pam-hc2:createMinecraftArtifacts UP-TO-DATE
+> Task :pam-hc2:compileJava UP-TO-DATE
+> Task :pam-hc2:generateModMetadata
+> Task :pam-hc2:processResources
+> Task :pam-hc2:classes
+> Task :pam-hc2:jarJar NO-SOURCE
+> Task :pam-hc2:jar
+> Task :generateModMetadata UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :jarJar NO-SOURCE
+> Task :jar UP-TO-DATE
+> Task :pam-hc2:compileTestJava
+> Task :pam-hc2:downloadAssets UP-TO-DATE
+> Task :pam-hc2:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :pam-hc2:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :pam-hc2:processTestResources NO-SOURCE
+> Task :pam-hc2:testClasses
+> Task :pam-hc2:test
+
+PamCatalogContractTest > allPublishedMutationsResolveWithCurrentVanillaCatalog() FAILED
+    java.nio.file.NoSuchFileException at PamCatalogContractTest.java:158
+
+PamCatalogContractTest > everyCropSupportsStackAnalysisAndKeepsGeneticIdentityOnReanalysis() FAILED
+    java.nio.file.NoSuchFileException at PamCatalogContractTest.java:158
+
+PamCatalogContractTest > everyGrowthFrameMatchesRealPamModelAndExistingTexture() FAILED
+    java.nio.file.NoSuchFileException at PamCatalogContractTest.java:158
+
+PamCatalogContractTest > allRegisteredSeedProducePairsAreUnambiguousAndExplicitRulesWin() FAILED
+    java.nio.file.NoSuchFileException at PamCatalogContractTest.java:158
+
+18 tests completed, 4 failed
+
+> Task :pam-hc2:test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':pam-hc2:test'.
+> There were failing tests. See the report at: file:///D:/guthub%20repositorys/AgriCraft-core-regression-2026-11-23/neoforge-port/addons/pam-hc2/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 56s
+15 actionable tasks: 5 executed, 10 up-to-date

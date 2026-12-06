@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:strawberry_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/strawberry_stage_0",
+    "pamhc2crops:block/strawberry_stage_1",
+    "pamhc2crops:block/strawberry_stage_1",
+    "pamhc2crops:block/strawberry_stage_1",
+    "pamhc2crops:block/strawberry_stage_1",
+    "pamhc2crops:block/strawberry_stage_1",
+    "pamhc2crops:block/strawberry_stage_1",
+    "pamhc2crops:block/strawberry_stage_3"
+  ]
+}

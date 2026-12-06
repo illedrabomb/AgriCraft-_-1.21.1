@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:onion_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/onion_stage_0",
+    "pamhc2crops:block/onion_stage_1",
+    "pamhc2crops:block/onion_stage_1",
+    "pamhc2crops:block/onion_stage_1",
+    "pamhc2crops:block/onion_stage_1",
+    "pamhc2crops:block/onion_stage_1",
+    "pamhc2crops:block/onion_stage_1",
+    "pamhc2crops:block/onion_stage_3"
+  ]
+}

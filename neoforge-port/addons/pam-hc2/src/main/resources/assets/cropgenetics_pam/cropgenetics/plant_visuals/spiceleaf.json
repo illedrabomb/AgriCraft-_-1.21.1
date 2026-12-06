@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:spiceleaf_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/spiceleaf_stage_0",
+    "pamhc2crops:block/spiceleaf_stage_1",
+    "pamhc2crops:block/spiceleaf_stage_1",
+    "pamhc2crops:block/spiceleaf_stage_1",
+    "pamhc2crops:block/spiceleaf_stage_1",
+    "pamhc2crops:block/spiceleaf_stage_1",
+    "pamhc2crops:block/spiceleaf_stage_1",
+    "pamhc2crops:block/spiceleaf_stage_3"
+  ]
+}

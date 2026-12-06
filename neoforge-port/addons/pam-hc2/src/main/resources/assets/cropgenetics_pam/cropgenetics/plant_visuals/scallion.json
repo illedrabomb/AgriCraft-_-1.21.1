@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:scallion_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/rye_stage_0",
+    "pamhc2crops:block/rye_stage_1",
+    "pamhc2crops:block/rye_stage_1",
+    "pamhc2crops:block/rye_stage_1",
+    "pamhc2crops:block/rye_stage_1",
+    "pamhc2crops:block/rye_stage_1",
+    "pamhc2crops:block/rye_stage_1",
+    "pamhc2crops:block/scallion_stage_3"
+  ]
+}

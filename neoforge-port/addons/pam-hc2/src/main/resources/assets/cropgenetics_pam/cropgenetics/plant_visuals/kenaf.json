@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:kenaf_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/kenaf_stage_0",
+    "pamhc2crops:block/kenaf_stage_1",
+    "pamhc2crops:block/kenaf_stage_1",
+    "pamhc2crops:block/kenaf_stage_1",
+    "pamhc2crops:block/kenaf_stage_1",
+    "pamhc2crops:block/kenaf_stage_1",
+    "pamhc2crops:block/kenaf_stage_1",
+    "pamhc2crops:block/kenaf_stage_3"
+  ]
+}

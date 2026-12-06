@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:lettuce_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/lettuce_stage_0",
+    "pamhc2crops:block/lettuce_stage_1",
+    "pamhc2crops:block/lettuce_stage_1",
+    "pamhc2crops:block/lettuce_stage_1",
+    "pamhc2crops:block/lettuce_stage_1",
+    "pamhc2crops:block/lettuce_stage_1",
+    "pamhc2crops:block/lettuce_stage_1",
+    "pamhc2crops:block/lettuce_stage_3"
+  ]
+}

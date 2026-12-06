@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:nettles_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/nettles_stage_0",
+    "pamhc2crops:block/nettles_stage_1",
+    "pamhc2crops:block/nettles_stage_1",
+    "pamhc2crops:block/nettles_stage_1",
+    "pamhc2crops:block/nettles_stage_1",
+    "pamhc2crops:block/nettles_stage_1",
+    "pamhc2crops:block/nettles_stage_1",
+    "pamhc2crops:block/nettles_stage_3"
+  ]
+}

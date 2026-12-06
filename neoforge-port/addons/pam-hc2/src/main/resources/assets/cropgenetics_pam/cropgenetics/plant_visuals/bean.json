@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:bean_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/bean_stage_0",
+    "pamhc2crops:block/bean_stage_1",
+    "pamhc2crops:block/bean_stage_1",
+    "pamhc2crops:block/bean_stage_1",
+    "pamhc2crops:block/bean_stage_1",
+    "pamhc2crops:block/bean_stage_1",
+    "pamhc2crops:block/bean_stage_1",
+    "pamhc2crops:block/bean_stage_3"
+  ]
+}

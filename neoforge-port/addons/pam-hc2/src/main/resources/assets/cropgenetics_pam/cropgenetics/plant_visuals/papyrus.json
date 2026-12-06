@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:papyrus_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/papyrus_stage_0",
+    "pamhc2crops:block/papyrus_stage_1",
+    "pamhc2crops:block/papyrus_stage_1",
+    "pamhc2crops:block/papyrus_stage_1",
+    "pamhc2crops:block/papyrus_stage_1",
+    "pamhc2crops:block/papyrus_stage_1",
+    "pamhc2crops:block/papyrus_stage_1",
+    "pamhc2crops:block/papyrus_stage_3"
+  ]
+}

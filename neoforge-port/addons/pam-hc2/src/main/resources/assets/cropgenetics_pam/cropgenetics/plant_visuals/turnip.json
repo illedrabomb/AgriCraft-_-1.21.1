@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:turnip_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/turnip_stage_0",
+    "pamhc2crops:block/turnip_stage_1",
+    "pamhc2crops:block/turnip_stage_1",
+    "pamhc2crops:block/turnip_stage_1",
+    "pamhc2crops:block/turnip_stage_1",
+    "pamhc2crops:block/turnip_stage_1",
+    "pamhc2crops:block/turnip_stage_1",
+    "pamhc2crops:block/turnip_stage_3"
+  ]
+}

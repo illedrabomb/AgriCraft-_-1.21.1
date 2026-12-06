@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:tomato_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/tomato_stage_0",
+    "pamhc2crops:block/tomato_stage_1",
+    "pamhc2crops:block/tomato_stage_1",
+    "pamhc2crops:block/tomato_stage_1",
+    "pamhc2crops:block/tomato_stage_1",
+    "pamhc2crops:block/tomato_stage_1",
+    "pamhc2crops:block/tomato_stage_1",
+    "pamhc2crops:block/tomato_stage_3"
+  ]
+}

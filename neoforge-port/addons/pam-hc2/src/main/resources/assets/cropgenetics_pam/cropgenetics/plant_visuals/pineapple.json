@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:pineapple_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/pineapple_stage_0",
+    "pamhc2crops:block/pineapple_stage_1",
+    "pamhc2crops:block/pineapple_stage_1",
+    "pamhc2crops:block/pineapple_stage_1",
+    "pamhc2crops:block/pineapple_stage_1",
+    "pamhc2crops:block/pineapple_stage_1",
+    "pamhc2crops:block/pineapple_stage_1",
+    "pamhc2crops:block/pineapple_stage_3"
+  ]
+}

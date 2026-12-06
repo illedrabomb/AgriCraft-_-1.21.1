@@ -1,0 +1,14 @@
+{
+  "plant": "pamhc2crops:agave_plant",
+  "geometry": "hash",
+  "textures": [
+    "pamhc2crops:block/agave_stage_0",
+    "pamhc2crops:block/agave_stage_1",
+    "pamhc2crops:block/agave_stage_1",
+    "pamhc2crops:block/agave_stage_1",
+    "pamhc2crops:block/agave_stage_1",
+    "pamhc2crops:block/agave_stage_1",
+    "pamhc2crops:block/agave_stage_1",
+    "pamhc2crops:block/agave_stage_3"
+  ]
+}
