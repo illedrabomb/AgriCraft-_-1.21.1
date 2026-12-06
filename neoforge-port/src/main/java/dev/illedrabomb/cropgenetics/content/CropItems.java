@@ -191,6 +191,23 @@ public final class CropItems {
         return true;
     }
 
+    /**
+     * Analyzer-owned copy with a canonical genetic-seed item identity. Ordinary
+     * food seeds must not retain their edible item type after analysis. Unknown
+     * component patches prevent conversion instead of being silently erased.
+     * Neither the caller's stack nor its count is modified.
+     */
+    public static ItemStack analyzedSeedCopy(ItemStack source) {
+        ItemStack analyzed = source.copy();
+        if (!analyzeSeed(analyzed) || analyzed.is(GENETIC_SEED.get())) return analyzed;
+        if (!CropSeedSourceSafety.canConvertWithoutExternalDataLoss(analyzed)) return analyzed;
+        ItemStack genetic = seedWithGenome(analyzed.get(CropComponents.GENOME.get()), analyzed);
+        if (genetic.isEmpty()) return analyzed;
+        genetic.setCount(analyzed.getCount());
+        markAnalyzed(genetic);
+        return genetic;
+    }
+
     /** Analysis belongs to the individual stack and persists across saves. */
     public static boolean isAnalyzed(ItemStack stack) {
         return GeneticDisclosure.mayShowGenes(

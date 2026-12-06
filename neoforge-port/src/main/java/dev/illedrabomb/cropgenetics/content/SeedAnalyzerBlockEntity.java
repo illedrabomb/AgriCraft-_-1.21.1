@@ -105,6 +105,13 @@ public final class SeedAnalyzerBlockEntity extends SeedInventoryBlockEntity {
     }
 
     @Override public int getMaxStackSize() { return 1; }
+    @Override public void setItem(int slot, ItemStack stack) {
+        // Only the server replaces the stored stack's item identity; the normal
+        // container sync carries the result to the owning menu. The base method
+        // still copies/clamps the input and runs discovery exactly as before.
+        super.setItem(slot, slot == 0 && level != null && !level.isClientSide
+                ? CropItems.analyzedSeedCopy(stack) : stack);
+    }
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         // Client side allows placement prediction; the server only accepts
         // registered unmodified ordinary seeds or valid genetic seeds.

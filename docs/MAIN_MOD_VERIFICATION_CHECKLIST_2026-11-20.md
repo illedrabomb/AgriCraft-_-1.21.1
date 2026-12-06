@@ -1,5 +1,7 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**V1-Karottenanalyse (06.12.2026):** normale analysierte Saat wird im Analyzer verlustfrei zum genetischen Seed normalisiert; Food-Defaults entfallen, gleiche Seedidentitäten stapeln. Fremde Komponenten bleiben geschützt. 22 gezielte Coretests bestanden, Live-Nachtest offen. [Umfang und Nachtest](V1_ANALYZED_SEED_FIX_2026-12-06.md).
+
 **V1-Kaktuskorrektur (06.12.2026):** Crop-Sticks-Kaktus ohne Dornen und freie-Seiten-Pflicht; Item-Entities vom optionalen Dornenschaden ausgeschlossen, Vanilla-Kaktus unverändert. 16 gezielte Core-JUnit-Tests bestanden; Live-Nachtest/Installation offen. [Umfang, Review und Nachtest](V1_CACTUS_FIX_2026-12-06.md).
 
 **Aktueller technischer Nachweis (23.11.2026):** Nach erneuter ausdrücklicher Freigabe besteht Quellcommit `e0670fae3ee63ec0552625a8750de0d38d57ca78` den gezielten ST-63-Test (1/1) und das Hauptmod-Gate **220/220 JUnit, :test :build erfolgreich**. [Bericht, Logs und JAR-Hash](test-results/core-regression-2026-11-23-st63/README.md). Keine Quelländerung im Nachlauf. Gameplay/GUI/Kompatibilität/Multiplayer und Beta-Freigabe bleiben offen; weitere Läufe separat freigeben.

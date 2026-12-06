@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-06",
+  "baseCommit": "cc49f1732",
+  "environment": "Java 21 / Gradle 9.2.1 / NeoForge 21.1.265",
+  "outcome": "BUILD SUCCESSFUL, :test executed, no gameplay test",
+  "results": [
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.AnalyzedSeedNormalizationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:15:56.819Z",
+      "reportSha256": "c7447030b0f902019f59bf8460b2c9f50ac81580022ea1e337f5e632687d20f1",
+      "cases": [
+        "ordinaryCarrotBecomesNonEdibleSeedAndStacksWithEquivalentAnalyzedHarvestSeed()",
+        "customizedUnanalyzedAndUnsupportedItemsStayUntouched()",
+        "geneticSeedKeepsExternalComponentsAndIsNeverRegenerated()",
+        "customComponentsOnLegacySeedBlockLossyConversion()",
+        "legacyAnalyzedOrdinaryCarrotKeepsExactGenesAndOrigin()"
+      ]
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropSeedSourceSafetyTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:15:56.901Z",
+      "reportSha256": "e2788d4b43e7df8cb45ee572392b4546cac554648f598efc5554c2b76d6cce0f",
+      "cases": [
+        "emptySourceNeedsNoComponentTransfer()",
+        "customDataOnOrdinarySeedIsNotSilentlyDiscarded()",
+        "customDataOnGeneticSeedAlsoBlocksLossyConversion()",
+        "removedExternalComponentIsAlsoUnsafeToDiscard()",
+        "customDataOnAlreadyAnalyzedSeedAlsoBlocksLossyConversion()",
+        "plainUnmodifiedSourceIsSafeToConvert()"
+      ]
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.GeneticSeedStackingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:15:56.905Z",
+      "reportSha256": "1966a2cafaa2fdab51d50ab073a996c0c2176979960e36ddb81b45dfaefd9a0b",
+      "cases": [
+        "matchingGenomesCanShareAStackRegardlessOfParentHistory()",
+        "analysisProvenanceAndExternalComponentsStayDistinct()",
+        "differentSpeciesOrAnyGeneRemainSeparate()"
+      ]
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.OriginalSeedRecoveryRemainderTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:15:56.911Z",
+      "reportSha256": "7f0cac4ed7edb9ac69134fa225495b9953e6ad7199fca8a439955bd76685e3c9",
+      "cases": [
+        "emptyInputNeverCreatesPaper()",
+        "unrelatedIngredientCannotBecomeFreePaper()",
+        "namedPaperIsReturnedWithoutLosingComponentsOrCount()",
+        "singleNamedPaperReturnsIndependentSingleCopy()"
+      ]
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedAnalyzerCombinedMenuSlotTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:15:56.923Z",
+      "reportSha256": "7923e915f1ab088cd587cdd9b78d81476fe77b4f6a5fa49c8b6f1c92ab1fe017",
+      "cases": [
+        "invalidIndicesCannotBeMistakenForChestSlots()",
+        "analyzerTopRowHasOnlyOneItemPerSlot()",
+        "adjacentChestRetainsNormalStacks()"
+      ]
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedAnalyzerSlotRulesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T13:15:56.930Z",
+      "reportSha256": "8be69d658a6763975898374d85ba08d86c013b73ca8b3a9481f7a3622c9c1b98",
+      "cases": [
+        "onlySeedAndJournalSlotsAcceptTheirMatchingItems()"
+      ]
+    }
+  ]
+}
