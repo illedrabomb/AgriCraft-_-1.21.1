@@ -1,5 +1,7 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**V1-Erntebedienung (06.12.2026):** gewöhnliches Item in Haupt-/Nebenhand erlaubt reife Ernte; aktive Items und abgelehnte Behandlungen bleiben ohne Ersatzernte. 230/230 Coretests und :build erfolgreich, Live-Nachtest offen. [Umfang](V1_HELD_ITEM_HARVEST_2026-12-06.md) · [Fünf GUI-Nachtests v1.5](test-tracker/AgriCraft-V1-Fix-Nachtest-2026-12-06-v1.5.json). Neuer gesonderter Kandidat, alter Vier-Fix-Kandidat unverändert.
+
 **V1-Journal und Gesamtprüfung (06.12.2026):** doppelte Hintergrund-Unschärfe entfernt, Artseiten verlinken vollständige bekannte Zuchtkombinationen. Alle 226 Core-JUnit-Tests und :build erfolgreich. [Fix/Nachweis](V1_JOURNAL_RENDER_FIX_2026-12-06.md) · [Nur vier GUI-Nachtests](test-tracker/AgriCraft-V1-Fix-Nachtest-2026-12-06-v1.4.json). Client/Server müssen dieselbe neue JAR laden; Installation und Spielnachtest noch offen.
 
 **V1-JEI-Papierhinweis (06.12.2026):** Infoseite nun an konkrete Seed-Untertypen, Ursprungssaat und Papier gebunden. 9 gezielte Coretests und :build erfolgreich; JEI-Spielnachtest offen. [Umfang](V1_JEI_PAPER_HINT_2026-12-06.md).

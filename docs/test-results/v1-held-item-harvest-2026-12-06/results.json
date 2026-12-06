@@ -1,0 +1,593 @@
+{
+  "date": "2026-12-06",
+  "baseCommit": "6f7c1ca246a3e9d8f31338ae91939153642dfb6c",
+  "sourceNote": "Runtime changes in same commit as report; no source changes after completed :test :build",
+  "environment": "Java 21.0.12.1 / Gradle 9.2.1 / NeoForge 21.1.265",
+  "command": "gradle --no-daemon :test :build (no filters)",
+  "outcome": "BUILD SUCCESSFUL, 230/230 tests, 0 skipped; no live instance updated",
+  "initialTargetedAttempt": "13/14; unregistered Item construction in test setup failed against frozen registry, replaced by registered specialized items before final full run",
+  "artifact": {
+    "file": "neoforge-port\\build\\libs\\cropgenetics-0.2.14-alpha.jar",
+    "stagedFile": "D:\\local-agent\\minecraft\\v1-fixes-held-items-2026-12-06\\cropgenetics-0.2.14-alpha.jar",
+    "sha256": "530e2ea11a3f7ff84ad3541517326a0dddb8c3d9a5f216f5c108a288cde91140",
+    "bytes": 406044
+  },
+  "results": [
+    {
+      "class": "dev.illedrabomb.cropgenetics.client.BuiltInCropVisualContractTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.092Z",
+      "reportSha256": "498fd75531ae2d03a581e88edf2e2146f6c46c8afb9166676e186ba6dbb4fb98"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.client.ClassicSeedAnalyzerGuiResourcesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.184Z",
+      "reportSha256": "5d5344089b42f3dd52d093cd08c8789a6d7969589e1082e6505ded786d6c0013"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.client.CropStickGeometryRegressionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.273Z",
+      "reportSha256": "4ff59194275de156d2ee7857d55ce47d005697fe5532e6955ec39e1f8575d7b7"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.client.CropStickModelTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.295Z",
+      "reportSha256": "d166d2ab5e3aba69420998259ea37ef9fa57ef787bcf6d7e4477102854b7e824"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.client.FieldCropVisualResourcesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.313Z",
+      "reportSha256": "19beed33b2ab0ad23aceb9192907ff790df724c61b9501d65bcc8ce977a75e96"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.client.JournalKeyInputTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.325Z",
+      "reportSha256": "4189b4efce31c3daae1d5e484d46eabc069fdd09b148c12b383ab1361f60f83b"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.command.CropDataCommandExtensionsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.572Z",
+      "reportSha256": "735905aa1ecef0addf6939e7adc8bbc14b068ce71d6c3328bca55afd1648a364"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.command.HarvestMultiplierLocalizationContractTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.593Z",
+      "reportSha256": "b7ed00eabcc74102d149d4ff005e10ecd1d01d12008748ec493e690d149d146e"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.command.TestSeedGenomesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.601Z",
+      "reportSha256": "dc54d8587d9b58273eed7e238e0d5f11f47a582e271ba4b339368013aa45439f"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.command.TestSeedLocalizationContractTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.611Z",
+      "reportSha256": "850e595a4c9b7400c22c8d978a57f25c0de27578a2765a0a235cef33f32cf031"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.compat.jei.CropSeedGuideRegistryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.618Z",
+      "reportSha256": "322c00b792eee2389b97617681a3f651c38d428c62159bc72611f47d66b20dff"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.compat.jei.PlantConditionsLocalizationContractTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.633Z",
+      "reportSha256": "44ff402c99fdced1ad64edd613cf0715f07412701fbef27fb713acfea1e7307e"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.AnalyzedSeedNormalizationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.640Z",
+      "reportSha256": "8488f046ddb18c2313bf23280cf612d2bfc516f37e83864a8ffad28fd7663b76"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropCraftingRecipeContractsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.686Z",
+      "reportSha256": "00425fddef9355e195e395c0614592fcab06143ae3a0a1e3a436cadf409cafc9"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropCrossLayerStateTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.723Z",
+      "reportSha256": "dcdcab1e2c365c31a0ce7259125d9b381df406e9e04216a718acf1dfe805189a"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropFruitTransitionRulesTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.728Z",
+      "reportSha256": "60261d8eca3da7f7d6b7f8c174035ebeb0371c189eb4f0f7a0aea8547ed5bb0a"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropGenomeSyncRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.738Z",
+      "reportSha256": "8a0b00fdd42f695b7312796dca84c40c6b5cb0e2ac8258052e00e420d314f93b"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropGrowthRegressionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.745Z",
+      "reportSha256": "c2fb75202711ede5e9d6b919e3c478852042df20dc9a633c77f019a0305c0cac"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropGrowthStageReloadTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.749Z",
+      "reportSha256": "a09e67702bba7cadff695a579126eca23d39ed47b5c193588828e1d941916eb2"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropHarvestBoundTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.753Z",
+      "reportSha256": "993bd13f3036a6bae864745aa4cc9ea8edd05ebecd6720834cc70c41d432e04b"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropHarvestInteractionRulesTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.017Z",
+      "reportSha256": "427cba6ed6f42498d91260602610710bda40d91aec72bf2ae7f2cc76244e021b"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropJournalLocalizationContractTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.780Z",
+      "reportSha256": "9c535495d661db31cdbc2334841a3f05f90cb2ba0a9373cf5698909129d714fd"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropPlantingLocalizationContractTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.787Z",
+      "reportSha256": "cb6f3a717844faaac46eff35c7cfd04e002586eb1641d5e459beeac17022c94a"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropPlantingSoilDescriptionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.792Z",
+      "reportSha256": "ae32b5ba8834d208f95d555538fa586c2a02af5a32eff5e9ac952b30fcfbc26e"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropSeedSourceSafetyTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.797Z",
+      "reportSha256": "c739e486b7ac72501ed62933a4f419b3ec7c3ca7759e533f8181a09b58b00add"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CropSpeciesNamesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.806Z",
+      "reportSha256": "3c383d05d74b0b20014d463abf864f019a59868cd8491f8de6a63058d088c12a"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CrossBreedingFertilityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.818Z",
+      "reportSha256": "0fb1b84c4bf76c10dc1189b408808d608a5004ab17e373c7e7898ccd5eb30efc"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.CrossParentPairRulesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.825Z",
+      "reportSha256": "e5b8060bfefa84186dec425ca78fc97a5289b71a253502931ec4829f8852a1d4"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.GeneticDisclosureTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.836Z",
+      "reportSha256": "aaa654673ba7368db306cf49288e8d2ae5a7c5e96dd7473acd2bf557acaaf60c"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.GeneticSeedStackingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.839Z",
+      "reportSha256": "f334059e764b54194754c41574d3ca0a08831a42559a8b9be6858ce3cc824fd6"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.GourdFruitRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.846Z",
+      "reportSha256": "eed6246227674bd54b25220707d5da8e9787acc0070b68511ea6062c46ab2540"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.GourdHarvestRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.854Z",
+      "reportSha256": "3f3808de9f1a3dae80debb2dbb2b188da28ced948fd3b2a2380de8570154685b"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.HarvestDropScalingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.860Z",
+      "reportSha256": "afd29074eff3dbcaa8977c38e29fa75ab91c6d5c7024ec342d74740752c8dfd2"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.JournalMutationRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.865Z",
+      "reportSha256": "954da4bb9cd1daeec0a2b1094c2e15318ef7d70bc8052f92ddb81b28b59e6021"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.OriginalSeedRecoveryRemainderTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.873Z",
+      "reportSha256": "15576d9fd508ed64e543e2b3ff7cfea5bc755e1a699a7a87d4a839305a138b5a"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedAnalyzerCombinedMenuSlotTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.881Z",
+      "reportSha256": "481a165653e56261e916c3b2e668bb829cb2df90dab7e090489b4a3638078d04"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedAnalyzerInteractionRulesTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.886Z",
+      "reportSha256": "189492bcd38c3b245119cb1c7c106dbe08ced7a35dd2099197a0ef5e13a37a44"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedAnalyzerSlotRulesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.892Z",
+      "reportSha256": "072dcfd48210cbb7826b774b75f9ce6597f659d330d0d42a372bbeb137217d8f"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedChestRestrictedMenuTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.894Z",
+      "reportSha256": "c7772d3cec15157d0c3230dc6f8421fa3044603d8f969bd5b9d755652e79530b"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedInventoryRestoreRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.905Z",
+      "reportSha256": "42195c4d5f2dc3020c4896d6c4680039229d735f37d2e83dbe197af929fe6271"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedInventoryStackLimitsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.911Z",
+      "reportSha256": "6d4604bb4e280536207ff7118b04e36d8b744b714355e65132843fa581931960"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.SeedSpeciesCatalogTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:42.921Z",
+      "reportSha256": "0b67827175437693509c09db7cd5de728064527f4fc5d49c45c9804b6628ee0e"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.content.StraightRowParentsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.049Z",
+      "reportSha256": "b44f811fde61c8716b209420e9c19a216fca5f3659ac24a8337f2f36f6af890f"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.AgriPlantsParserTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.057Z",
+      "reportSha256": "27ce966f7802e42106e306ebb6fe223daae8bef3e9c371267221d56e006a4c29"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.AgriPlantsRegistrySeedMappingTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.067Z",
+      "reportSha256": "3425fe706466240abaef15c04adcd827e5b0cfae44fc4cbeb0fb40f68cae71b3"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.AgriPlantsRegistrySnapshotTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.071Z",
+      "reportSha256": "e5bca94e80cfc09fb3499f1b8ff8133eab89d853fbe3cf72dcf4273a8d47c759"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.CropDiscoveryAddonRegistryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.074Z",
+      "reportSha256": "f3df224a60e1d8a8345df38ff3776dcaceb3bf5eb1f8d3d6812144efb73bbd03"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.CropModDependencyRulesTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.086Z",
+      "reportSha256": "02607177d166694430ad6c322180558b496bd3666dd99657fc154dba949df1a7"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.CropOptionalDiscoveryStatsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.100Z",
+      "reportSha256": "bbbbd9c21e75360adfb195a5ee721c0bd838b73839ebde1ce9d24427e71b072a"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.CropReloadLogSeverityTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.108Z",
+      "reportSha256": "53157202e2269ccb5d077b1285420913d08b21237347543e2b3664e99ae513a5"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.ExplicitPlantClaimsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.112Z",
+      "reportSha256": "9eea2beda0f8126fe169b2a9b6f2ba7099885b02dc723501307d27d3ba6d13b7"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.GourdDefinitionRegressionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.121Z",
+      "reportSha256": "c5e3cc0388725b664302e2e36916d5ab6b2a6565fa26c6cf09f5ad9c9c0d7a12"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.PlantConditionsViewTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.130Z",
+      "reportSha256": "c46b720782ad2db16fbaf2124a950efb6972170731f28e095ef31a1b2a8908d6"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.PlantConditionsWireTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.156Z",
+      "reportSha256": "17dae366ddff2925e1eb38725212d02d660a094e968954d251f8649b116bb3df"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.RegisteredSeedClaimDiagnosticsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.188Z",
+      "reportSha256": "763135f328cd1aefdf6561251bce0fa79d32f262dd37d5100611b7c822ec1503"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.RegisteredSeedCropDiscoveryNamingTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.197Z",
+      "reportSha256": "1d71388217b3054fc7617dc8415d11bfe74716186d2cb0ebcd446ed2c16b01e3"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.RegisteredSeedSameItemPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.202Z",
+      "reportSha256": "7df5d140b585dd60cf744fcb19c33d3ffa84ed5522b39e39491e1640a87feb15"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.data.SpecialCropCompatibilityWarningsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.208Z",
+      "reportSha256": "5ba0176d557f8721f30ef4093c28a8b3767d9b472a1fb63de0ce616d0ea6e670"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.genetics.BalancedBreedingTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.213Z",
+      "reportSha256": "651f0a380ff1f9d868ca985d63bd1092289e93f2c730ec721ec9bb1639b6cbf3"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.genetics.GenePairDisplayContractTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.235Z",
+      "reportSha256": "1e2c50add4e5b872aef5025617e5e96d487c08b27dbcdee50f120b6e6590b335"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.genetics.GeneticsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.243Z",
+      "reportSha256": "d02496fcca5a9c2387bce7c362b82b9e45f4df0730aa28e8a698b6b23141e1db"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.genetics.RowEvolutionInheritanceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.250Z",
+      "reportSha256": "625a66f464b5b7bfb9019d18591d80b2427a7352ff015c3f916914e94c2fac5c"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.genetics.SpeciesGeneLimitsTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.261Z",
+      "reportSha256": "75a843919e89aaf723b04ce28c33e5d35e29d6f2650a58c1313511af6bb71358"
+    },
+    {
+      "class": "dev.illedrabomb.cropgenetics.genetics.UnavailableModGenomePersistenceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-06T14:13:43.273Z",
+      "reportSha256": "56d420834895f11b0c7790344ce29c1db198cc4d6bb258494f951a2e5abbd8d3"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "agricraft-v1-fix-nachtest-20261206-v1.5",
+  "title": "Crop Genetics – V1 Korrekturen · nur 5 Nachtests · v1.5",
+  "description": "Neue Nachtestdatei, keine Modversion. Die vier bisherigen Fix-Nachtests plus Ernten mit gehaltenem gewöhnlichem Item. Vor Tests laden bisherigen GUI-Durchlauf als ZIP sichern; bereits belegte unveränderte Teilprüfungen übernehmen. Identische neue Kandidaten-JAR auf Client und Server laden. Keine neuen Ergebnisse vorgegeben.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "testedCommit": "beim tatsächlichen Spielnachtest eintragen",
+    "jarSha256": "beim tatsächlichen Spielnachtest eintragen",
+    "target": "Mod V1; Testdateiversion 1.4 unabhängig davon",
+    "candidateJarSha256": "530e2ea11a3f7ff84ad3541517326a0dddb8c3d9a5f216f5c108a288cde91140",
+    "candidateJarFile": "cropgenetics-0.2.14-alpha.jar"
+  },
+  "tests": [
+    {
+      "id": "UI-11b",
+      "category": "V1 · Nur die vier korrigierten Fälle nachtesten",
+      "title": "Kaktus in Crop Sticks: Nachbarn erlaubt, Drops und Spieler sicher",
+      "summary": "Nachtest einer konkreten Quellkorrektur; bisherige Abschlüsse bleiben im alten GUI-Durchlauf.",
+      "steps": [
+        "VORBEREITUNG: Neue identische Test-JAR auf Client UND Server laden. Nur Kaktus in Crop Sticks wird geändert, kein normaler Vanilla-Kaktus. Tageslicht, keine Gegner und Survival für Schaden-/Mengenprobe.",
+        "Auf Sand einen einfachen Crop Stick platzieren, direkt seitlich einen festen Steinblock setzen. Mit einem Kaktus rechtsklicken: Pflanzen muss bei sonst gültigen Regeln erlaubt sein. Auf Stage 7 wachsen lassen bzw. einzeln Knochenmehl anwenden.",
+        "Drei Blöcke Abstand zum Crop halten, Hände leeren, einmal rechtsklicken. Neu erschienene Kaktusitems fünf Sekunden am Crop beobachten, dann einsammeln und Inventardifferenz notieren. Sie dürfen durch diesen Crop nicht zerstört werden.",
+        "Mit voller bekannter Gesundheit ohne Unverwundbarkeit in den Kaktus-Crop gehen. Es darf kein Dornenschaden von diesem Crop kommen. Fremden Schaden durch Gegner oder Fallschaden getrennt halten.",
+        "JEI-Kaktusseite neu öffnen: zulässiger Boden/Licht weiterhin angegeben, keine Pflicht zu freien horizontalen Seiten.",
+        "Separater Vergleich: normaler Vanilla-Kaktus außerhalb von Crop Sticks behält seine Regeln. Dort bleiben Dornenschaden und Itemzerstörung normales Verhalten. Nicht mit dem kultivierten Crop verwechseln.",
+        "Kommentar: neue JAR/Build, Pflanzung neben Stein, Erntemenge, überlebende Drops, Gesundheit vorher/nachher, JEI-Bild und Vanilla-Vergleich."
+      ],
+      "expected": "Kultivierter Kaktus kann neben Stein stehen, beschädigt Spieler nicht und zerstört eigene Drops nicht. Vanilla-Kaktus unverändert.",
+      "commands": []
+    },
+    {
+      "id": "GE-13",
+      "category": "V1 · Nur die vier korrigierten Fälle nachtesten",
+      "title": "Karottenanalyse: genetischer Seed ohne Food-Tooltip und gleich stapelbar",
+      "summary": "Nachtest einer konkreten Quellkorrektur; bisherige Abschlüsse bleiben im alten GUI-Durchlauf.",
+      "steps": [
+        "Eine normale unveränderte Karotte in leeren Analyzer-Saatgutplatz legen und entnehmen. Erwartet: Carrot Genetic Seed, analysiert 1/1/1, keine Food-Zeile. Gesamtanzahl vorher/nachher notieren.",
+        "Zweite normale Karotte getrennt analysieren; die beiden entnommenen Seeds zusammenlegen. Sie müssen zu einem Stack werden. Bei vorherigem Test vorhandene alte analysierte Karotte erneut in den Analyzer legen: Gene dürfen sich dabei nicht ändern.",
+        "Einen ebenfalls analysierten genetischen 1/1/1-Karottenseed aus Abbau/Testseed mit gleicher Originalseed-ID dazu legen. Bei identischen vollständigen Komponenten sollen die Seeds gemeinsam stapeln; Summe muss exakt erhalten sein.",
+        "Genetischer Seed 1/2/1 oder anderer Analysezustand bleibt getrennt. Echte fremde Zusatzkomponenten sind ebenfalls ein gültiger Grund für getrennte Stacks; sie dürfen nicht still gelöscht werden.",
+        "In Seed Chest denselben Zusammenlegeversuch durchführen. Rückwandlung eines regulären Seeds mit Papier ergibt wieder normale Karotte und erhaltenes Papier. Testdaten-/Inventarstände sichern, keine unbekannten Zusatzkomponenten wegwerfen.",
+        "Der Analyzer nimmt weiterhin genau ein Item gleichzeitig. 64er-Analyse ist ein separater Bedienwunsch und kein Erfolgskriterium dieses Fixes."
+      ],
+      "expected": "Normale analysierte Karotte und gleichwertiger analysierter genetischer Karottenseed besitzen dieselbe Itemidentität ohne Food-Defaults. Gene/Herkunft/Anzahl und fremde Daten bleiben erhalten.",
+      "commands": []
+    },
+    {
+      "id": "UI-07",
+      "category": "V1 · Nur die vier korrigierten Fälle nachtesten",
+      "title": "JEI-Papierinfo über Papier, Karottenseed und Ursprungskarotte erreichbar",
+      "summary": "Nachtest einer konkreten Quellkorrektur; bisherige Abschlüsse bleiben im alten GUI-Durchlauf.",
+      "steps": [
+        "Client mit neuer JAR und JEI betreten. In JEI Papier suchen und dessen Rezept-/Informationsseiten öffnen; zur Informationsseite für genetische Seed-Rückwandlung wechseln.",
+        "Text lesen: ein Blatt Papier ist wiederverwendbar, kommt nach jedem Craft zurück und behält seine individuellen Komponenten. Der normale Ursprungssamen verliert genetische Werte. Die Craftinggrafik allein zeigt den Rest nicht.",
+        "Dieselbe Infoseite über einen genetischen Karottenseed und über die normale Ursprungskarotte suchen. Sie muss bei den konkreten Pflanzen-Untertypen erreichbar sein, nicht nur bei einem undefinierten generischen Seed.",
+        "Sprache Deutsch und Englisch vergleichen; je Sprache einen Screenshot mit dem Papierhinweis aufnehmen. Keine neue vollständige Papier-Craftingmatrix erforderlich; ER-08 ist bereits dokumentiert.",
+        "Kommentar: gefundene Infozugänge, Text DE/EN und Bildnamen. Der Hinweis ist eine JEI-Informationsseite und kein neuer Text direkt auf der Crafting-Rezeptgrafik."
+      ],
+      "expected": "Erklärung über tatsächliche Zutaten erreichbar; wiederverwendbares Papier in DE/EN ausdrücklich erklärt.",
+      "commands": []
+    },
+    {
+      "id": "UI-08",
+      "category": "V1 · Nur die vier korrigierten Fälle nachtesten",
+      "title": "Journal: scharfer Text und Weizen + Kartoffel → Karotte als Link",
+      "summary": "Nachtest einer konkreten Quellkorrektur; bisherige Abschlüsse bleiben im alten GUI-Durchlauf.",
+      "steps": [
+        "Dasselbe Journal in Analyzer lassen. Nacheinander Weizensamen, Kartoffel und Karotte analysieren und jeweils entnehmen. Erst danach Journal entnehmen und öffnen; alle drei Arten müssen im Buch stehen.",
+        "Buchtext ansehen: scharf und lesbar. Die Welt hinter dem Buch darf unscharf sein, der Text nicht. Vor/Zurück und Artwahl benutzen.",
+        "Auf Weizen, Kartoffel oder Karotte in der Artenliste klicken. Die Schaltfläche Bekannte Kreuzungsbezüge/Zuchtlinks betätigen. Sie führt auf die Seite mit vollständigem Rezept Weizen + Kartoffel → Karotte. Kein tatsächlicher Zufallszuchterfolg für diesen Anzeigetest nötig.",
+        "Wenn null Links trotz aller drei Arten: aktive Mutationsregel prüfen. Standard ist minecraft:wheat_plant + minecraft:potato_plant → minecraft:carrot_plant. Journal nochmals mindestens fünf Sekunden im Analyzer belassen und frisch öffnen; konkrete Anzeige und aktive Pakete dokumentieren.",
+        "Roter Pilz hat ohne weiteres Datapack kein solches Rezept, null Links ist dann korrekt. Ein separates Buch ohne die drei Entdeckungen darf unbekannte Kombination nicht verraten.",
+        "Deutsch und Englisch prüfen. Kommentar: drei Entdeckungen, tatsächlicher Link, scharfer Text, Schaltfläche und Screenshots. Alte UI-08-Persistenzprüfung muss nicht komplett wiederholt werden."
+      ],
+      "expected": "Journaltext wird nicht durch zweiten Hintergrund-Blur verwischt. Bereits freigegebene Zuchtlinks sind vollständig zugänglich; unbekannte Arten bleiben verborgen.",
+      "commands": []
+    },
+    {
+      "id": "ER-01-HELD",
+      "category": "V1 · Neuer Bedienfall: gehaltene Gegenstände",
+      "title": "Mit Stein, Karotte oder Hacke ernten – Spezialitems behalten eigene Aktion",
+      "summary": "Neue Erweiterung von ER-01. Alte gehaltenes-Item-Negativprobe nicht unverändert als Soll verwenden; Spezialitems bleiben ausgenommen.",
+      "steps": [
+        "Neue identische Kandidaten-JAR auf Client/Server laden. Reife Weizen-/Karottenpflanze mit bekannten Genen und leerem Dropbereich vorbereiten; Survival. Stein in Haupt-, Fackel in Nebenhand. Mengen und Stage notieren.",
+        "Genau einmal auf den reifen Crop rechtsklicken: normale Ernte und Erntestufe, gleiche Gene, Stein/Fackel unverändert. Kein Stein darf daneben platziert sein. Produkte einsammeln und Inventardifferenz notieren.",
+        "Sofort erneut auf den unreifen Crop klicken: kein zweiter Ertrag und kein platzierter Stein. Mit Karotte in der Haupt-Hand ebenfalls klicken: kein Essenverbrauch. Anschließend wieder reifen lassen und mit Hacke ernten: kein Haltbarkeitsverbrauch.",
+        "Bereite interne Kürbis-/Melonenfrucht mit gewöhnlichem Item einmal ernten: Stängel Stage 7, Fruchtflag true→false, genau eine reguläre Produktauszahlung. Ein weiterer Klick ohne neue Frucht darf keine zweite Auszahlung geben.",
+        "Bogen auf Crop anspannen: keine Ernte; zum Loslassen weg vom Crop zielen. Shield/aktive Items behalten ihre Funktion. Ein aktives Item in der Nebenhand verhindert die neue gewöhnliche Ernteabkürzung ebenfalls; für gewöhnlichen Ernteversuch Spezialitem dort herausnehmen.",
+        "Knochenmehl auf reife Pflanze: reguläre Bodenbehandlung darf ggf. ein Item verbrauchen, aber KEINE zusätzliche Ernte. Am bestätigten Nährstoff-Cap ohne Behandlung: kein Verbrauch und keine Ersatzernte. Die Probe auf unreifer Pflanze bleibt normales Wachstum statt Ernte.",
+        "Leere doppelte Sticks mit Stein rechtsklicken: obere Lage nicht entfernen. Mit beiden Händen leer erneut klicken: bisheriger Lagenwechsel und genau ein Stick zurück. Vorhandene separate Pflanz-/Kreuztests nicht komplett wiederholen.",
+        "Kommentar je Itemgruppe: Stage/Fruchtstatus, Ertrag, gehaltene Mengen/Haltbarkeit, Genom, Spezialaktion und Bild/Log. Client-/Serverabweichungen oder unklaren Ausgang als offen dokumentieren, nicht blind wiederholt klicken."
+      ],
+      "expected": "Gewöhnliche Items erlauben genau eine reife Ernte ohne Item-/Haltbarkeitsverbrauch; unreif kein Effekt. Knochenmehl/Eimer/Bogen/aktive Items werden nicht von einer Ernte verdrängt. Cross-Lagenwechsel weiterhin nur mit leeren Händen.",
+      "commands": [],
+      "sourceTestId": "ER-01",
+      "scopeNote": "Bewusste Erweiterung des bisherigen held-item Negativfalls; keine vollständige Wiederholung von ER-01."
+    }
+  ]
+}

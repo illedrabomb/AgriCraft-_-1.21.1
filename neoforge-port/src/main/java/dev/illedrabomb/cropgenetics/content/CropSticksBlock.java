@@ -399,6 +399,23 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
             return ItemInteractionResult.SUCCESS;
         }
 
+        // The ordinary MAIN_HAND click owns the harvest, including when a
+        // passive item is in the other hand. Consume an immature-crop click as
+        // a no-op rather than placing/eating the held item through the crop.
+        // Active tools remain on their existing use path, even after a failed
+        // soil treatment. Only the server evaluates and commits the harvest.
+        if (hand == InteractionHand.MAIN_HAND && state.getValue(PLANTED)
+                && CropHarvestInteractionRules.allowsHarvest(
+                        player.getMainHandItem(), player.getOffhandItem())) {
+            if (level instanceof ServerLevel server
+                    && !harvestCrop(level, pos, crop).consumesAction()) {
+                // Keep the existing occupied/invalid-seed explanation on a
+                // no-op. A successful harvest must not show a planting error.
+                CropPlantingFeedback.showIfSeed(server, pos, state, crop, stack, player);
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+
         // Client prediction cannot consult the server-only plant catalogue.
         // Accept either attached-genome seed form locally; the server below
         // still checks seed identity, species, soil and growth conditions.
@@ -506,6 +523,11 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
             }
             return InteractionResult.SUCCESS;
         }
+        return harvestCrop(level, pos, crop);
+    }
+
+    /** Shared authoritative payout path for empty hands and ordinary items. */
+    private InteractionResult harvestCrop(Level level, BlockPos pos, CropSticksBlockEntity crop) {
         Genome genome = crop.genome();
         if (genome == null) return InteractionResult.PASS;
         PlantDefinition plant = CropGeneticsMod.plants().plants().get(genome.plantId());
