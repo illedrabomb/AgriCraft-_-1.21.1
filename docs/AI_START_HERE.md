@@ -1,5 +1,14 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Bodenprüfer + Saatgrafiken 0.2.23-alpha (07.12.2026):** Lesendes herstellbares
+Item zeigt Ist-/Sollwerte; genetische Add-on-Saat verwendet das normale
+Saatmodell. Vanilla- und Beetbilder unverändert. Reis benötigt watery;
+normaler Pam-Acker ist ein anderer Pflanzpfad. Water Pads/Trocknungsaktion
+fehlen weiterhin. 264/264 Core, 20/20 Pam, beide Builds grün.
+[Bericht](SOIL_PROBE_AND_SEED_MODELS_0223_2026-12-07.md) ·
+[Nachtests v1.16](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-07-v1.16.json).
+Keine neue Spielabnahme; Installation/Start im Tester-Deploymentbericht prüfen.
+
 **Pam-Saatliste 0.2.22-alpha (07.12.2026):** Kreativ/JEI übernehmen alle aktiven
 Server-Arten, einschließlich Reis; deutsche Reisnamen im Add-on ergänzt.
 259/259 Hauptmod-, 20/20 Pam-Tests und beide Builds grün. Keine neue Spielabnahme.

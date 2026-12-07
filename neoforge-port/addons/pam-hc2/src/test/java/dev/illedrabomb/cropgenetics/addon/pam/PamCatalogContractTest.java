@@ -53,6 +53,7 @@ class PamCatalogContractTest {
     }
 
     @AfterEach void restoreCatalog() {
+        dev.illedrabomb.cropgenetics.content.SeedBrowserCatalog.update(null);
         if (previous != null) CropGeneticsMod.plants().replaceAll(
                 previous.plants(), previous.mutations(), previous.report());
     }
@@ -116,11 +117,19 @@ class PamCatalogContractTest {
         assertEquals(71, registry.mutations().size());
         assertTrue(registry.ambiguousSeedItems().isEmpty());
         var publicRules = PlantConditionsView.from(registry.snapshot());
+        dev.illedrabomb.cropgenetics.content.SeedBrowserCatalog.update(publicRules);
         var displayed = dev.illedrabomb.cropgenetics.content.SeedBrowserCatalog.seeds(publicRules);
         assertEquals(139, displayed.size(), "Creative/JEI must include active addon species");
         var rice = displayed.stream().filter(s -> s.get(CropComponents.GENOME.get()).plantId()
                 .equals("pamhc2crops:rice_plant")).findFirst().orElseThrow();
         assertEquals("pamhc2crops:riceseeditem", rice.get(CropComponents.ORIGINAL_SEED.get()));
+        for (var entry : publicRules.plants()) if (entry.plantId().startsWith("pamhc2crops:")) {
+            assertEquals(entry.seedItems().getFirst(), dev.illedrabomb.cropgenetics.content.SeedBrowserCatalog.visualSource(
+                    entry.plantId(), entry.seedItems().getFirst()), entry.plantId());
+        }
+        var humidity = plants.get("pamhc2crops:rice_plant").requirements().soilChemistry().humidity().orElseThrow();
+        assertFalse(SoilChemistryRule.matches(SoilChemistryRule.Humidity.class, SoilChemistryRule.Humidity.WET, humidity, 1));
+        assertTrue(SoilChemistryRule.matches(SoilChemistryRule.Humidity.class, SoilChemistryRule.Humidity.WATERY, humidity, 1));
         assertTrue(registry.mutations().values().stream().anyMatch(m ->
                 m.childPlantId().equals("pamhc2crops:rice_plant")
                         && java.util.Set.of(m.parentA(), m.parentB()).equals(java.util.Set.of(

@@ -27,6 +27,9 @@ public final class CropItems {
     public static final DeferredItem<SeedJournalItem> SEED_JOURNAL =
             ITEMS.registerItem("seed_journal", SeedJournalItem::new);
 
+    public static final DeferredItem<SoilProbeItem> SOIL_PROBE =
+            ITEMS.registerItem("soil_probe", SoilProbeItem::new);
+
     public static final DeferredItem<BlockItem> SEED_ANALYZER =
             ITEMS.registerSimpleBlockItem("seed_analyzer", CropBlocks.SEED_ANALYZER);
 

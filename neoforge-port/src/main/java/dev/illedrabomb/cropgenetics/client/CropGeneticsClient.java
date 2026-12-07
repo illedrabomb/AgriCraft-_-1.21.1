@@ -24,6 +24,8 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 
 /** Physical client only: no renderer classes loaded by a dedicated server. */
 @EventBusSubscriber(modid = CropGeneticsMod.MOD_ID,
@@ -52,6 +54,13 @@ public final class CropGeneticsClient {
                     return index < 0 ? 0.0F
                             : (float) index / SeedSpeciesCatalog.DEFAULT_SPECIES.size();
                 }));
+    }
+
+    @SubscribeEvent
+    public static void wrapGeneticSeedModel(ModelEvent.ModifyBakingResult event) {
+        var key = ModelResourceLocation.inventory(CropItems.GENETIC_SEED.getId());
+        var original = event.getModels().get(key);
+        if (original != null) event.getModels().put(key, new GeneticSeedSourceModel(original));
     }
 
     @SubscribeEvent

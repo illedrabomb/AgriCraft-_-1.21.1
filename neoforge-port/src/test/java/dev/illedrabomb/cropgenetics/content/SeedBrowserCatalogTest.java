@@ -48,4 +48,22 @@ class SeedBrowserCatalogTest {
         assertEquals(new SeedBrowserCatalog.Delta(List.of(),List.of()),SeedBrowserCatalog.difference(species,species));
         assertTrue(SeedBrowserCatalog.species(null).isEmpty());
     }
+
+    @Test void addonVisualUsesOnlyItsActiveUnambiguousSourceAndKeepsBuiltInModels() {
+        var rice=view(RICE,List.of("pamhc2crops:riceseeditem"));
+        SeedBrowserCatalog.update(rice);
+        assertEquals("pamhc2crops:riceseeditem",SeedBrowserCatalog.visualSource(RICE,"pamhc2crops:riceseeditem"));
+        assertEquals("pamhc2crops:riceseeditem",SeedBrowserCatalog.visualSource(RICE,null),"Legacy missing origin can still display correctly");
+        assertNull(SeedBrowserCatalog.visualSource(RICE,"minecraft:diamond"));
+        SeedBrowserCatalog.update(view("minecraft:carrot_plant",List.of("minecraft:carrot")));
+        assertNull(SeedBrowserCatalog.visualSource("minecraft:carrot_plant",null),"Keep established vanilla model override");
+        assertNull(SeedBrowserCatalog.visualSource(RICE,null),"No stale addon visuals");
+    }
+
+    @Test void missingAndAmbiguousRulesCannotInventAnAddonVisual() {
+        SeedBrowserCatalog.update(view(RICE,List.of("pamhc2crops:riceseeditem","pamhc2crops:riceitem")));
+        assertNull(SeedBrowserCatalog.visualSource(RICE,null));
+        SeedBrowserCatalog.update(null);
+        assertNull(SeedBrowserCatalog.visualSource(RICE,null));
+    }
 }

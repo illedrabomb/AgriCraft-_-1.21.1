@@ -1,0 +1,26 @@
+{
+  "data get entity 26788561-037f-3636-92a5-3df3f70c1150 SelectedItem": {
+    "command": "data get entity 26788561-037f-3636-92a5-3df3f70c1150 SelectedItem",
+    "success": true,
+    "resultValue": 3,
+    "output": [
+      "illedrabomb has the following entity data: {components: {\"cropgenetics:original_seed\": \"pamhc2crops:riceseeditem\", \"cropgenetics:genome\": {strength: 1, plant: \"pamhc2crops:rice_plant\", growth: 1, gain: 1}}, count: 1, id: \"cropgenetics:genetic_seed\"}"
+    ]
+  },
+  "cropgenetics soil show -48 62 -21": {
+    "command": "cropgenetics soil show -48 62 -21",
+    "success": true,
+    "resultValue": 1,
+    "output": [
+      "Soil -48, 62, -21 [saved override]: wet, slightly_acidic, high"
+    ]
+  },
+  "data get block -48 63 -21": {
+    "command": "data get block -48 63 -21",
+    "success": true,
+    "resultValue": 1,
+    "output": [
+      "-48, 63, -21 has the following block data: {MatureFruitTicksBlocked: 0L, FruitReady: 0b, FruitChanceRolls: 0L, FruitPlacementSucceeded: 0L, FruitPlacementNoEligibleTarget: 0L, MatureFruitTicks: 0L, FruitPlacementEligibleFailed: 0L, x: -48, y: 63, FruitChancePassed: 0L, z: -21, GrowthStage: 0, SeedAnalyzed: 0b, id: \"cropgenetics:crop_sticks\", TotalGrowthStages: 0}"
+    ]
+  }
+}

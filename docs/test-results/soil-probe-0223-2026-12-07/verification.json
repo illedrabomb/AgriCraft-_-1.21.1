@@ -1,0 +1,31 @@
+{
+  "baseCommit": "006b4439287330bcf42ca5becedf6d20a3ff3498",
+  "date": "2026-12-07",
+  "coreTests": {
+    "tests": 264,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pamTests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gameplayTest": "NOT_PERFORMED",
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\soil-probe-0.2.23-alpha-2026-12-07\\cropgenetics-0.2.23-alpha.jar",
+      "modId": "cropgenetics",
+      "version": "0.2.23-alpha",
+      "sha256": "774047ee4e2a8982380e5e90b4bebb6ccd0a6c41a79471dc6548556ecbec23ee"
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\soil-probe-0.2.23-alpha-2026-12-07\\cropgenetics_pam-0.2.23-alpha.jar",
+      "modId": "cropgenetics_pam",
+      "version": "0.2.23-alpha",
+      "sha256": "4e14fe7caa5c75f0f32e45a04c484146f357f11d6aa0a4e41e9bb3912dadd838"
+    }
+  ]
+}

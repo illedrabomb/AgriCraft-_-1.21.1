@@ -32,7 +32,7 @@ class CropHarvestInteractionRulesTest {
                 Items.FISHING_ROD, Items.SPYGLASS, Items.BRUSH, Items.GOAT_HORN,
                 Items.POTION, Items.SPLASH_POTION, Items.SNOWBALL,
                 Items.ENDER_PEARL, Items.FLINT_AND_STEEL,
-                CropItems.SEED_JOURNAL.get()}) {
+                CropItems.SEED_JOURNAL.get(), CropItems.SOIL_PROBE.get()}) {
             ItemStack active = new ItemStack(item);
             assertFalse(CropHarvestInteractionRules.allowsHarvest(active, ItemStack.EMPTY), item.toString());
             assertFalse(CropHarvestInteractionRules.allowsHarvest(ItemStack.EMPTY, active), item.toString());

@@ -333,6 +333,12 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
+        // Inspect before the ordinary-item harvest path, even on mature crops.
+        if (stack.is(CropItems.SOIL_PROBE.get())) {
+            SoilProbeItem.inspect(level, pos, player);
+            return ItemInteractionResult.SUCCESS;
+        }
+
         // Optional, player-driven soil care. Only soil with an explicitly
         // configured datapack profile or existing saved override is treatable.
         // Ordinary seeds, crop-stick stacking and harvesting remain unaffected.

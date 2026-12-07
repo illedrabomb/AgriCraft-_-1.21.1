@@ -1,5 +1,10 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**0.2.23 Bodenprüfer/Itembilder:** 264/264 Hauptmod-, 20/20 Pam-Tests und
+Builds grün. Reine Bodeninspektion und aktive normale Saatmodelle für Add-ons.
+Keine neue Spielabnahme. [Nachweis](SOIL_PROBE_AND_SEED_MODELS_0223_2026-12-07.md)
+· [v1.16](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-07-v1.16.json).
+
 **Pam-Saatliste 0.2.22 (07.12.2026):** Kreativ-/JEI-Varianten aus aktiven
 Serverdaten statt nur 42 Vanilla-Arten. 259/259 Core, 20/20 Pam; Builds grün.
 Reisvariante und vorhandene Mutation im realen Katalog geprüft, kein Spiel-PASS.
