@@ -89,6 +89,11 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
         return RenderShape.MODEL;
     }
 
+    @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+        super.onPlace(state,level,pos,old,moving);
+        if (level instanceof ServerLevel server) SoilMoistureRules.persistBelowCrop(server,pos);
+    }
+
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
@@ -137,6 +142,7 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
         // A prior update may have replaced this block; only process our own
         // still-present block and only while the supporting chunk is loaded.
         if (!level.getBlockState(pos).is(this) || !level.hasChunkAt(pos.below())) return;
+        SoilMoistureRules.persistBelowCrop(level,pos);
         BlockState support = level.getBlockState(pos.below());
         // A physically absent support always breaks the sticks. A fluid
         // inside an otherwise valid waterloggable block is NOT an invalid
@@ -190,6 +196,7 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
         return createTickerHelper(type, CropBlocks.CROP_STICKS_ENTITY.get(),
                 (world, pos, current, crop) -> {
                     if ((world.getGameTime() + pos.asLong()) % 100 != 0) return;
+                    SoilMoistureRules.persistBelowCrop((ServerLevel)world,pos);
                     Genome currentGenome = crop.genome();
                     if (currentGenome == null) return;
                     PlantDefinition currentPlant =
@@ -277,6 +284,7 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        SoilMoistureRules.persistBelowCrop(level,pos);
         if (!(level.getBlockEntity(pos) instanceof CropSticksBlockEntity crop)) return;
         Genome genome = crop.genome();
         if (genome == null) {

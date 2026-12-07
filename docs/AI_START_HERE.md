@@ -1,5 +1,16 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Gebündelte Korrekturen 0.2.25-alpha (07.12.2026):** Journal mit Tabs, Scrollliste,
+allen verdeckten Rezeptkarten, lesbaren Namen und Bodenhilfe. Responsive Analyzer-
+Grafik/Pointer, gemeinsame Journal-/JEI-Bedingungstabellen, G-Marker für genetische
+Saat. Gewöhnliche Erde/Acker unter Sticks höchstens wet; Becken damp/watery;
+Nährstoffe/Säure bleiben erhalten. 281/281 Hauptmod, 20/20 Pam, beide Builds grün.
+[Umfang/Review](V117_FIX_BUNDLE_0225_2026-12-07.md) ·
+[Sechs Nachtests v1.18](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-07-v1.18.json).
+14 frühere Nutzer-PASS bleiben dokumentiert. Neue Client-Spielabnahme offen;
+keine 1.0-Freigabe. Installation/Serverprüfung separat im Tester-Repository prüfen.
+
+
 **Nutzerexport v1.17 (07.12.2026): 14 pass, 1 fail, 2 open.**
 Suite und Fingerabdruck exakt geprüft, 15 Screenshots archiviert. Nutzerbeleg
 für Singleplayer 0.2.24; keine neue Agenten-Spielausführung. Die 14 bestandenen

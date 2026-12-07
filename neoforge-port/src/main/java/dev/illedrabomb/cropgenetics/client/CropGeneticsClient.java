@@ -64,6 +64,15 @@ public final class CropGeneticsClient {
     }
 
     @SubscribeEvent
+    public static void markGeneticSeeds(net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent event) {
+        event.register(CropItems.GENETIC_SEED.get(),(graphics,font,stack,x,y)->{
+            graphics.pose().pushPose();graphics.pose().translate(x,y,210);graphics.pose().scale(.6F,.6F,1);
+            graphics.fill(0,0,8,10,0xDD20351C);graphics.drawString(font,"G",1,1,0xFFF0E8AD,false);
+            graphics.pose().popPose();return false;
+        });
+    }
+
+    @SubscribeEvent
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
         event.<SeedAnalyzerStandaloneMenu, ClassicSeedAnalyzerScreen<SeedAnalyzerStandaloneMenu>>register(CropMenus.ANALYZER.get(),
                 (menu, inventory, title) -> new ClassicSeedAnalyzerScreen<>(menu, inventory, title, false));

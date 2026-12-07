@@ -61,6 +61,7 @@ public final class SoilDynamics {
             if (index == sample.nutrients().ordinal()) return false;
             next = new SoilChemistryAccess.Sample(sample.humidity(), sample.acidity(), values[index]);
         }
-        return saved.put(soilPos, soil, next);
+        next = SoilMoistureRules.normalize(soil,true,next);
+        return !next.equals(sample) && saved.put(soilPos, soil, next);
     }
 }

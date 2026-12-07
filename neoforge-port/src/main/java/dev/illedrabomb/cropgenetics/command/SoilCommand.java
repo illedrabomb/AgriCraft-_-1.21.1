@@ -67,7 +67,7 @@ public final class SoilCommand {
         Optional<SoilChemistryAccess.Sample> override = SoilOverrideSavedData.get(level).sample(pos, level.getBlockState(pos));
         Optional<SoilChemistryAccess.Sample> profile =
                 profiles.sample(level.getBlockState(pos));
-        Optional<SoilChemistryAccess.Sample> effective = override.isPresent() ? override : profile;
+        Optional<SoilChemistryAccess.Sample> effective = SoilChemistryAccess.sample(level,pos);
         if (effective.isEmpty()) {
             reply(source, "No soil sample at " + pos.toShortString()
                     + " (no saved override or datapack profile).");
@@ -90,13 +90,17 @@ public final class SoilCommand {
                     SoilChemistryRule.parse(SoilChemistryRule.Humidity.class, humidity),
                     SoilChemistryRule.parse(SoilChemistryRule.Acidity.class, acidity),
                     SoilChemistryRule.parse(SoilChemistryRule.Nutrients.class, nutrients));
+            sample = dev.illedrabomb.cropgenetics.content.SoilMoistureRules.normalize(
+                    source.getLevel().getBlockState(pos),source.getLevel().getBlockState(pos.above())
+                    .is(dev.illedrabomb.cropgenetics.content.CropBlocks.CROP_STICKS.get()),sample);
             if (!SoilOverrideSavedData.get(source.getLevel()).put(pos,
                     source.getLevel().getBlockState(pos), sample)) {
                 reply(source, "Too many saved soil overrides in this dimension (limit 65536).");
                 return 0;
             }
             reply(source, "Saved soil override for " + pos.toShortString()
-                    + "; values are dimension-specific and survive restarts.");
+                    + "; humidity=" + sample.humidity().name().toLowerCase(Locale.ROOT)
+                    + "; basin limits apply; values are dimension-specific and survive restarts.");
             return 1;
         } catch (IllegalArgumentException ex) {
             reply(source, "Invalid soil category: " + ex.getMessage());

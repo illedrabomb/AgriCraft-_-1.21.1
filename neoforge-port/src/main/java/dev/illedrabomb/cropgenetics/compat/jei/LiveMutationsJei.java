@@ -143,6 +143,18 @@ public final class LiveMutationsJei {
         return List.copyOf(lines);
     }
 
+    private static List<dev.illedrabomb.cropgenetics.content.PlantConditionRows.Row> tableRows(Info recipe) {
+        var current=ClientPlantConditions.current();
+        if(recipe.key()==null || current.isEmpty() || !current.get().mutations().contains(recipe.key().mutation())
+                || !recipe.key().equals(key(current.get(),recipe.key().mutation())))
+            return description(recipe).stream().map(t->dev.illedrabomb.cropgenetics.content.PlantConditionRows.row(
+                    "status",Component.literal(t.getString()))).toList();
+        var rows=new ArrayList<dev.illedrabomb.cropgenetics.content.PlantConditionRows.Row>();
+        rows.add(dev.illedrabomb.cropgenetics.content.PlantConditionRows.row("setup",Component.translatable("conditions.cropgenetics.cross_sticks")));
+        rows.addAll(dev.illedrabomb.cropgenetics.content.PlantConditionRows.breeding(current.get(),recipe.key().mutation()));
+        return List.copyOf(rows);
+    }
+
     private record Category(IDrawable icon) implements IRecipeCategory<Info> {
         @Override public RecipeType<Info> getRecipeType() { return TYPE; }
         @Override public Component getTitle() {
@@ -161,14 +173,16 @@ public final class LiveMutationsJei {
             recipe.child().forEach(child::addTypedIngredient);
         }
         @Override public void createRecipeExtras(IRecipeExtrasBuilder builder, Info recipe, IFocusGroup focuses) {
-            builder.addScrollBoxWidget(170, 123, 0, 27).setContents(description(recipe));
+            if(recipe.key()!=null)builder.addRecipeArrow(90,3);
+            var widget=new ConditionsTableWidget(0,27,170,123,()->tableRows(recipe));
+            builder.addWidget(widget);builder.addGuiEventListener(widget);
         }
         @Override public void draw(Info recipe, mezz.jei.api.gui.ingredient.IRecipeSlotsView slots,
                                    net.minecraft.client.gui.GuiGraphics graphics, double mouseX, double mouseY) {
             if (recipe.key() == null) return;
             var font = net.minecraft.client.Minecraft.getInstance().font;
             graphics.drawString(font, "+", 36, 7, 0x404040, false);
-            graphics.drawString(font, "→", 96, 7, 0x404040, false);
+
         }
     }
 }

@@ -1,0 +1,42 @@
+{
+  "baseCommit": "c71b06e1fd9756d9734e399a4fcb3aee8ca3593a",
+  "date": "2026-12-07",
+  "coreTests": {
+    "tests": 281,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pamTests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gameplayTest": "NOT_PERFORMED",
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\v117-fixes-0.2.25-alpha-2026-12-07\\cropgenetics-0.2.25-alpha.jar",
+      "modId": "cropgenetics",
+      "version": "0.2.25-alpha",
+      "sha256": "947b7993bb279cc4a1383035410e41f76698e04d12ee9eeaf396f7bd9a04f922"
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\v117-fixes-0.2.25-alpha-2026-12-07\\cropgenetics_pam-0.2.25-alpha.jar",
+      "modId": "cropgenetics_pam",
+      "version": "0.2.25-alpha",
+      "sha256": "2ef909b085e0f65723e7b760786f3b4f99833c7bd931841b2f7a3e2bb4a273f8"
+    }
+  ],
+  "suite": {
+    "file": "docs/test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-07-v1.18.json",
+    "tests": 6,
+    "validator": "mod-test-tracker/index.html validate",
+    "status": "VALID"
+  },
+  "previousUserResults": {
+    "suite": "v1.17",
+    "passed": 14,
+    "source": "docs/test-results/user-v1.17-2026-12-07/results.json"
+  }
+}

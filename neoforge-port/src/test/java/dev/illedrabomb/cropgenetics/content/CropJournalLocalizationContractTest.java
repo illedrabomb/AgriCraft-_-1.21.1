@@ -40,7 +40,7 @@ class CropJournalLocalizationContractTest {
     void everyDynamicJournalGuideLineExistsInBothLanguages() throws Exception {
         for (String locale : Set.of("en_us", "de_de")) {
             JsonObject entries = language(locale);
-            for (int page = 0; page < 4; page++) {
+            for (int page = 0; page < 5; page++) {
                 for (int line = 0; line < 6; line++) {
                     assertNonEmpty(entries, "screen.cropgenetics.guide_" + page + "_" + line);
                 }

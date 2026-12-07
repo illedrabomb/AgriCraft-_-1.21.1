@@ -31,7 +31,8 @@ public final class SoilTreatment {
         Optional<SoilChemistryAccess.Sample> effective = saved.sample(soilPos, soil)
                 .or(() -> CropGeneticsMod.soilProfiles().sample(soil));
         if (effective.isEmpty()) return false;
-        SoilChemistryAccess.Sample current = effective.get();
+        SoilChemistryAccess.Sample current = SoilMoistureRules.normalize(soil,
+                level.getBlockState(soilPos.above()).is(CropBlocks.CROP_STICKS.get()), effective.get());
         SoilChemistryAccess.Sample updated;
         if (treatment == Treatment.WATER) {
             SoilChemistryRule.Humidity[] levels = SoilChemistryRule.Humidity.values();
@@ -44,6 +45,9 @@ public final class SoilTreatment {
             if (next == current.nutrients().ordinal()) return false;
             updated = new SoilChemistryAccess.Sample(current.humidity(), current.acidity(), levels[next]);
         }
+        updated = SoilMoistureRules.normalize(soil,
+                level.getBlockState(soilPos.above()).is(CropBlocks.CROP_STICKS.get()), updated);
+        if (updated.equals(current)) return false;
         return saved.put(soilPos, soil, updated);
     }
 }

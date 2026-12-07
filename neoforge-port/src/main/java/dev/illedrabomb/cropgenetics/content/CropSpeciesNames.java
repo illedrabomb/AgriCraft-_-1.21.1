@@ -30,8 +30,8 @@ public final class CropSpeciesNames {
             case "minecraft:poppy_plant" -> "block.minecraft.poppy";
             case "minecraft:dandelion_plant" -> "block.minecraft.dandelion";
             case "minecraft:cactus_plant" -> "block.minecraft.cactus";
-            case "minecraft:sugar_cane_plant" -> "item.minecraft.sugar_cane";
-            case "minecraft:bamboo_plant" -> "item.minecraft.bamboo";
+            case "minecraft:sugar_cane_plant" -> "block.minecraft.sugar_cane";
+            case "minecraft:bamboo_plant" -> "block.minecraft.bamboo";
             case "minecraft:sweet_berry_plant" -> "item.minecraft.sweet_berries";
             case "minecraft:brown_mushroom_plant" -> "block.minecraft.brown_mushroom";
             case "minecraft:red_mushroom_plant" -> "block.minecraft.red_mushroom";

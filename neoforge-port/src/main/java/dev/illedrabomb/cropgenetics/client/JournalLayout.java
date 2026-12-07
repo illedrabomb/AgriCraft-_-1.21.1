@@ -1,16 +1,18 @@
 package dev.illedrabomb.cropgenetics.client;
 
-/** Geometry shared by journal drawing, buttons and hit testing. GUI coordinates. */
-record JournalLayout(int left, int top, int width, int height, boolean spread) {
-    static JournalLayout fit(int screenWidth, int screenHeight) {
-        boolean spread = screenWidth >= 380;
-        int width = Math.min(spread ? 420 : 304, screenWidth - 16);
-        int height = Math.min(226, screenHeight - 14);
-        return new JournalLayout((screenWidth - width) / 2, (screenHeight - height) / 2,
-                width, height, spread);
+/** GUI-scaled coordinates shared by drawing, controls and hit testing. */
+record JournalLayout(int left,int top,int width,int height,boolean spread) {
+    static JournalLayout fit(int screenWidth,int screenHeight) {
+        int w=Math.max(1,Math.min(760,screenWidth-16)),h=Math.max(1,Math.min(540,screenHeight-14));
+        return new JournalLayout((screenWidth-w)/2,(screenHeight-h)/2,w,h,w>=380);
     }
-    int pageWidth() { return spread ? (width - 36) / 2 : width - 28; }
-    int firstX() { return left + 14; }
-    int secondX() { return spread ? left + width / 2 + 8 : firstX(); }
-    int navigationY() { return top + height - 26; }
+    int pageWidth(){return spread?(width-42)/2:width-28;}
+    int firstX(){return left+14;}
+    int secondX(){return spread?left+width/2+7:firstX();}
+    int contentTop(){return top+66;}
+    int contentHeight(){return Math.max(1,height-102);}
+    int listRows(){return Math.max(1,contentHeight()/22);}
+    int recipeColumns(){return width>=300?2:1;}
+    int recipeRows(){return Math.max(1,contentHeight()/52);}
+    int navigationY(){return top+height-26;}
 }

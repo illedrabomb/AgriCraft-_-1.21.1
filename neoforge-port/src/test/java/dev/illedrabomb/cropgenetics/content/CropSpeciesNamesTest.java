@@ -34,4 +34,10 @@ class CropSpeciesNamesTest {
                 species.equals("testaddon:bad_plant") ? "INVALID ITEM ID" : null);
         assertNull(CropSpeciesNames.preferredProduceItem("testaddon:bad_plant"));
     }
+    @Test void caneAndBambooUseRealVanillaBlockTranslationKeys(){
+        assertEquals("block.minecraft.sugar_cane",((net.minecraft.network.chat.contents.TranslatableContents)
+                CropSpeciesNames.label("minecraft:sugar_cane_plant").getContents()).getKey());
+        assertEquals("block.minecraft.bamboo",((net.minecraft.network.chat.contents.TranslatableContents)
+                CropSpeciesNames.label("minecraft:bamboo_plant").getContents()).getKey());
+    }
 }

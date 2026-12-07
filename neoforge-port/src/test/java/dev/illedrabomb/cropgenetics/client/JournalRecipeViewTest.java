@@ -85,4 +85,12 @@ class JournalRecipeViewTest {
         assertEquals(List.of(new JournalRecipeView.OffspringRecipe(A,B,bean)),JournalRecipeView.forParent(A,List.of(A,bean),view));
         assertTrue(JournalRecipeView.forParent(agave,List.of(agave),view).isEmpty(),"No recipes fabricated for auto crops");
     }
+    @Test void generalPageCountsUnknownCombinationsEvenInANewBookWithoutLeakingAnyIds(){
+        var view=rules(List.of(new MutationDefinition(C,A,B,.75),new MutationDefinition(C,B,A,.5)));
+        assertEquals(List.of(new JournalRecipeView.OffspringRecipe(null,null,null)),JournalRecipeView.forOverview(List.of(),view));
+        assertEquals(List.of(new JournalRecipeView.OffspringRecipe(A,null,null)),JournalRecipeView.forOverview(List.of(A),view));
+        assertEquals(List.of(new JournalRecipeView.OffspringRecipe(B,A,C)),JournalRecipeView.forOverview(List.of(C),view));
+        assertTrue(JournalRecipeView.forOverview(List.of(A),null).isEmpty());
+        assertTrue(JournalRecipeView.forOverview(List.of(A),rules(List.of())).isEmpty());
+    }
 }

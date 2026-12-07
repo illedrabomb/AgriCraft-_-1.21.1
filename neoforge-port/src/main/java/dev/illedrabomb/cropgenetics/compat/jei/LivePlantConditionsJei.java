@@ -125,6 +125,13 @@ public final class LivePlantConditionsJei {
 
     private record Info(String plantId, String seedSignature,
                         List<ITypedIngredient<?>> ingredients) {
+        public List<dev.illedrabomb.cropgenetics.content.PlantConditionRows.Row> tableRows() {
+            var entry=ClientPlantConditions.current().stream().flatMap(v->v.plants().stream())
+                    .filter(p->seedSignature.equals(signature(p))).findFirst();
+            if(entry.isPresent())return dev.illedrabomb.cropgenetics.content.PlantConditionRows.plant(entry.get());
+            return description().stream().map(t->dev.illedrabomb.cropgenetics.content.PlantConditionRows.row(
+                    "status",Component.literal(t.getString()))).toList();
+        }
         public List<FormattedText> description() {
             if (plantId.isEmpty())
                 return cacheLimitReached
@@ -178,7 +185,8 @@ public final class LivePlantConditionsJei {
 
         @Override
         public void createRecipeExtras(IRecipeExtrasBuilder builder, Info recipe, IFocusGroup focuses) {
-            builder.addScrollBoxWidget(170, 103, 0, 22).setContents(recipe.description());
+            var widget=new ConditionsTableWidget(0,22,170,103,recipe::tableRows);
+            builder.addWidget(widget);builder.addGuiEventListener(widget);
         }
     }
 }

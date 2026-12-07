@@ -31,6 +31,20 @@ final class JournalRecipeView {
                 .toList();
     }
 
+    /** General page includes every combination, even before any discoveries. */
+    static List<OffspringRecipe> forOverview(List<String> discovered, PlantConditionsView rules) {
+        if(rules==null)return List.of();
+        Set<String> known=Set.copyOf(discovered);
+        return rules.mutations().stream().map(m->new SeedJournalItem.MutationHint(
+                m.parentA().compareTo(m.parentB())<=0?m.parentA():m.parentB(),
+                m.parentA().compareTo(m.parentB())<=0?m.parentB():m.parentA(),m.childPlantId()))
+                .distinct().map(m->known.contains(m.child())?new OffspringRecipe(m.parentA(),m.parentB(),m.child())
+                        :new OffspringRecipe(known.contains(m.parentA())?m.parentA():known.contains(m.parentB())?m.parentB():null,null,null))
+                .sorted(java.util.Comparator.comparing((OffspringRecipe r)->r.child()==null?"\uffff":r.child())
+                        .thenComparing(r->r.parent()==null?"\uffff":r.parent()))
+                .toList();
+    }
+
     static List<SeedJournalItem.MutationHint> forBook(List<String> discovered, PlantConditionsView rules) {
         if (rules == null) return List.of(); // Never display stale recipes from another world.
         Set<String> known = Set.copyOf(discovered);

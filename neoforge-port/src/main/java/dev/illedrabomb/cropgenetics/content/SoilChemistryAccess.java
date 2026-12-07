@@ -46,7 +46,8 @@ public final class SoilChemistryAccess {
         Provider active = provider;
         if (active == null) return Optional.empty();
         Optional<Sample> result = active.sample(level, soilPos);
-        return result == null ? Optional.empty() : result;
+        return result == null ? Optional.empty() : result.map(value -> SoilMoistureRules.normalize(
+                level.getBlockState(soilPos), level.getBlockState(soilPos.above()).is(CropBlocks.CROP_STICKS.get()), value));
     }
 
     public static boolean matches(ServerLevel level, BlockPos soilPos,

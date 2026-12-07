@@ -16,7 +16,7 @@ public final class SoilProbeText {
         return List.of(line("humidity",value.humidity().name()), line("acidity",value.acidity().name()),
                 line("nutrients",value.nutrients().name()));
     }
-    private static Component value(String dimension, String category) {
+    public static Component value(String dimension, String category) {
         String normalized = switch (dimension) {
             case "humidity" -> SoilChemistryRule.parse(SoilChemistryRule.Humidity.class, category).name();
             case "acidity" -> SoilChemistryRule.parse(SoilChemistryRule.Acidity.class, category).name();

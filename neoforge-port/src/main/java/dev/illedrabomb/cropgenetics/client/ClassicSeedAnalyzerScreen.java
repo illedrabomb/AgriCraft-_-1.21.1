@@ -26,6 +26,7 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
     private static final int PANEL_WIDTH = 186;
     private final boolean withChest;
     private Button readBook;
+    private AnalyzerLayout analyzerLayout;
     private SeedJournalScreen journal;
     private boolean journalPointerEvent;
     private boolean swallowJournalRelease;
@@ -41,7 +42,10 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
 
     @Override
     protected void init() {
-        super.init();
+        analyzerLayout=AnalyzerLayout.fit(width,height,withChest);
+        int realWidth=width,realHeight=height;
+        width=analyzerLayout.virtualWidth();height=analyzerLayout.virtualHeight();
+        try { super.init(); } finally { width=realWidth;height=realHeight; }
         readBook = addRenderableWidget(Button.builder(
                 Component.translatable("screen.cropgenetics.analyzer.read_book"), b -> openJournal())
                 .bounds(leftPos + 49, topPos + 70, 35, 18)
@@ -59,6 +63,7 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
         if (!canReadJournal()) return;
         // Keep this exact container screen selected. Replacing it would call
         // AbstractContainerScreen.removed() and disturb the owning menu.
+        hoveredSlot = null;
         journal = SeedJournalScreen.embedded(menu.slots.get(1).getItem(), this::closeJournal);
         journal.init(minecraft, width, height);
     }
@@ -67,6 +72,7 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
         // A return-button press must not release into a hidden inventory slot.
         swallowJournalRelease |= journalPointerEvent;
         journal = null;
+        hoveredSlot = null;
         setDragging(false);
         setFocused(null);
     }
@@ -94,23 +100,23 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {
-        if (journal == null) return super.mouseClicked(x, y, button);
+        if (journal == null) return super.mouseClicked(analyzerLayout.pointer(x), analyzerLayout.pointer(y), button);
         journalPointerEvent = true;
         try { return journal.mouseClicked(x, y, button); }
         finally { journalPointerEvent = false; }
     }
     @Override public boolean mouseReleased(double x, double y, int button) {
         if (swallowJournalRelease) { swallowJournalRelease = false; return true; }
-        return journal != null ? journal.mouseReleased(x, y, button) : super.mouseReleased(x, y, button);
+        return journal != null ? journal.mouseReleased(x, y, button) : super.mouseReleased(analyzerLayout.pointer(x), analyzerLayout.pointer(y), button);
     }
     @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        return journal != null ? journal.mouseDragged(x, y, button, dx, dy) : super.mouseDragged(x, y, button, dx, dy);
+        return journal != null ? journal.mouseDragged(x, y, button, dx, dy) : super.mouseDragged(analyzerLayout.pointer(x), analyzerLayout.pointer(y), button, analyzerLayout.pointer(dx), analyzerLayout.pointer(dy));
     }
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
-        return journal != null ? journal.mouseScrolled(x, y, dx, dy) : super.mouseScrolled(x, y, dx, dy);
+        return journal != null ? journal.mouseScrolled(x, y, dx, dy) : super.mouseScrolled(analyzerLayout.pointer(x), analyzerLayout.pointer(y), dx, dy);
     }
     @Override public void mouseMoved(double x, double y) {
-        if (journal != null) journal.mouseMoved(x, y); else super.mouseMoved(x, y);
+        if (journal != null) journal.mouseMoved(x, y); else super.mouseMoved(analyzerLayout.pointer(x), analyzerLayout.pointer(y));
     }
     @Override public boolean keyPressed(int key, int scan, int mods) {
         return journal != null ? journal.keyPressed(key, scan, mods) : super.keyPressed(key, scan, mods);
@@ -122,16 +128,16 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
         return journal != null ? journal.charTyped(character, mods) : super.charTyped(character, mods);
     }
     @Override public int getGuiLeft() {
-        return journal != null ? JournalLayout.fit(width, height).left() : super.getGuiLeft();
+        return journal != null ? JournalLayout.fit(width, height).left() : analyzerLayout == null ? super.getGuiLeft() : analyzerLayout.screen(leftPos);
     }
     @Override public int getGuiTop() {
-        return journal != null ? JournalLayout.fit(width, height).top() : super.getGuiTop();
+        return journal != null ? JournalLayout.fit(width, height).top() : analyzerLayout == null ? super.getGuiTop() : analyzerLayout.screen(topPos);
     }
     @Override public int getXSize() {
-        return journal != null ? JournalLayout.fit(width, height).width() : super.getXSize();
+        return journal != null ? JournalLayout.fit(width, height).width() : analyzerLayout == null ? super.getXSize() : analyzerLayout.screen(imageWidth);
     }
     @Override public int getYSize() {
-        return journal != null ? JournalLayout.fit(width, height).height() : super.getYSize();
+        return journal != null ? JournalLayout.fit(width, height).height() : analyzerLayout == null ? super.getYSize() : analyzerLayout.screen(imageHeight);
     }
     @Override public net.minecraft.world.inventory.Slot getSlotUnderMouse() {
         return journal != null ? null : super.getSlotUnderMouse();
@@ -144,8 +150,15 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
             return;
         }
         // AbstractContainerScreen renders its own background exactly once.
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
+        int realWidth=width,realHeight=height;
+        width=analyzerLayout.virtualWidth();height=analyzerLayout.virtualHeight();
+        graphics.pose().pushPose();graphics.pose().scale(analyzerLayout.scale(),analyzerLayout.scale(),1);
+        try {
+            int x=(int)analyzerLayout.pointer(mouseX),y=(int)analyzerLayout.pointer(mouseY);
+            super.render(graphics,x,y,partialTick);
+        } finally { graphics.pose().popPose();width=realWidth;height=realHeight; }
+        // Tooltip positioners use window GUI coordinates, not analyzer coordinates.
+        renderTooltip(graphics,mouseX,mouseY);
     }
 
     @Override
@@ -188,8 +201,9 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
 
         // Genome is synchronized only to the menu viewer, not block watchers.
         String species = CropSpeciesNames.label(genome.plantId()).getString();
-        graphics.drawString(font, font.plainSubstrByWidth(species, 88),
-                87, 16, 0x4b3829, false);
+        float nameScale=Math.min(1F,88F/Math.max(1,font.width(species)));
+        graphics.pose().pushPose();graphics.pose().translate(87,16,0);graphics.pose().scale(nameScale,nameScale,1);
+        graphics.drawString(font,species,0,0,0x4b3829,false);graphics.pose().popPose();
         graphics.blit(TEXTURE, 88, 26, 186, 0, 19, 73, 256, 256);
         graphics.drawString(font, Component.translatable("screen.cropgenetics.analyzer.growth_short", genome.growth()),
                 110, 31, 0x3e5636, false);
