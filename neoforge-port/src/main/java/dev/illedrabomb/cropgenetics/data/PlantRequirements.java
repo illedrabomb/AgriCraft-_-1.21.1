@@ -93,6 +93,6 @@ public record PlantRequirements(int minLight, int maxLight, Optional<String> soi
     }
 
     public static PlantRequirements defaultFarmland() {
-        return new PlantRequirements(9, 15, Optional.of("minecraft:farmland"), Optional.empty(), 0);
+        return new PlantRequirements(9, 15, Optional.empty(), Optional.of("cropgenetics:farmland_soils"), 0);
     }
 }

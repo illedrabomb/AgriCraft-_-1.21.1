@@ -24,7 +24,8 @@ public final class PlantConditionsText {
             lines.add(Component.translatable("jei.cropgenetics.conditions.soil_block", name, blockId));
         } else {
             lines.add(Component.translatable("jei.cropgenetics.conditions.soil_tag",
-                    "#" + rules.soilTag().orElse("?")));
+                    Component.translatableWithFallback("tag.block." + rules.soilTag().orElse("?").replace(':','.'),
+                            "#" + rules.soilTag().orElse("?"))));
         }
         lines.add(Component.translatable("jei.cropgenetics.conditions.light",
                 rules.minLight(), rules.maxLight()));

@@ -1,0 +1,37 @@
+{
+  "baseCommit": "8ef2f4e68143ea17786e9b296572259de0171f07",
+  "date": "2026-12-07",
+  "coreTests": {
+    "tests": 272,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pamTests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gameplayTest": "NOT_PERFORMED",
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\water-pads-0.2.24-alpha-2026-12-07\\cropgenetics-0.2.24-alpha.jar",
+      "modId": "cropgenetics",
+      "version": "0.2.24-alpha",
+      "sha256": "1bd224d12273f46f2efc7aef19a196c66bb1e68d4973236d705f405aea430250"
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\water-pads-0.2.24-alpha-2026-12-07\\cropgenetics_pam-0.2.24-alpha.jar",
+      "modId": "cropgenetics_pam",
+      "version": "0.2.24-alpha",
+      "sha256": "2ae9d32568fffacdd27983b944221fb8856a5db8498fbf694fb843cee9d78c2b"
+    }
+  ],
+  "suite": {
+    "file": "docs/test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-07-v1.17.json",
+    "tests": 17,
+    "validator": "mod-test-tracker/index.html validate",
+    "status": "VALID"
+  }
+}

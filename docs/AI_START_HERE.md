@@ -1,5 +1,16 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Wasserbeete 0.2.24-alpha (07.12.2026):** Schleichen + Schaufel auf freien Acker,
+Wassereimer füllen, leerer Eimer entleeren (auch durch Sticks). Profile damp/watery;
+Säure/Nährstoffe bleiben beim Wasserwechsel erhalten. Bodenfamilien-Tag erweitert
+Standardacker um beide Beete; strikte eigene soil_block-Regeln bleiben strikt.
+272/272 Core, 20/20 Pam und beide Builds grün. Keine neue Client-Spielabnahme.
+[Bedienung/Review](WATER_PADS_0224_2026-12-07.md) ·
+[TestGUI v1.17](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-07-v1.17.json).
+Installation/Serverstart separat im Tester-Deploymentprotokoll prüfen.
+Frühere Angaben unten zu fehlenden Wasserbeeten gelten für die alten Versionen.
+
+
 **Bodenprüfer + Saatgrafiken 0.2.23-alpha (07.12.2026):** Lesendes herstellbares
 Item zeigt Ist-/Sollwerte; genetische Add-on-Saat verwendet das normale
 Saatmodell. Vanilla- und Beetbilder unverändert. Reis benötigt watery;

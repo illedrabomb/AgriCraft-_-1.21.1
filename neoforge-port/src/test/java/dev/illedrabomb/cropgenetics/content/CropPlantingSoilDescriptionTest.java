@@ -11,8 +11,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class CropPlantingSoilDescriptionTest {
     @Test
     void exactSoilRuleNamesRequiredBlock() {
-        PlantRequirements farmland = PlantRequirements.defaultFarmland();
+        PlantRequirements farmland = new PlantRequirements(9,15,Optional.of("minecraft:farmland"),Optional.empty(),0);
         assertEquals("minecraft:farmland", CropPlantingFeedback.requiredSoil(farmland));
+    }
+
+    @Test void defaultFarmlandExplicitlyIncludesTheWaterPadFamily() {
+        assertEquals("#cropgenetics:farmland_soils",CropPlantingFeedback.requiredSoil(PlantRequirements.defaultFarmland()));
     }
 
     @Test

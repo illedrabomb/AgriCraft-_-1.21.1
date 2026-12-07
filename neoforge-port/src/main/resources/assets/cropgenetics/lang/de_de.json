@@ -176,5 +176,10 @@
   "soil.cropgenetics.value.nutrients.low": "Gering",
   "soil.cropgenetics.value.nutrients.medium": "Mittel",
   "soil.cropgenetics.value.nutrients.high": "Hoch",
-  "soil.cropgenetics.value.nutrients.very_high": "Sehr hoch"
+  "soil.cropgenetics.value.nutrients.very_high": "Sehr hoch",
+  "block.cropgenetics.water_pad": "Leeres Wasserbeet",
+  "block.cropgenetics.filled_water_pad": "Gefülltes Wasserbeet",
+  "tag.block.cropgenetics.farmland_soils": "Ackerboden und Wasserbeete",
+  "message.cropgenetics.water_pad.no_profile": "Bodenprofil fehlt oder Bodenspeicher ist voll. Keine Änderung.",
+  "message.cropgenetics.water_pad.occupied": "Diese Pflanze erlaubt den Zielboden nicht. Erst die Pflanze entfernen."
 }

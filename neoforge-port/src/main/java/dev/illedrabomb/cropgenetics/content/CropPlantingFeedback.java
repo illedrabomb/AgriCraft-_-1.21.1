@@ -30,7 +30,9 @@ final class CropPlantingFeedback {
             if (plant != null) {
                 player.displayClientMessage(Component.translatable(
                         "message.cropgenetics.planting.soil",
-                        requiredSoil(plant.requirements())), true);
+                        plant.requirements().soilTag().<Component>map(tag -> Component.translatableWithFallback(
+                                "tag.block." + tag.replace(':','.'), "#" + tag))
+                                .orElseGet(() -> Component.literal(requiredSoil(plant.requirements())))), true);
                 return;
             }
         }

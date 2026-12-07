@@ -44,6 +44,6 @@
     "min_light": 9,
     "max_light": 15,
     "light_tolerance": 2,
-    "soil_block": "minecraft:farmland"
+    "soil_tag": "cropgenetics:farmland_soils"
   }
 }

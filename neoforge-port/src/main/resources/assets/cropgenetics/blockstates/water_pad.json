@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "cropgenetics:block/water_pad"
+    }
+  }
+}

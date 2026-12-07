@@ -62,6 +62,7 @@ public final class CropGeneticsMod {
         NeoForge.EVENT_BUS.addListener(SoilOverrideInvalidation::onPlace);
         NeoForge.EVENT_BUS.addListener(SoilOverrideInvalidation::onMultiPlace);
         NeoForge.EVENT_BUS.addListener(SoilOverrideInvalidation::onLevelTickPost);
+        NeoForge.EVENT_BUS.addListener(dev.illedrabomb.cropgenetics.content.WaterPadTools::modify);
     }
 
     private void registerCommands(RegisterCommandsEvent event) {

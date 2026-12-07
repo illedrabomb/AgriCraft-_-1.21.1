@@ -229,7 +229,7 @@ public final class RegisteredSeedCropDiscovery {
                     List.of(new PlantDefinition.HarvestProduct(
                             produceId, 1, policy.harvestMaximum(), 0.9D)),
                     new PlantRequirements(policy.minLight(), 15,
-                            Optional.of("minecraft:farmland"), Optional.empty(), 0),
+                            Optional.empty(), Optional.of("cropgenetics:farmland_soils"), 0),
                     HarvestMode.STANDARD, 0.0D);
 
             List<String> errors = PlantRegistryValidator.errors(plant);

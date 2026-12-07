@@ -48,9 +48,13 @@ public final class SoilOverrideSavedData extends SavedData {
     }
 
     /** Only explicit server-side calls can mutate soil chemistry. */
+    public boolean canStore(BlockPos soilPos) {
+        return values.containsKey(soilPos.asLong()) || values.size() < MAX_ENTRIES;
+    }
+
     public boolean put(BlockPos soilPos, BlockState currentSoil,
                        SoilChemistryAccess.Sample sample) {
-        if (!values.containsKey(soilPos.asLong()) && values.size() >= MAX_ENTRIES)
+        if (!canStore(soilPos))
             return false;
         Entry replacement = new Entry(
                 BuiltInRegistries.BLOCK.getKey(currentSoil.getBlock()).toString(), sample);

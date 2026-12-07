@@ -25,6 +25,11 @@ public final class CropBlocks {
                     BlockBehaviour.Properties.of().noCollission().strength(0.5F)
                             .sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK));
 
+    public static final DeferredBlock<WaterPadBlock> WATER_PAD = BLOCKS.registerBlock("water_pad",
+            p -> new WaterPadBlock(p,false), BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRAVEL).noOcclusion());
+    public static final DeferredBlock<WaterPadBlock> FILLED_WATER_PAD = BLOCKS.registerBlock("filled_water_pad",
+            p -> new WaterPadBlock(p,true), BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRAVEL).noOcclusion());
+
     public static final DeferredBlock<SeedAnalyzerBlock> SEED_ANALYZER =
             BLOCKS.registerBlock("seed_analyzer", SeedAnalyzerBlock::new,
                     BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion());

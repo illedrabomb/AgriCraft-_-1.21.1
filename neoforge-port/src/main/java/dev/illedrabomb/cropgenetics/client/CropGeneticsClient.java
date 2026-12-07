@@ -79,6 +79,9 @@ public final class CropGeneticsClient {
 
     @SubscribeEvent
     public static void registerCropColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tintIndex) -> tintIndex < 0 ? -1
+                : level == null || pos == null ? 0x3F76E4
+                : net.minecraft.client.renderer.BiomeColors.getAverageWaterColor(level,pos), CropBlocks.FILLED_WATER_PAD.get());
         // Our attached-stem models inherit Vanilla tintindex=0 but do not
         // inherit Vanilla's BlockColors registration automatically.
         event.register((state, level, pos, tintIndex) -> {

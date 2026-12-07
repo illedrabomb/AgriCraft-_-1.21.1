@@ -29,6 +29,7 @@ public final class CropCreativeTabs {
                         output.accept(CropItems.SEED_CHEST.get());
                         output.accept(CropItems.SEED_JOURNAL.get());
                         output.accept(CropItems.SOIL_PROBE.get());
+                        output.accept(CropItems.WATER_PAD.get());
                         SeedBrowserCatalog.seeds().forEach(output::accept);
                     }).build());
 

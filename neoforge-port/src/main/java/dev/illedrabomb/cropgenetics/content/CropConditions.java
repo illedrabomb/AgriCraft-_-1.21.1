@@ -31,6 +31,10 @@ public final class CropConditions {
         // just to inspect the soil during an ordinary random tick.
         if (!isLoadedForSiteCheck(level, pos.below())) return false;
         BlockState soil = level.getBlockState(pos.below());
+        return matchesDeclaredSoil(soil, requirements);
+    }
+
+    public static boolean matchesDeclaredSoil(BlockState soil, PlantRequirements requirements) {
         if (requirements.soilBlock().isPresent()) {
             ResourceLocation id = ResourceLocation.tryParse(requirements.soilBlock().get());
             return id != null && BuiltInRegistries.BLOCK.getOptional(id)

@@ -30,6 +30,8 @@ public final class CropItems {
     public static final DeferredItem<SoilProbeItem> SOIL_PROBE =
             ITEMS.registerItem("soil_probe", SoilProbeItem::new);
 
+    public static final DeferredItem<BlockItem> WATER_PAD = ITEMS.registerSimpleBlockItem("water_pad",CropBlocks.WATER_PAD);
+
     public static final DeferredItem<BlockItem> SEED_ANALYZER =
             ITEMS.registerSimpleBlockItem("seed_analyzer", CropBlocks.SEED_ANALYZER);
 

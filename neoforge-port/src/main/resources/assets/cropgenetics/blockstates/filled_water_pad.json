@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "cropgenetics:block/water_pad"
+      }
+    },
+    {
+      "apply": {
+        "model": "cropgenetics:block/water_pad_water"
+      }
+    }
+  ]
+}

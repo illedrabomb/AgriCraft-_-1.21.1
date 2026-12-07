@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.illedrabomb.cropgenetics.content.WaterPadRulesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-07T12:21:44.919Z" hostname="DESKTOP-WORKSTA" time="0.024">
+  <properties/>
+  <testcase name="oneBucketTransferHasOnlyOneValidDirectionForEachState()" classname="dev.illedrabomb.cropgenetics.content.WaterPadRulesTest" time="0.003"/>
+  <testcase name="soilFamilyListsBothPadsAndVanillaFarmlandAndPadLootIsOnlyDirt()" classname="dev.illedrabomb.cropgenetics.content.WaterPadRulesTest" time="0.002"/>
+  <testcase name="successfulTransferCommitsSoilBeforeExactlyOneBucketExchange()" classname="dev.illedrabomb.cropgenetics.content.WaterPadRulesTest" time="0.002"/>
+  <testcase name="fillingAndDrainingPreserveAcidityAndDepletedNutrients()" classname="dev.illedrabomb.cropgenetics.content.WaterPadRulesTest" time="0.0"/>
+  <testcase name="preservedSoilIsBoundToTheNewPadBlockType()" classname="dev.illedrabomb.cropgenetics.content.WaterPadRulesTest" time="0.008"/>
+  <testcase name="alreadyFullOrEmptyClickCannotChangeAnyHeldStack()" classname="dev.illedrabomb.cropgenetics.content.WaterPadRulesTest" time="0.001"/>
+  <testcase name="cancelledOrMismatchedWorldChangeNeverPersistsOrPaysABucket()" classname="dev.illedrabomb.cropgenetics.content.WaterPadRulesTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

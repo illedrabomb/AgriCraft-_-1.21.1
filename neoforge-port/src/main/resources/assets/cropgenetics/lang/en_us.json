@@ -176,5 +176,10 @@
   "soil.cropgenetics.value.nutrients.low": "Low",
   "soil.cropgenetics.value.nutrients.medium": "Medium",
   "soil.cropgenetics.value.nutrients.high": "High",
-  "soil.cropgenetics.value.nutrients.very_high": "Very high"
+  "soil.cropgenetics.value.nutrients.very_high": "Very high",
+  "block.cropgenetics.water_pad": "Empty Water Pad",
+  "block.cropgenetics.filled_water_pad": "Filled Water Pad",
+  "tag.block.cropgenetics.farmland_soils": "Farmland and water pads",
+  "message.cropgenetics.water_pad.no_profile": "Missing soil profile or soil storage full. Nothing changed.",
+  "message.cropgenetics.water_pad.occupied": "This plant does not allow the target soil. Remove the plant first."
 }
