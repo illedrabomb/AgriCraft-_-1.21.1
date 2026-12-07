@@ -1,0 +1,32 @@
+{
+  "baseCommit": "d8f920341a4ed66f5f01f6571464f7b80df545e6",
+  "date": "2026-12-07",
+  "coreTests": {
+    "tests": 259,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pamTests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gameplayTest": "NOT_PERFORMED",
+  "testGui": "v1.15: 14 unique cases, original validator OK",
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\seed-browser-0.2.22-alpha-2026-12-07\\cropgenetics-0.2.22-alpha.jar",
+      "modId": "cropgenetics",
+      "version": "0.2.22-alpha",
+      "sha256": "a0ff4be7e9463f69af1237d44a1b835f5266ea5c6b1b258812e65a83a253e391"
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\seed-browser-0.2.22-alpha-2026-12-07\\cropgenetics_pam-0.2.22-alpha.jar",
+      "modId": "cropgenetics_pam",
+      "version": "0.2.22-alpha",
+      "sha256": "d6110edffad86d6a3f91f87c794843a29bdb2c7c3c502b2a4bd65445b8b0f482"
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Pam-Saatliste 0.2.22-alpha (07.12.2026):** Kreativ/JEI übernehmen alle aktiven
+Server-Arten, einschließlich Reis; deutsche Reisnamen im Add-on ergänzt.
+259/259 Hauptmod-, 20/20 Pam-Tests und beide Builds grün. Keine neue Spielabnahme.
+[Fix und Grenzen](PAM_SEED_BROWSER_FIX_0222_2026-12-07.md) ·
+[Nachtests v1.15](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-07-v1.15.json).
+Die 0.2.21-Dateien wurden auf beiden Instanzen tatsächlich installiert; frühere
+„nicht installiert“-Zwischenstände unten historisch. Neuer Auslieferungsstand
+im Tester-Deploymentprotokoll prüfen.
+
 **Aktuell Hauptmod + Pam 0.2.21-alpha, nicht installiert:** Journal zeigt für
 entdeckte Eltern sofort die Kinderrezeptanzahl und Karten `Pflanze + ??? → ???`.
 Partner und Kind werden erst nach Entdeckung der Kindart sichtbar. Gemeinsame

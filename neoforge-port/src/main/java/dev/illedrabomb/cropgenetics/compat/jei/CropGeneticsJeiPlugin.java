@@ -51,12 +51,14 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
+        LiveSeedIngredientsJei.available(runtime);
         LivePlantConditionsJei.available(runtime);
         LiveMutationsJei.available(runtime);
     }
 
     @Override
     public void onRuntimeUnavailable() {
+        LiveSeedIngredientsJei.unavailable();
         LivePlantConditionsJei.unavailable();
         LiveMutationsJei.unavailable();
     }
@@ -185,9 +187,7 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
 
     @Override
     public void registerExtraIngredients(IExtraIngredientRegistration registration) {
-        List<ItemStack> seeds = SeedSpeciesCatalog.DEFAULT_SPECIES.stream()
-                .map(id -> CropItems.seedWithGenome(Genome.basic(id)))
-                .toList();
+        List<ItemStack> seeds = dev.illedrabomb.cropgenetics.content.SeedBrowserCatalog.seeds();
         registration.addExtraItemStacks(seeds);
     }
 }

@@ -115,6 +115,16 @@ class PamCatalogContractTest {
         assertEquals(139, registry.plants().size());
         assertEquals(71, registry.mutations().size());
         assertTrue(registry.ambiguousSeedItems().isEmpty());
+        var publicRules = PlantConditionsView.from(registry.snapshot());
+        var displayed = dev.illedrabomb.cropgenetics.content.SeedBrowserCatalog.seeds(publicRules);
+        assertEquals(139, displayed.size(), "Creative/JEI must include active addon species");
+        var rice = displayed.stream().filter(s -> s.get(CropComponents.GENOME.get()).plantId()
+                .equals("pamhc2crops:rice_plant")).findFirst().orElseThrow();
+        assertEquals("pamhc2crops:riceseeditem", rice.get(CropComponents.ORIGINAL_SEED.get()));
+        assertTrue(registry.mutations().values().stream().anyMatch(m ->
+                m.childPlantId().equals("pamhc2crops:rice_plant")
+                        && java.util.Set.of(m.parentA(), m.parentB()).equals(java.util.Set.of(
+                                "pamhc2crops:rye_plant", "minecraft:sugar_cane_plant"))));
     }
 
     @Test void everyGrowthFrameMatchesRealPamModelAndExistingTexture() throws Exception {

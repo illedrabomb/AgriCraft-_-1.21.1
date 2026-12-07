@@ -1,12 +1,12 @@
-# Pam's HarvestCraft 2 – Add-on 0.2.21-alpha
+# Pam's HarvestCraft 2 – Add-on 0.2.22-alpha
 
 Dieses Add-on verbindet **Pam's HarvestCraft 2 – Crops** mit Crop Genetics. Es ist eine eigene JAR im selben Git; die Hauptmod enthält keine Pam-Pflanzen. Bäume aus Pam Trees und zusätzliche Food-Core-Gerichte gehören nicht zu dieser Integration.
 
 ## Benötigte Dateien
 
 - Minecraft 1.21.1 / NeoForge.
-- `cropgenetics-0.2.21-alpha.jar` (Hauptmod).
-- `cropgenetics_pam-0.2.21-alpha.jar` (dieses Add-on).
+- `cropgenetics-0.2.22-alpha.jar` (Hauptmod).
+- `cropgenetics_pam-0.2.22-alpha.jar` (dieses Add-on).
 - Pam Crops; technisch geprüft mit `pamhc2crops-NEOFORGE-1.21.1-1.0.9.jar`.
 
 Im Singleplayer müssen diese Mods in der Clientinstanz liegen. Auf einem dedizierten Server werden Hauptmod, Pam Crops und Add-on auf beiden Seiten benötigt. Eine Installation/Spielprüfung dieses neuen Pakets ist noch nicht erfolgt. Keine laufende Instanz durch Dateiaustausch aktualisieren.
@@ -275,3 +275,11 @@ Erst wenn du die Kindart mit diesem Journal entdeckt hast, erscheinen das andere
 Beispiele im Standardkatalog: **Weizen 4 ohne Pam, 7 mit Pam; Bohne 3; Agave 0**. Gemischte Vanilla-/Pam-Rezepte zählen ebenfalls. Eine geladene Pflanze ohne Mutationsrezept bekommt kein erfundenes Rezept. Datapacks können die Zahlen verändern. Es gibt keinen getrennten Pam-Reiter und keine zweite Pam-Buchlogik.
 
 Das ist eine Änderung der Buchdarstellung; die öffentlichen Rezepte in JEI und die Zuchtberechnung bleiben unverändert. Ohne gültige aktuelle Serverregeln zeigt das Buch ausstehende Daten statt einer erfundenen Null.
+
+## Genetische Pam-Saat finden (ab 0.2.22)
+
+Kreativregister und JEI übernehmen nun alle tatsächlich aktiven Arten aus der aktuellen Serverliste. Im Standard mit Pam sind es 139. Reis erscheint als genetischer Reissamen; das Grunditem bleibt `cropgenetics:genetic_seed`, die Art ist `pamhc2crops:rice_plant`. Der normale Eingangssamen heißt `pamhc2crops:riceseeditem`. Einen gesonderten Itemnamen `cropgenetics:rice_seed` gibt es nicht.
+
+Pam Crops 1.0.9 enthält nur englische Namen. Das Add-on ergänzt jetzt die deutschen Reis-Bezeichnungen; in englischer Sprache nach **Rice** suchen. Andere Pam-Namen bleiben gemäß vorhandenen Übersetzungen.
+
+Das vorhandene Reis-Zuchtrezept ist **Pam-Roggen + Vanilla-Zuckerrohr → Pam-Reis**. Kein neues Rezept ergänzt. Reis benötigt weiterhin den passenden, sehr nassen Boden. Nach einer laufenden Datapack-Aktualisierung ein bereits offenes Kreativmenü gegebenenfalls schließen und erneut öffnen. Ohne gültige aktuelle Serverliste werden keine Pflanzenarten anhand bloß installierter Items geraten.

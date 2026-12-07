@@ -33,7 +33,10 @@ public final class ClientPlantConditions {
     }
 
     private static void refreshJeiIfPresent() {
+        dev.illedrabomb.cropgenetics.content.SeedBrowserCatalog.update(current);
+        SeedBrowserRefresh.creative();
         if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
+            dev.illedrabomb.cropgenetics.compat.jei.LiveSeedIngredientsJei.refresh();
             dev.illedrabomb.cropgenetics.compat.jei.LivePlantConditionsJei.refresh();
             dev.illedrabomb.cropgenetics.compat.jei.LiveMutationsJei.refresh();
         }

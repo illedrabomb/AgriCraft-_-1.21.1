@@ -1,5 +1,11 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Pam-Saatliste 0.2.22 (07.12.2026):** Kreativ-/JEI-Varianten aus aktiven
+Serverdaten statt nur 42 Vanilla-Arten. 259/259 Core, 20/20 Pam; Builds grün.
+Reisvariante und vorhandene Mutation im realen Katalog geprüft, kein Spiel-PASS.
+[Bericht](PAM_SEED_BROWSER_FIX_0222_2026-12-07.md) ·
+[v1.15](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-07-v1.15.json).
+
 **Journal 0.2.21-alpha:** Kinderrezeptzahl für bekannte Eltern sofort sichtbar,
 Partner/Kind bis zur Kindentdeckung verdeckt. Hauptmod 256/256, Pam 20/20 und
 beide Builds grün. Keine Spielabnahme. [Nachweis](JOURNAL_HIDDEN_RECIPES_0221_2026-12-06.md)
