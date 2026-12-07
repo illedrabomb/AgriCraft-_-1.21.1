@@ -1,0 +1,36 @@
+{
+  "sourceZip": "C:\\Users\\tinob\\Downloads\\test-results-2026-12-07.zip",
+  "sourceZipSha256": "153f1646529ed3e37e54e652b7666d7e13ca4a0e43392d251f29d107d8b3e8a7",
+  "exportedAt": "2026-12-07T18:11:36.685Z",
+  "sourceCommit": "95b8284415b43239e5fe1d8f7035b5326f37e5da",
+  "suiteId": "cropgenetics-gesamtpaket-0224-20261207-v1.17",
+  "suiteFingerprint": "crc32-cf50e70a",
+  "suiteMatchesRepository": true,
+  "resultOrigin": "USER_REPORTED_SINGLEPLAYER",
+  "counts": {
+    "pass": 14,
+    "open": 2,
+    "fail": 1
+  },
+  "screenshotCount": 15,
+  "automatedGameplayExecutedThisReview": false,
+  "files": {
+    "results.json": "a5203fe26ff605e35de79af8ebb9c8c1ff7bf02431dc8aeb7358c6ef681da394",
+    "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796666825862-qbhs8zu9se.png": "8583e2def1d8af0a670d610bffa7b2faa61fd31351fb903b1a24c8270b8adee2",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796665975002-uhny6m9mv9.png": "352acfe60c8ec9b170621bd1ffb246432924c2b49d55e3035db0691c7df6cac6",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796665985210-0xs7c69r66i.png": "6ce0d144cc5e0bd5bf46f4347c290631b376f54a44463ad534d767cca4e35f24",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796665994630-nm1smc90gvk.png": "4aa16dcade0128604fbd3642527aed14a018c6498818c88c5dd51e0fe05000a2",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666005584-advndxpe8e.png": "c61a7ab58529e161169ede5bd00663857fa9d9b68da3473fa63cee90a1fff640",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666014744-1cnnr0xrpn1.png": "eb7029dc8e7f780ccea5cbef5a834fdf564a4634b8897e9a1116d3808b26e943",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666023980-3rd0ablti2j.png": "d5fa44b692b5c81628a4eb4c623834613d323f807cd179ebf47feb9b2a6625b0",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666036235-6ggzan7oaxh.png": "be8edb5be76689ee3773b72e290eaf45cec04fd07e788afe9950760f3923ec04",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666046304-7qeijwwze1p.png": "dc24e7539cb9da025273f179d7f22d9a89ba5b7c483061f2981fc859f445e6e9",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666056319-gkzqi2lukwt.png": "1e383dcd00fe48b10c872dbd6fcf610a02ae766ac26922ce394c6e28875de14f",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666058077-9dhzasynp6v.png": "1e383dcd00fe48b10c872dbd6fcf610a02ae766ac26922ce394c6e28875de14f",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666069212-zt85pxca8z.png": "8ae4d26c919149b9a72ebff40f7d80773e5bab42508fd4e2c702294a3941f1c6",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666079162-w9u3z2wlxqm.png": "ec2074bb63aa5accc74accbdbb80c48635b718d2eb972d8b96f229ee7e0a90f4",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666088975-054qt9t0zv1t.png": "d6da54e87df20a792a61103526c24ad8acd49feca4a6ae71561d361f02ddd33c",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666096768-o92axxnqfdh.png": "d952238ac6f4391aa411fa99c599e6fcbf62ce700fbd1efe0e9e3afebffba631",
+    "suite.json": "3a4dbf4ecaefa07bff92c409ce8fb709126abbe781ac39522c629755995504c0"
+  }
+}

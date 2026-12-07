@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-gesamtpaket-0224-20261207-v1.17",
+  "suiteFingerprint": "crc32-cf50e70a",
+  "suiteTitle": "Crop Genetics 0.2.24-alpha – Wasserbeete, Reis und offene Nachtests",
+  "exportedAt": "2026-12-07T18:11:36.685Z",
+  "tester": "",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.24-alpha",
+    "pamAddon": "0.2.24-alpha",
+    "pamCrops": "1.0.9",
+    "mode": "Singleplayer-Testwelt"
+  },
+  "results": {
+    "GE-13": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "ANALYZER-BATCH": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "ANALYZER-BOOK": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "UI-JOURNAL-ILLUSTRATED": {
+      "status": "open",
+      "comment": "der Bereich \"Your Tools\" wird im ersten bereich immer angezeigt... das ist nicht ganz praktisch. Später der Punkt \"Plants breeding\" wird immer wieder wiederholt. Vielleicht eher eine scrolleiste für alle entdeckten spezies.\nBei den discovered mutations sind die Item Namen teilweise abgeschnitten (\"brown Mushrrom\").. Teilweise flacher name \"item.Minecra...\" und dann auch abegschnitten).\nDies mal ist auf der Linken seite der Punkt crossbreeding immer angezeigt. Es soll bei der ersten seite angezeigt werden. Außerdem soll hier auch der benötigte boden als item angezeigt werden. (erde sand, stein, trockener boden, dunkelheit feuchtigekeit) Grundsätzlich kann aber die schrift ein bisschen kleiner, sodass mehr als 2 rezepte pro seite angezeigt werden. Und wie gesagt es sollen auch die rezepte angezeigt werden zum crossbreeden, die du noch nicht weißt entweder als counter oder anstatt der icons und namen einfach fragezeichen.\n\naußerdem soll das ganze dynmische Gui sein, also entsprechend der GUI-Scale. Auch die vom Analyzer selber soll der bilschirm größe angpasst sein",
+      "screenshots": [
+        {
+          "id": "shot-1796665975002-uhny6m9mv9",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796665975002-uhny6m9mv9.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796665985210-0xs7c69r66i",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796665985210-0xs7c69r66i.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796665994630-nm1smc90gvk",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796665994630-nm1smc90gvk.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666005584-advndxpe8e",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666005584-advndxpe8e.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666014744-1cnnr0xrpn1",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666014744-1cnnr0xrpn1.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666023980-3rd0ablti2j",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666023980-3rd0ablti2j.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666036235-6ggzan7oaxh",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666036235-6ggzan7oaxh.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666046304-7qeijwwze1p",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666046304-7qeijwwze1p.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666056319-gkzqi2lukwt",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666056319-gkzqi2lukwt.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666058077-9dhzasynp6v",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666058077-9dhzasynp6v.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666069212-zt85pxca8z",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666069212-zt85pxca8z.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666079162-w9u3z2wlxqm",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666079162-w9u3z2wlxqm.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666088975-054qt9t0zv1t",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666088975-054qt9t0zv1t.png",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796666096768-o92axxnqfdh",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796666096768-o92axxnqfdh.png",
+          "caption": ""
+        }
+      ]
+    },
+    "VANILLA-CROSS-REGRESSION": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "PAM-LOAD": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "MOD-01": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "PAM-BATCH": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "PAM-VISUALS": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "PAM-HARVEST-SAVE": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "PAM-BREED": {
+      "status": "pass",
+      "comment": "es gibt jetzt drei potentielle linder durch karotte und kartoffel... \nAußerdem sind im JEI die notwendgen bedingung wie boden und bewässerung nicht eklärt. Die erklärung im JEI soll weniger text und mehr \"Tabelle\" sein",
+      "screenshots": []
+    },
+    "JOURNAL-HIDDEN-VANILLA": {
+      "status": "fail",
+      "comment": "nicht wird anagezeigt im Journal",
+      "screenshots": [
+        {
+          "id": "shot-1796666825862-qbhs8zu9se",
+          "file": "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796666825862-qbhs8zu9se.png",
+          "caption": ""
+        }
+      ]
+    },
+    "JOURNAL-HIDDEN-PAM": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "PAM-SEED-BROWSER": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "PAM-SEED-ITEM-MODEL": {
+      "status": "pass",
+      "comment": "kleiner Buchstaben zur kennzeichnung der Mod-Seed sind denke ich sinnvoll",
+      "screenshots": []
+    },
+    "SOIL-PROBE": {
+      "status": "pass",
+      "comment": "im journal fehlt die erklärung der werte und die erklärung des tools",
+      "screenshots": []
+    },
+    "WATER-PAD": {
+      "status": "open",
+      "comment": "das setzten des status watery ohen vorherige erde mit loch behandlung soll blockiert werden, wenn crop sticks draus sind. Für normale erde, soll der effekt zurückgesetzt werden,wenn cropsticks gesetzt werden. von watery weg hinzu normal",
+      "screenshots": []
+    }
+  }
+}

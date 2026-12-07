@@ -1,5 +1,15 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Nutzerexport v1.17 (07.12.2026): 14 pass, 1 fail, 2 open.**
+Suite und Fingerabdruck exakt geprüft, 15 Screenshots archiviert. Nutzerbeleg
+für Singleplayer 0.2.24; keine neue Agenten-Spielausführung. Die 14 bestandenen
+Fälle bleiben bestanden. Offen: Journal-Allgemeinansicht unbekannter Rezepte,
+Journal/Analyzer-Oberfläche und gewünschte Wasserbeet-Pflicht für watery.
+JEI-Tabelle, Bodenprüfer-Erklärung und Saatkennzeichnung als Kommentare erfasst.
+[Auswertung/Belege](USER_PLAYTEST_V117_2026-12-07.md). Noch keine Codekorrektur
+oder neue JAR; nächstes Paket gezielt auf diese Restpunkte beschränken.
+
+
 **Wasserbeete 0.2.24-alpha (07.12.2026):** Schleichen + Schaufel auf freien Acker,
 Wassereimer füllen, leerer Eimer entleeren (auch durch Sticks). Profile damp/watery;
 Säure/Nährstoffe bleiben beim Wasserwechsel erhalten. Bodenfamilien-Tag erweitert
