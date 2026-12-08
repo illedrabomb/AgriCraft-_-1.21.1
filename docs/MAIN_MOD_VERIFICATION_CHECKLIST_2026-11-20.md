@@ -4,7 +4,8 @@
 kompaktere Karten, sichtbare Bodenbedingungen und Bodenhilfe im Kandidaten
 0.2.27-alpha. 293/293 Hauptmod-/20/20 Pam-Tests und beide Builds grün.
 Minecraft-GUI-Nachtest [v1.20](test-tracker/CropGenetics-Journal-Nachtest-2026-12-08-v1.20.json)
-und neue JAR-Auslieferung offen; installiert bleibt 0.2.26-alpha.
+offen. Hauptmod/Pam-Add-on 0.2.27-alpha auf Client und Testserver installiert;
+dedizierter Server mit beiden Versionen gestartet.
 [Revision](JOURNAL_FINAL_REVISION_2026-12-08.md).
 
 **Journal-Kapitel und Buchspalten (08.12.2026):** Code und Übersetzungen
