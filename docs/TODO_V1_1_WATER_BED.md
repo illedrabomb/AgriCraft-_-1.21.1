@@ -8,6 +8,15 @@
 - [ ] Im Spiel prüfen: Boden direkt neben dem vollen Beet wird bewässert;
   Boden außerhalb des vereinbarten Bereichs nicht. Nach dem Entleeren endet die
   Bewässerungswirkung; vorhandene Wasserquellen wirken weiterhin unabhängig.
+- [ ] Pflanzen auf Wasserbeeten innerhalb der Vertiefung darstellen, statt sie
+  über dem Beet schweben zu lassen. Crop Sticks und die zugehörige Pflanze
+  bleiben spielerisch unverändert; dies ist eine Darstellungsänderung. Gefüllte
+  und leere Beete sowie unterschiedliche Pflanzenformen im Spiel prüfen.
+- [ ] Eine passende Darstellung für Erdbeeren und andere Pflanzen auf dem
+  leeren, feuchten Beet entwerfen. Mögliche Idee: die Vertiefung optisch mit
+  Stroh füllen. Material, Bedienung und eventuelle Auswirkungen sind noch nicht
+  festgelegt; vor der Umsetzung entscheiden. Ein Strohbeet darf nicht automatisch
+  als wassergefülltes, bewässerndes Beet gelten.
 
 Status: Nutzerwunsch für 1.1, noch nicht implementiert oder getestet. Das
 Wasserbeet in 1.0 bewässert benachbarten Acker nicht automatisch.
