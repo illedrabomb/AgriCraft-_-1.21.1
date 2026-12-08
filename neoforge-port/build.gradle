@@ -72,3 +72,8 @@ var metadata = tasks.register('generateModMetadata', ProcessResources) {
 }
 sourceSets.main.resources.srcDir metadata
 neoForge.ideSyncTask metadata
+
+tasks.named('jar', Jar) {
+    from(rootProject.file('LICENSE')) { into 'META-INF'; rename { 'LICENSE-AgriCraft.txt' } }
+    from(rootProject.file('CREDITS.md')) { into 'META-INF' }
+}

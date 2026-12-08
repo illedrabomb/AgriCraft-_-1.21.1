@@ -6,7 +6,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="AgriCraft contributors; NeoForge fork contributors"
-description='''AgriCraft-derived crop genetics for NeoForge 1.21.1. Early development.'''
+description='''Grow. Breed. Evolve. AgriGenesis brings crop genetics and selective breeding to Minecraft, based on AgriCraft.'''
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"

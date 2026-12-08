@@ -51,7 +51,7 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 def addonMetadata = tasks.register('generateModMetadata', ProcessResources) {
     def values = [
         mod_id: 'cropgenetics_pam',
-        mod_name: "Crop Genetics - Pam's HarvestCraft 2",
+        mod_name: "AgriGenesis - Pam's HarvestCraft 2",
         mod_version: project.version,
         core_version: rootProject.mod_version,
         mod_license: rootProject.mod_license,
@@ -66,3 +66,8 @@ def addonMetadata = tasks.register('generateModMetadata', ProcessResources) {
 }
 sourceSets.main.resources.srcDir addonMetadata
 neoForge.ideSyncTask addonMetadata
+
+tasks.named('jar', Jar) {
+    from(rootProject.file('LICENSE')) { into 'META-INF'; rename { 'LICENSE-AgriCraft.txt' } }
+    from(rootProject.file('CREDITS.md')) { into 'META-INF' }
+}

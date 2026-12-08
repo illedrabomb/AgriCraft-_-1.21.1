@@ -1,5 +1,13 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**AgriGenesis-Releasestand (08.12.2026):** Sichtbarer Modname AgriGenesis;
+technische IDs `cropgenetics` und `cropgenetics_pam` bleiben für Weltkompatibilität.
+Beide 1.0.0-JARs gebaut, MIT-Text mit InfinityRaider-Copyright und Credits im
+JAR geprüft. Hauptmod SHA-256 `18f20e772c1f39a76462ebe1397d04b79b65e3b718d528b49c8d0222c4628b7e`,
+Pam-Add-on `dc89899a66c65ee125032fddd21eabb64ebf01a5b9db9bef48114e89c4964bdd`.
+Nicht installiert oder veröffentlicht; vollständige Herkunftsprüfung aller Assets
+steht noch aus. JARs nicht unter gleicher Version mit anderem Inhalt austauschen.
+
 **1.0.0 vorbereitet (08.12.2026):** Hauptmod und Pam-Add-on gebaut; 293
 Hauptmod- und 20 Pam-Tests bestanden. Gegenüber den getesteten 0.2.27-alpha-JARs
 änderte sich ausschließlich `META-INF/neoforge.mods.toml`; der Pam-Test benötigt
