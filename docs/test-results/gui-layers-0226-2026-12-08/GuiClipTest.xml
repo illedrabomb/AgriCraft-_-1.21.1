@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.illedrabomb.cropgenetics.client.GuiClipTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T06:34:58.236Z" hostname="DESKTOP-WORKSTA" time="0.008">
+  <properties/>
+  <testcase name="jeiLocalTableClipFollowsParentTranslationAndScale()" classname="dev.illedrabomb.cropgenetics.client.GuiClipTest" time="0.005"/>
+  <testcase name="parentTransformsAreNotMutatedAndEmptyViewportsDoNotGainAPixel()" classname="dev.illedrabomb.cropgenetics.client.GuiClipTest" time="0.001"/>
+  <testcase name="journalWithIdentityPoseRetainsItsWindowClip()" classname="dev.illedrabomb.cropgenetics.client.GuiClipTest" time="0.0"/>
+  <testcase name="fractionalAndMirroredCoordinatesRoundOutwardWithoutAnInvertedRectangle()" classname="dev.illedrabomb.cropgenetics.client.GuiClipTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

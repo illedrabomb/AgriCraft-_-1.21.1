@@ -1,0 +1,38 @@
+{
+  "baseCommit": "dabcd90a2f8d39a13c94c4dce254fef8c893dacd",
+  "date": "2026-12-08",
+  "coreTests": {
+    "tests": 288,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pamTests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "visualGameplayTest": "NOT_PERFORMED",
+  "installation": "NOT_PERFORMED",
+  "artifacts": [
+    {
+      "file": "D:\\local-agent\\minecraft\\gui-layers-0.2.26-alpha-2026-12-08\\cropgenetics-0.2.26-alpha.jar",
+      "modId": "cropgenetics",
+      "version": "0.2.26-alpha",
+      "sha256": "1ff1ab373f6b1457e1a5b5c050f37d399d7168d21a302f6d8432bb6836acab68"
+    },
+    {
+      "file": "D:\\local-agent\\minecraft\\gui-layers-0.2.26-alpha-2026-12-08\\cropgenetics_pam-0.2.26-alpha.jar",
+      "modId": "cropgenetics_pam",
+      "version": "0.2.26-alpha",
+      "sha256": "40ce016d95f62efcc247e499e2464f24ef6c2fd4f050b3235219ec0717298304"
+    }
+  ],
+  "suite": {
+    "file": "docs/test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-08-v1.19.json",
+    "tests": 6,
+    "validator": "mod-test-tracker/index.html validate",
+    "status": "VALID"
+  }
+}

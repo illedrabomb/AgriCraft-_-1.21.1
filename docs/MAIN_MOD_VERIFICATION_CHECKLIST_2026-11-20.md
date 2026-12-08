@@ -1,5 +1,15 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**GUI-Ebenenprüfung, Kandidat 0.2.26-alpha (08.12.2026):** Zwei Fehler behoben:
+JEI-Scissor musste in Fensterkoordinaten transformiert werden; Journal-Tooltips
+wurden vor späteren Elementen gezeichnet und laufen jetzt nach allen Widgets.
+Analyzer-Nativfolge beibehalten, eingebettetes Buch eingeschlossen. 288/288
+Hauptmod-, 20/20 Pam-Tests und beide Builds grün. Keine neue visuelle Abnahme,
+**nicht installiert**; Client/Server nach Dateinachlesung weiterhin 0.2.25.
+[Audit/Belege](GUI_LAYER_AUDIT_0226_2026-12-08.md) ·
+[Nachtests v1.19](test-tracker/CropGenetics-Gesamtpaket-Nachtest-2026-12-08-v1.19.json).
+
+
 **Gebündelte Korrekturen 0.2.25-alpha (07.12.2026):** Journal mit Tabs, Scrollliste,
 allen verdeckten Rezeptkarten, lesbaren Namen und Bodenhilfe. Responsive Analyzer-
 Grafik/Pointer, gemeinsame Journal-/JEI-Bedingungstabellen, G-Marker für genetische

@@ -31,6 +31,7 @@ public final class SeedJournalScreen extends Screen {
     private int guidePage,listScroll,recipeScroll,detailScroll,guideScroll,guideMax;
     private boolean awaitingOverlayKey,draggingList;
     private Button previous,next,back,overlayKeyButton;
+    private final GuiTooltipQueue tooltips=new GuiTooltipQueue();
     private final List<Button> tabs=new ArrayList<>();
     private SeedJournalScreen(ItemStack book,Runnable close) {
         super(Component.translatable("screen.cropgenetics.journal"));
@@ -95,6 +96,12 @@ public final class SeedJournalScreen extends Screen {
                     Component.translatable("screen.cropgenetics.overlay_key_current",CropGeneticsClient.TOGGLE_CROP_OVERLAY.getTranslatedKeyMessage()));}
     }
     @Override public void onClose(){if(embeddedClose!=null)embeddedClose.run();else super.onClose();}
+    @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
+        tooltips.clear();
+        super.render(graphics,mouseX,mouseY,partialTick);
+        // Body, item icons, scrollbars and widgets are complete before the overlay.
+        tooltips.draw(graphics,font,mouseX,mouseY);
+    }
     @Override public void renderBackground(GuiGraphics g,int mx,int my,float delta){
         super.renderBackground(g,mx,my,delta);
         int x=layout.left(),y=layout.top(),w=layout.width(),h=layout.height();
@@ -113,7 +120,8 @@ public final class SeedJournalScreen extends Screen {
         String suffix=switch(guidePage){case 0->"intro";case 1->"genetics";case 2->"crossing";case 3->"overlay";default->"soil";};
         heading(g,Component.translatable("screen.cropgenetics.journal_"+suffix),layout.firstX(),layout.top()+39,layout.width()-28);
         int top=layout.contentTop()+(guidePage==3?24:0),h=layout.contentHeight()-(guidePage==3?24:0),cy=top-guideScroll;
-        g.enableScissor(layout.firstX(),top,layout.left()+layout.width()-14,top+h);
+        GuiClip.enable(g,layout.firstX(),top,layout.left()+layout.width()-14,top+h);
+        try {
         for(int i=guidePage==3?1:0;i<6;i++){
             var text=Component.translatable("screen.cropgenetics.guide_"+guidePage+"_"+i);
             for(var line:font.split(text,layout.width()-30)){g.drawString(font,line,layout.firstX(),cy,0x49301C,false);cy+=11;}cy+=5;
@@ -122,7 +130,7 @@ public final class SeedJournalScreen extends Screen {
             var tools=List.of(CropItems.CROP_STICKS.get(),CropItems.SEED_ANALYZER.get(),CropItems.SEED_JOURNAL.get(),CropItems.SOIL_PROBE.get());
             for(var item:tools){g.renderItem(item.getDefaultInstance(),layout.firstX(),cy);g.drawString(font,item.getDescription(),layout.firstX()+22,cy+4,0x49301C,false);cy+=22;}
         }
-        g.disableScissor();guideMax=Math.max(0,cy+guideScroll-top-h);guideScroll=Math.min(guideScroll,guideMax);
+        } finally { g.disableScissor(); }guideMax=Math.max(0,cy+guideScroll-top-h);guideScroll=Math.min(guideScroll,guideMax);
         scrollbar(g,layout.left()+layout.width()-17,top,h,guideScroll,guideMax);
         g.drawString(font,(guidePage+1)+" / "+GUIDE_PAGES,layout.firstX()+60,layout.navigationY()+5,0x796342,false);
     }
@@ -136,7 +144,7 @@ public final class SeedJournalScreen extends Screen {
                 g.fill(layout.firstX(),y,layout.firstX()+layout.pageWidth()-6,y+21,id.equals(selectedSpecies)?0xFFD8E1B7:hover?0xFFE0CCA6:0xFFF7EED9);
                 g.renderItem(iconFor(id),layout.firstX()+2,y+2);
                 fitText(g,CropSpeciesNames.label(id),layout.firstX()+23,y+7,layout.pageWidth()-32,.9F);
-                if(hover)g.renderTooltip(font,CropSpeciesNames.label(id),mx,my);
+                if(hover)tooltips.offer(List.of(CropSpeciesNames.label(id)),0);
             }
             scrollbar(g,layout.firstX()+layout.pageWidth()-4,layout.contentTop(),layout.contentHeight(),listScroll,Math.max(0,discovered.size()-layout.listRows()));
         }
@@ -176,15 +184,15 @@ public final class SeedJournalScreen extends Screen {
             g.pose().pushPose();g.pose().translate(center,y+23,0);g.pose().scale(.7F,.7F,1);
             for(int j=0;j<Math.min(3,lines.size());j++)g.drawString(font,lines.get(j),-font.width(lines.get(j))/2,j*10,i==2?0x34502A:0x49301C,false);
             g.pose().popPose();
-            if(mx>=center-w/6&&mx<center+w/6&&my>=y&&my<y+49)g.renderTooltip(font,name,mx,my);
+            if(mx>=center-w/6&&mx<center+w/6&&my>=y&&my<y+49)tooltips.offer(List.of(name),0);
         }
         if(recipe.child()!=null && rules!=null) rules.plants().stream().filter(p->p.plantId().equals(recipe.child())).findFirst().ifPresent(plant->{
             var rows=PlantConditionRows.plant(plant);var soil=rows.get(0);
             if(!soil.icons().isEmpty()){
                 var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(soil.icons().get(0)));
                 item.ifPresent(value->{g.pose().pushPose();g.pose().translate(x+w-13,y+2,0);g.pose().scale(.6F,.6F,1);g.renderItem(new ItemStack(value),0,0);g.pose().popPose();});
-                if(mx>=x+w-15&&mx<x+w&&my>=y&&my<y+16)g.renderComponentTooltip(font,
-                        rows.stream().<Component>map(r->r.label().copy().append(": ").append(r.value())).toList(),mx,my);
+                if(mx>=x+w-15&&mx<x+w&&my>=y&&my<y+16)tooltips.offer(
+                        rows.stream().<Component>map(r->r.label().copy().append(": ").append(r.value())).toList(),1);
             }
         });
         g.drawString(font,"+",x+w/3-3,y+7,0x796342,false);

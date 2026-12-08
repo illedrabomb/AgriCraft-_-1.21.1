@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-gesamtpaket-0226-20261208-v1.19",
+  "title": "Crop Genetics 0.2.26-alpha – Nachprüfung einschließlich GUI-Ebenen",
+  "description": "Sechs gezielte Nachtests des bisherigen Korrekturpakets, ergänzt um Tooltip-Vordergrund und korrekte JEI-Abschneidefläche. 14 Nutzer-PASS aus v1.17 bleiben. Keine Ergebnisse vorausgefüllt; Multiplayer ausgelassen.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.26-alpha",
+    "pamAddon": "0.2.26-alpha",
+    "pamCrops": "1.0.9",
+    "mode": "Singleplayer-Testwelt"
+  },
+  "tests": [
+    {
+      "id": "JOURNAL-HIDDEN-VANILLA",
+      "category": "Gezielte Nachprüfung der Änderungen",
+      "title": "Auch unbekannte Zuchtmöglichkeiten sind im Journal sichtbar",
+      "summary": "Zahlen und Fragezeichen sind vor der Kindentdeckung sichtbar; Identitäten erst nach der vorgesehenen Entdeckung. Vanilla und Pam verwenden dieselbe Logik.",
+      "steps": [
+        "Nach Installation beider 0.2.25-JARs ein neues Journal öffnen. Oben auf Rezepte klicken. ERWARTET: Eine Rezeptanzahl und Karten mit Fragezeichen, auch wenn dieses Buch noch kein Kind kennt. Es darf nicht nur eine leere Seite mit „keine bekannten Rezepte“ erscheinen.",
+        "Einen Weizensamen mit diesem Journal im Analysator analysieren. Im Buch unter Pflanzen Weizen wählen. ERWARTET: Die Anzahl seiner Kinderrezepte ist sofort sichtbar. Auf diese Anzahl klicken: Weizen + ??? ergibt ???, solange das jeweilige Kind unbekannt ist. Auch Tooltips dürfen die verdeckten Namen nicht verraten.",
+        "Ein tatsächlich gezüchtetes Kind mit demselben Journal analysieren. ERWARTET: Nur die dadurch freigeschalteten Kombinationen zeigen beide Eltern und das Kind. Nicht verwandte unbekannte Kombinationen bleiben verdeckt. Das Kind steht rechts von einem eindeutigen Ergebnispfeil.",
+        "Bei installiertem Pam dasselbe mit einer bereits verfügbaren Pam-Elternart prüfen. ERWARTET: Dieselbe Zähl- und Verdeckungslogik. Drei Kinder aus Karotte + Kartoffel sind möglich: Kürbis sowie brauner und roter Pilz."
+      ],
+      "expected": "Zahlen und Fragezeichen sind vor der Kindentdeckung sichtbar; Identitäten erst nach der vorgesehenen Entdeckung. Vanilla und Pam verwenden dieselbe Logik.",
+      "commands": []
+    },
+    {
+      "id": "UI-JOURNAL-ILLUSTRATED",
+      "category": "Gezielte Nachprüfung der Änderungen",
+      "title": "Journal durchblättern, Pflanzen scrollen und Bodenhilfe lesen",
+      "summary": "Getrennte übersichtliche Bereiche, erreichbare Inhalte, lesbare Namen und eine vollständige Bodenprüfer-/Wasserhilfe.",
+      "steps": [
+        "Das Journal öffnen und die Bereiche Anleitung, Pflanzen und Rezepte ansehen. ERWARTET: Werkzeugübersicht nur am Anfang der Anleitung, Kreuzungsanleitung in ihrem eigenen Abschnitt. Sie darf nicht links neben jeder Rezeptseite wiederholt werden.",
+        "Im Bereich Pflanzen eine längere Entdeckungsliste mit dem Mausrad durchgehen und den Scrollbalken ziehen. ERWARTET: Alle entdeckten Arten sind erreichbar und anklickbar. Zuckerrohr heißt Sugar Cane/Zuckerrohr, kein item.minecraft.sugar_cane.",
+        "Eine entdeckte Pflanze wählen. ERWARTET: Eine Tabelle mit erlaubtem Boden, Licht und Feuchtigkeit/Säure/Nährstoffen. Zu erlaubten Böden passende Itembilder; lange Werte lassen sich lesen, bei Bedarf scrollen. Bei einem bekannten Rezept ist ein Boden-Icon mit Bedingungen im Tooltip sichtbar; unbekannte Kinder bleiben verdeckt.",
+        "Die GUI-Skalierung in Minecraft ändern, anschließend das Buch erneut ansehen. ERWARTET: Rahmen, Buttons und Klickflächen bleiben innerhalb des Bildschirms. Bei üblicher GUI-Fläche ab ungefähr 426×240 GUI-Punkten passen mindestens vier Rezeptkarten hinein; auf kleineren Flächen darf es weniger sein. Längere Pflanzennamen umbrechen, Tooltips zeigen den vollständigen Namen.",
+        "In der Anleitung bis Boden und Wasser gehen und gegebenenfalls scrollen. ERWARTET: Herstellrezept und Bedienung des Bodenprüfers, Bedeutung der Bodenwerte und Befüllen/Entleeren des Wasserbeets werden erklärt.",
+        "Mit der Maus über Pflanzennamen und Rezept-Bodenicons fahren, besonders an einer Kante zur Nachbarkarte oder Tabelle. ERWARTET: Genau ein Tooltip liegt vollständig vor Text, Icons, Scrollbalken und Buttons. Nach Wegbewegen verschwindet er. Dasselbe im Buch prüfen, das direkt im Analyzer geöffnet wurde."
+      ],
+      "expected": "Getrennte übersichtliche Bereiche, erreichbare Inhalte, lesbare Namen und eine vollständige Bodenprüfer-/Wasserhilfe.",
+      "commands": []
+    },
+    {
+      "id": "ANALYZER-RESPONSIVE",
+      "category": "Gezielte Nachprüfung der Änderungen",
+      "title": "Analyzer bei verschiedenen GUI-Größen sicher bedienen",
+      "summary": "Artwork, Slots, Buttons, Maus und Tooltips bleiben bei allen getesteten GUI-Skalierungen deckungsgleich; keine Itemänderung durch das Skalieren.",
+      "steps": [
+        "Je einen bekannten Samen und ein Journal in den Analyzer legen. Mengen und Gene notieren. Ohne angeschlossene Saatkiste beginnen.",
+        "In Minecraft zwei unterschiedliche GUI-Skalierungen wählen und jeweils den Analyzer neu öffnen. ERWARTET: Analyzer passt auf den Bildschirm, Gegenstände liegen sichtbar in den richtigen Slots. Samen und Buch anklicken und wieder zurücklegen. Nur der sichtbar angeklickte Slot darf reagieren.",
+        "Dasselbe mit angeschlossener Saatkiste prüfen. ERWARTET: Beide Bereiche passen, Kistenslots stimmen mit ihren Klickflächen überein. Shift-Klick und normale Slotklicks erhalten Gesamtmengen und Eigenschaften.",
+        "Bei leerem Cursor das eingelegte Buch über den Button öffnen, darin scrollen und zum Analyzer zurückkehren. ERWARTET: Kein herausgenommenes Buch, kein unbeabsichtigter Klick auf einen darunterliegenden Slot. Tooltips bleiben im Fenster; Gene und Mengen entsprechen dem Ausgangszustand."
+      ],
+      "expected": "Artwork, Slots, Buttons, Maus und Tooltips bleiben bei allen getesteten GUI-Skalierungen deckungsgleich; keine Itemänderung durch das Skalieren.",
+      "commands": []
+    },
+    {
+      "id": "JEI-CONDITIONS-TABLE",
+      "category": "Gezielte Nachprüfung der Änderungen",
+      "title": "JEI erklärt Boden und Bewässerung in Tabellenform",
+      "summary": "JEI zeigt lesbare, scrollbare Tabellen aus den aktiven Regeln, einschließlich der Boden-/Wasseranforderungen aller beteiligten Pflanzen.",
+      "steps": [
+        "In JEI eine Pflanzen-Bedingungsseite öffnen, zum Beispiel genetischen Reis. ERWARTET: Zwei Spalten mit Boden, Licht, Feuchtigkeit, Säure und Nährstoffen. Keine Vorgabe wird ausdrücklich als beliebig angezeigt. Reis zeigt seinen Wasserbedarf und den Hinweis zum gefüllten Wasserbeet.",
+        "Ein Zuchtrezept öffnen, zum Beispiel Karotte + Kartoffel. In der Bedingungstabelle bis nach unten scrollen. ERWARTET: Bedingungen für Elternteil A, Elternteil B und Kind sind getrennt erkennbar. Zusätzliche reine Zuchtbedingungen stehen in einem eigenen Abschnitt; Ernte- oder Bodenwerte dürfen nicht als erfundene Zusatzregel erscheinen.",
+        "Bei einer besonderen Art auch Saison, Dunkelheit oder Wasser-Nachbarschaft lesen. ERWARTET: Was die aktive Regel tatsächlich verlangt, steht in der Tabelle. Eine fehlende Fremdmod oder eine entfernte Regel darf nach einem Daten-Neuladen keine alte scheinbar gültige Ansicht hinterlassen.",
+        "Die JEI-Tabelle scrollen und das Rezeptfenster an verschiedenen Bildschirmstellen/GUI-Skalen ansehen. ERWARTET: Tabelleninhalt wird nur innerhalb seiner sichtbaren Fläche abgeschnitten; keine leere Tabelle durch eine Abschneidefläche links oben im Bildschirm. Andere JEI-Slots und Pfeile bleiben sichtbar."
+      ],
+      "expected": "JEI zeigt lesbare, scrollbare Tabellen aus den aktiven Regeln, einschließlich der Boden-/Wasseranforderungen aller beteiligten Pflanzen.",
+      "commands": []
+    },
+    {
+      "id": "WATER-PAD",
+      "category": "Gezielte Nachprüfung der Änderungen",
+      "title": "Sehr nasser Boden unter Crop Sticks braucht ein Wasserbeet",
+      "summary": "Gewöhnlicher Acker/gewöhnliche Erde unter Sticks bleiben höchstens wet; ein Wasserbeet wechselt tatsächlich zwischen damp und watery. Andere Bodeneigenschaften und Pflanzen bleiben erhalten.",
+      "steps": [
+        "Zuerst auf gewöhnlichem Acker Crop Sticks setzen und mit dem Bodenprüfer die Feuchtigkeit lesen. Mit einem Wassereimer auf die Sticks klicken. ERWARTET: Der Wert darf höchstens nass (wet) werden, niemals sehr nass (watery) oder überflutet. Wenn der Acker bereits nass ist, bleibt der Eimer unverbraucht.",
+        "Falls du noch einen alten Testacker mit gespeichertem watery/flooded hast: Sticks darauf setzen oder vorhandene Sticks mit der neuen Version laden. ERWARTET: Boden unter Sticks wird höchstens nass. Vorherigen Säuregrad und Nährstoffe mit dem Prüfer notieren und nachher vergleichen: Beide müssen gleich bleiben. Dieser Teil ist ohne passende Altprobe Blockiert, nicht automatisch bestanden.",
+        "Erde hacken, dann auf freiem Acker schleichen + Schaufel. Das leere Wasserbeet mit Wassereimer füllen und Sticks darauf setzen. ERWARTET: Volles Beet zeigt watery, leeres Beet damp. Ein leerer Eimer auf den bepflanzten Sticks holt genau einmal Wasser zurück, ohne Pflanze oder Gene zu verlieren.",
+        "Befüllen/Entleeren wiederholen und die Welt speichern/neu laden. ERWARTET: Säuregrad und Nährstoffe werden durch den Wasserwechsel nicht erneuert; Beckenfüllung bleibt erhalten. Regen darf ein leeres Wasserbeet nicht heimlich füllen oder normalen Acker über wet anheben. Spezialböden wie Ton behalten ihre eigenen Profile.",
+        "Genetischen Reis bei passenden übrigen Bedingungen auf dem vollen Wasserbeet pflanzen. ERWARTET: Wasserbedarf ist erfüllt. Robustheitstoleranzen der Pflanze gelten weiterhin; der Test verlangt keine neue Änderung der Gene oder normale Pam-Anbauregeln ohne Crop Sticks."
+      ],
+      "expected": "Gewöhnlicher Acker/gewöhnliche Erde unter Sticks bleiben höchstens wet; ein Wasserbeet wechselt tatsächlich zwischen damp und watery. Andere Bodeneigenschaften und Pflanzen bleiben erhalten.",
+      "commands": []
+    },
+    {
+      "id": "GENETIC-SEED-MARKER",
+      "category": "Gezielte Nachprüfung der Änderungen",
+      "title": "Genetische Saat im Inventar von normaler Saat unterscheiden",
+      "summary": "Kleine eindeutige GUI-Kennzeichnung ohne Änderung der Saatdaten oder Rückkehr zur Weizensamen-Ersatzgrafik.",
+      "steps": [
+        "Normale und genetische Saat derselben Art nebeneinander ins Inventar legen, zum Beispiel normalen Pam-Reis und genetischen Reis.",
+        "ERWARTET: Beide behalten ihr passendes Saatbild. Nur genetische Saat trägt links oben ein kleines G. Anzahl rechts unten bleibt lesbar; die Markierung muss keine einzelnen Gene verraten.",
+        "Genetische Saat in den Analyzer legen, herausnehmen und stapeln. ERWARTET: G ist reine Anzeige. Art, Mengen, Analysezustand, Gene und zusätzliche Eigenschaften bleiben gleich. Die Markierung ist für Inventar-/GUI-Slots gedacht, nicht als neues Bild auf der Pflanze."
+      ],
+      "expected": "Kleine eindeutige GUI-Kennzeichnung ohne Änderung der Saatdaten oder Rückkehr zur Weizensamen-Ersatzgrafik.",
+      "commands": []
+    }
+  ]
+}

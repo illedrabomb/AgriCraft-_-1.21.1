@@ -24,7 +24,8 @@ public final class ConditionTable {
     public static void draw(GuiGraphics g,Font font,List<Row> rows,int x,int y,int width,int height,int scroll) {
         int max=maximumScroll(font,rows,width,height); scroll=Math.max(0,Math.min(max,scroll));
         int contentWidth=width-6,left=Math.max(42,contentWidth*38/100),cy=y-scroll,index=0;
-        g.enableScissor(x,y,x+width,y+height);
+        GuiClip.enable(g,x,y,x+width,y+height);
+        try {
         for(Row row:rows) {
             int rh=height(font,row,contentWidth);
             if(cy+rh>=y && cy<y+height) {
@@ -44,7 +45,7 @@ public final class ConditionTable {
             }
             cy+=rh;index++;
         }
-        g.disableScissor();
+        } finally { g.disableScissor(); }
         if(max>0) {
             g.fill(x+width-4,y,x+width-1,y+height,0xFFB4A17D);
             int thumb=Math.max(10,height*height/(height+max));
