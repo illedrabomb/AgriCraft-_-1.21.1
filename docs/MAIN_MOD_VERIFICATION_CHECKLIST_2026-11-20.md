@@ -1,5 +1,16 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**0.2.26 installiert und Server geprüft (08.12.2026):** Hauptmod/Pam-Add-on
+auf Client G: und Testserver identisch aktualisiert, Vorgänger und Welt gesichert.
+17 Installer-/Guard-Tests grün; Versionen/TOML/SHA unabhängig nachgelesen.
+Server läuft mit beiden 0.2.26-JARs: 139 Arten, 71 Mutationen, 97 Pam-Arten,
+0 Crop-Genetics-Ladefehler. Fremder Pam-rabbit_food-Tagfehler bleibt separat.
+[Datei-/Startbelege im Tester](https://github.com/illedrabomb/AI_Minecraft_Mod_tester/tree/dcad9ddf13f48f3dcb6b549b57c4897550772007/docs).
+Client über CurseForge starten; sechs gezielte Nachtests v1.19 durchführen.
+Keine neue visuelle Spielabnahme oder 1.0-Freigabe. Frühere Angaben unten zu
+nicht installierter 0.2.26 beschreiben den Stand vor diesem Deployment.
+
+
 **GUI-Ebenenprüfung, Kandidat 0.2.26-alpha (08.12.2026):** Zwei Fehler behoben:
 JEI-Scissor musste in Fensterkoordinaten transformiert werden; Journal-Tooltips
 wurden vor späteren Elementen gezeichnet und laufen jetzt nach allen Widgets.
