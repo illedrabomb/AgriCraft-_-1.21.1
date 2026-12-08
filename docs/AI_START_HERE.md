@@ -1,5 +1,12 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Logo vorbereitet (08.12.2026):** Nutzerlogo unverändert unter
+`neoforge-port/src/main/resources/agrigenesis-logo.png` eingebunden, README und
+NeoForge-Metadaten verweisen darauf. Noch kein neuer JAR-Build oder Sichttest;
+der vorhandene 1.0.0-Kandidat enthält dieses Logo nicht. Die gewünschte
+Umstellung der Mod-IDs auf `agrigenesis` und die Asset-Herkunftsprüfung sind
+weiterhin offen und vor Veröffentlichung zu erledigen.
+
 **AgriGenesis-Releasestand (08.12.2026):** Sichtbarer Modname AgriGenesis;
 technische IDs `cropgenetics` und `cropgenetics_pam` bleiben für Weltkompatibilität.
 Beide 1.0.0-JARs gebaut, MIT-Text mit InfinityRaider-Copyright und Credits im

@@ -1,3 +1,9 @@
+![AgriGenesis logo](neoforge-port/src/main/resources/agrigenesis-logo.png)
+
+# AgriGenesis
+
+Grow. Breed. Evolve. A NeoForge 1.21.1 crop genetics mod based on [AgriCraft](https://github.com/AgriCraft/AgriCraft). See the [player wiki](https://github.com/illedrabomb/AgriGenesis/wiki) and [license](LICENSE). The following original AgriCraft information is retained for historical reference.
+
 # AgriCraft ![branch] [![build](https://github.com/Agricraft/AgriCraft/actions/workflows/gradle.yml/badge.svg)][build-link] [![coverage]][coverage-link] [![curse]][curse-link]
 
 Agricultural farming extended.
