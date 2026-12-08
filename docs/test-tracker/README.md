@@ -1,5 +1,9 @@
 # AgriCraft-Hauptmod – Testdateien für externe Tester
 
+## Kurzer Freigabelauf für Version 1 (08.12.2026)
+
+[`CropGenetics-V1-Freigabe-2026-12-08-v1.21.json`](CropGenetics-V1-Freigabe-2026-12-08-v1.21.json) enthält nur drei neue, noch nicht als Gesamtlauf belegte Prüfungen für den installierten Kandidaten 0.2.27-alpha: einen Kernablauf mit Speichern/Laden und je 150 Karotten- bzw. Kürbisernten (Gain 1, 2, 5, 8, 10; jeweils 30). Der Lauf ist auf dem dedizierten Testserver mit einem Spieler angelegt; Multiplayer ist nach Nutzerentscheidung ausgenommen. Die früheren PASS aus v1.17, v1.19 und v1.20 werden dadurch nicht erneut geöffnet. Vor dem Import den bisherigen Tracker-Lauf als ZIP sichern; die neue Suite hat eine eigene `suiteId`.
+
 **Tracker-Oberfläche:** Stand 21.11.2026 ist die externe App [Mod-Test-Tracker v2.3](https://github.com/illedrabomb/Mod-Test-Tracker-Minecraft). Maßgeblich für Import und Export ist deren [JSON_FORMAT.md](https://github.com/illedrabomb/Mod-Test-Tracker-Minecraft/blob/main/docs/JSON_FORMAT.md). Die neue Testreihe „Core-Regression 1.0“ nutzt `schemaVersion: 2`, `category`, kurze `summary`-Texte und beschriftete kopierbare Command-Blöcke. Die ältere v6 (`schemaVersion: 1`) bleibt importierbar, zeigt eingeklappt aber noch keine Erklärung an.
 
 ## Verbindliche Namen für Testdateien
