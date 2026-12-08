@@ -1,12 +1,22 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
-**Version-1-Freigabelauf (08.12.2026):** Aktuelle Tracker-Datei ist
-[`v1.22`](test-tracker/CropGenetics-V1-Freigabe-2026-12-08-v1.22.json) mit nur
-einem zusammenhängenden Smoke-Test auf 0.2.27-alpha. Der frühere Nutzerexport
-belegt bereits 150 Kürbisernten über fünf Gain-Stufen und 30 Karottenernten bei
-Gain 1; diese Stichproben nicht erneut anfordern. Die v1.21-Datei ist durch
-diesen Beleg überholt. Nach Smoke und Ergebnisprüfung steht noch die korrekte
-1.0.0-Versionierung und JAR-Abnahme an. [Beleg und Grenzen](test-results/manual-2026-12-06-v17-export2/README.md).
+**1.0.0 vorbereitet (08.12.2026):** Hauptmod und Pam-Add-on gebaut; 293
+Hauptmod- und 20 Pam-Tests bestanden. Gegenüber den getesteten 0.2.27-alpha-JARs
+änderte sich ausschließlich `META-INF/neoforge.mods.toml`; der Pam-Test benötigt
+die Pam-Crops-JAR über `-PpamJar`. Noch keine Installation oder Veröffentlichung
+der 1.0.0-JARs. Der historische Forge-Quellbaum `src/` wurde aus dem aktiven
+Branch entfernt und ist in Git bei `0c2f9fc14` weiterhin abrufbar. Alte
+Root-Gradle-Dateien und CI sind historisch; NeoForge liegt in `neoforge-port/`.
+
+**Version-1-Gesamttest (08.12.2026):** Der Nutzer meldet den zusammenhängenden
+Smoke-Test auf 0.2.27-alpha als erfolgreich. Er nutzte dafür seinen bestehenden
+Testlauf; **kein neuer Tracker-Export** liegt für diesen Bericht vor. Die eigens
+erzeugten v1.21-/v1.22-Dateien sind deshalb keine aktuellen Importaufträge.
+Der frühere Nutzerexport belegt bereits 150 Kürbisernten über fünf Gain-Stufen
+und 30 Karottenernten bei Gain 1; diese Stichproben nicht erneut anfordern.
+Die 1.0.0-Versionierung und der JAR-Inhaltsvergleich sind vorbereitet; eine
+Spielprüfung der neu versionierten JARs und Veröffentlichung stehen noch aus.
+[Erntebeleg und Grenzen](test-results/manual-2026-12-06-v17-export2/README.md).
 
 **Nutzerexport Journal v1.20 (08.12.2026): 4/4 pass, 0 fail/open.** Der Nutzer
 bestätigte den dedizierten Server als Testumgebung; das alte Suite-Feld
