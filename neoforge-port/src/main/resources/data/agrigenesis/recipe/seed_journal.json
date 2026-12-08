@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "agrigenesis:crop_sticks"
+    }
+  ],
+  "result": {
+    "id": "agrigenesis:seed_journal",
+    "count": 1
+  }
+}

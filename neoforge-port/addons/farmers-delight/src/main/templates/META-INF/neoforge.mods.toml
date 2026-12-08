@@ -20,7 +20,7 @@ versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
 [[dependencies.${mod_id}]]
-modId="cropgenetics"
+modId="agrigenesis"
 type="required"
 versionRange="*"
 ordering="AFTER"

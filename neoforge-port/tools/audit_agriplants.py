@@ -5,7 +5,7 @@ Usage:
   python3 tools/audit_agriplants.py --source /path/to/AgriPlants --report /path/to/audit.json
 
 The report classifies legacy semantics, not whether Minecraft 1.21.1 supports
-them. Review all flagged rules and existing cropgenetics adapters manually.
+them. Review all flagged rules and existing agrigenesis adapters manually.
 This is an offline, standard-library-only inventory tool.
 """
 import argparse

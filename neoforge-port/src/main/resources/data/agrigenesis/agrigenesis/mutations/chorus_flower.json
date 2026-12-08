@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "mods": [
+    "minecraft"
+  ],
+  "chance": 0.5,
+  "child": "minecraft:chorus_flower_plant",
+  "parent1": "minecraft:wither_rose_plant",
+  "parent2": "minecraft:warped_fungus_plant",
+  "conditions": [],
+  "agrigenesis_allowed_dimensions": [
+    "minecraft:the_end"
+  ]
+}

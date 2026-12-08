@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "agrigenesis:block/seed_analyzer",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "agrigenesis:block/seed_analyzer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "agrigenesis:block/seed_analyzer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "agrigenesis:block/seed_analyzer",
+      "y": 270
+    }
+  }
+}

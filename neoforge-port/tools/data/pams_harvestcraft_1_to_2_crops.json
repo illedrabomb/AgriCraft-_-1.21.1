@@ -21,7 +21,7 @@
     "release_date": "2026-05-09",
     "release_source": "https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-crops",
     "live_item_registry_status": "not_verified",
-    "local_cropgenetics_definitions_status": "available_for_read_only_verification_not_executed"
+    "local_agrigenesis_definitions_status": "available_for_read_only_verification_not_executed"
   },
   "rules": [
     {

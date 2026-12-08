@@ -87,7 +87,7 @@ foreach ($jarPath in $JarPaths) {
         }
         Write-Output 'NOTE: Missing models do not prove missing registry items.'
         Write-Output 'NOTE: Present models do not prove matching NeoForge item registrations.'
-        Write-Output 'NOTE: Confirm live IDs using /cropgenetics data commands in the later Minecraft test.'
+        Write-Output 'NOTE: Confirm live IDs using /agrigenesis data commands in the later Minecraft test.'
     }
     finally {
         $zip.Dispose()

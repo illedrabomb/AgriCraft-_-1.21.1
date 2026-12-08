@@ -6,19 +6,19 @@ plugins {
 group = rootProject.mod_group_id
 // Add-on fixes can ship without changing the already verified core binary.
 version = rootProject.pam_mod_version
-base { archivesName = 'cropgenetics_pam' }
+base { archivesName = 'agrigenesis_pam' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     version = rootProject.neo_version
     mods {
-        'cropgenetics_pam' { sourceSet(sourceSets.main) }
+        'agrigenesis_pam' { sourceSet(sourceSets.main) }
     }
     // Test sources also use Minecraft types through the core's public API.
     // compileOnly project(':') does not export Minecraft to JUnit's classpath.
     unitTest {
         enable()
-        testedMod = mods.'cropgenetics_pam'
+        testedMod = mods.'agrigenesis_pam'
     }
 }
 
@@ -40,17 +40,17 @@ dependencies {
 tasks.named('test', Test) {
     useJUnitPlatform()
     // ModDev starts tests from its game directory, not this Gradle project.
-    systemProperty 'cropgenetics.test.pamResources', layout.projectDirectory.dir('src/main/resources').asFile.absolutePath
-    systemProperty 'cropgenetics.test.coreResources', rootProject.layout.projectDirectory.dir('src/main/resources').asFile.absolutePath
+    systemProperty 'agrigenesis.test.pamResources', layout.projectDirectory.dir('src/main/resources').asFile.absolutePath
+    systemProperty 'agrigenesis.test.coreResources', rootProject.layout.projectDirectory.dir('src/main/resources').asFile.absolutePath
     if (project.hasProperty('pamJar')) {
-        systemProperty 'cropgenetics.test.pamJar', file(project.property('pamJar')).absolutePath
+        systemProperty 'agrigenesis.test.pamJar', file(project.property('pamJar')).absolutePath
     }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 def addonMetadata = tasks.register('generateModMetadata', ProcessResources) {
     def values = [
-        mod_id: 'cropgenetics_pam',
+        mod_id: 'agrigenesis_pam',
         mod_name: "AgriGenesis - Pam's HarvestCraft 2",
         mod_version: project.version,
         core_version: rootProject.mod_version,

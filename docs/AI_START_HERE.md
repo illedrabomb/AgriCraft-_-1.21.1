@@ -1,5 +1,17 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**AgriGenesis Namespace-Umstellung (08.12.2026):** Hauptmod-ID `agrigenesis`,
+Pam-ID `agrigenesis_pam`, Ressourcen und Paketnamen umgestellt; bestehende
+`cropgenetics`-Welten benötigen Migration und sind nicht kompatibel. JAR-Builds
+und 293 Hauptmod-/20 Pam-JUnit-Tests erfolgreich, Pam mit lokaler Crops-JAR.
+Neue JARs `agrigenesis-1.0.0.jar` SHA-256
+`91503fa67d263d69936c5ae97179113ddeaa1806b5ab3bb3c330e6224ddd1d92` und
+`agrigenesis_pam-1.0.0.jar` SHA-256
+`1543f4b66ad151346cf7fce173e422f37c1ff41fc91cda54d0780de6897ef679`.
+Kein Spielstart oder Sichttest nach Namespace-Wechsel, keine Veröffentlichung;
+die frühere Spielabnahme bezog sich auf den alten Namespace. Herkunftsprüfung
+weiterhin offen. Alte 1.0.0-Kandidaten nicht mit diesen verwechseln.
+
 **Logo vorbereitet (08.12.2026):** Nutzerlogo unverändert unter
 `neoforge-port/src/main/resources/agrigenesis-logo.png` eingebunden, README und
 NeoForge-Metadaten verweisen darauf. Noch kein neuer JAR-Build oder Sichttest;

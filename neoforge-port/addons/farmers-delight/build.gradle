@@ -5,13 +5,13 @@ plugins {
 
 group = rootProject.mod_group_id
 version = rootProject.mod_version
-base { archivesName = 'cropgenetics_farmersdelight' }
+base { archivesName = 'agrigenesis_farmersdelight' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     version = rootProject.neo_version
     mods {
-        'cropgenetics_farmersdelight' { sourceSet(sourceSets.main) }
+        'agrigenesis_farmersdelight' { sourceSet(sourceSets.main) }
     }
 }
 
@@ -31,7 +31,7 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 def addonMetadata = tasks.register('generateModMetadata', ProcessResources) {
     def values = [
-        mod_id: 'cropgenetics_farmersdelight',
+        mod_id: 'agrigenesis_farmersdelight',
         mod_name: "Crop Genetics - Farmer's Delight",
         mod_version: rootProject.mod_version,
         mod_license: rootProject.mod_license,

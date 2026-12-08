@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 MANIFEST = Path(__file__).parent / "data" / "pams_harvestcraft_1_to_2_crops.json"
-PLANTS_DIR = Path(__file__).parent.parent / "src" / "main" / "resources" / "data" / "cropgenetics" / "cropgenetics" / "plants"
+PLANTS_DIR = Path(__file__).parent.parent / "src" / "main" / "resources" / "data" / "agrigenesis" / "agrigenesis" / "plants"
 ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
 
 def load_manifest(path: Path = MANIFEST) -> dict:
@@ -112,7 +112,7 @@ def main() -> None:
     parser.add_argument("--metadata", type=int, default=0)
     parser.add_argument("--has-nbt", action="store_true")
     parser.add_argument("--verify-own-definitions", action="store_true",
-                        help="Read-only check against current local cropgenetics datapack JSON")
+                        help="Read-only check against current local agrigenesis datapack JSON")
     args = parser.parse_args()
     data = load_manifest(args.manifest)
     if args.verify_own_definitions:

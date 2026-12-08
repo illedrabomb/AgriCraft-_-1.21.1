@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:farmland",
+    "agrigenesis:water_pad",
+    "agrigenesis:filled_water_pad"
+  ]
+}

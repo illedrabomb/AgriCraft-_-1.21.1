@@ -1,6 +1,6 @@
 {
-  "cropgenetics:crop_info": {
-    "initializer": "dev.illedrabomb.cropgenetics.compat.wthit.CropGeneticsWthitPlugin",
+  "agrigenesis:crop_info": {
+    "initializer": "dev.illedrabomb.agrigenesis.compat.wthit.CropGeneticsWthitPlugin",
     "side": "client",
     "required": ["wthit"]
   }

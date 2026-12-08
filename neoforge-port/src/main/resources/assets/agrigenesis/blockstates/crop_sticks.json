@@ -1,0 +1,20 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "cross": "false"
+      },
+      "apply": {
+        "model": "agrigenesis:block/crop_sticks"
+      }
+    },
+    {
+      "when": {
+        "cross": "true"
+      },
+      "apply": {
+        "model": "agrigenesis:block/crop_sticks_cross"
+      }
+    }
+  ]
+}

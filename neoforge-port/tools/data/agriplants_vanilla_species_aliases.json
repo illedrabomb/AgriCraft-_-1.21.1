@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Explicit historical AgriPlants vanilla species aliases for SOURCE-ONLY mutation migration; not runtime remaps",
   "source": "AgriCraft/AgriPlants@9444e75828f66bd40adabb4aeca2544765408f8a",
-  "target": "neoforge-port/src/main/resources/data/cropgenetics/cropgenetics/plants",
+  "target": "neoforge-port/src/main/resources/data/agrigenesis/agrigenesis/plants",
   "automatic_world_conversion": false,
   "aliases": {
     "vanilla:carrot_plant": "minecraft:carrot_plant",

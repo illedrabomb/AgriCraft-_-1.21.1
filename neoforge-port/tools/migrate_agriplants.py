@@ -234,10 +234,10 @@ def convert_crop(source, config):
         "cloneable": bool(source["cloneable"]),
         "spread_chance": finite_chance(source["spread_chance"], "spread"),
         "products": {"products": products},
-        "cropgenetics_requirements": requirements_new
+        "agrigenesis_requirements": requirements_new
     }
     if callbacks == ["agricraft:thorns"]:
-        plant["cropgenetics_contact_thorns"] = True
+        plant["agrigenesis_contact_thorns"] = True
     if type(plant["growth_bonus"]) not in (int, float) or not math.isfinite(plant["growth_bonus"]) or plant["growth_bonus"] < 0:
         raise ValueError("invalid growth bonus")
     return plant, {"plant": crop_id, "geometry": {"hash": "cross"}.get(geometry, geometry),
@@ -284,8 +284,8 @@ def main():
                 raise ValueError(f"duplicate plant ID in manifest: {plant['id']}")
             name = normalized.stem
             targets = [
-                (Path("data/cropgenetics/cropgenetics/plants") / (name + ".json"), plant),
-                (Path("assets/cropgenetics/cropgenetics/plant_visuals") / (name + ".json"), visuals)
+                (Path("data/agrigenesis/agrigenesis/plants") / (name + ".json"), plant),
+                (Path("assets/agrigenesis/agrigenesis/plant_visuals") / (name + ".json"), visuals)
             ]
             for relative, document in targets:
                 safe_target(args.output, relative)
