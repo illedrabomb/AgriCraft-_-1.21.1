@@ -1,5 +1,8 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**1.1-Todo:** Gefüllte Wasserbeete sollen benachbarten Boden im Umkreis von
+einem Block bewässern. [Aufgabe und offene Details](TODO_V1_1_WATER_BED.md).
+
 **AgriGenesis Namespace-Umstellung (08.12.2026):** Hauptmod-ID `agrigenesis`,
 Pam-ID `agrigenesis_pam`, Ressourcen und Paketnamen umgestellt; bestehende
 `cropgenetics`-Welten benötigen Migration und sind nicht kompatibel. JAR-Builds
