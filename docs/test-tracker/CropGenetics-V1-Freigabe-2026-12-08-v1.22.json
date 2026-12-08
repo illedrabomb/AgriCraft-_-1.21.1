@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-v1-freigabe-0227-20261208-v1.22",
+  "title": "Crop Genetics 0.2.27-alpha – letzter Gesamtdurchlauf für Version 1",
+  "description": "Nur ein noch nicht als zusammenhängender Lauf auf 0.2.27-alpha belegter Smoke-Test. Bereits gemeldet: 150 Kürbisernten bei Gain 1/2/5/8/10 und 30 Karottenernten bei Gain 1 im Nutzerexport vom 06.12.2026; diese werden nicht wiederholt. Frühere Funktions- und Journal-PASS bleiben gültig. Dedizierter NeoForge-1.21.1-Testserver, ein Spieler, Multiplayer ausgenommen. Kein Ergebnis vorausgefüllt. Vor Tests laden den aktuellen Tracker-Lauf als ZIP sichern.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.27-alpha",
+    "pamAddon": "0.2.27-alpha",
+    "pamCrops": "1.0.9",
+    "mode": "Dedizierter Testserver, ein Spieler"
+  },
+  "tests": [
+    {
+      "id": "V1-SMOKE-0227",
+      "category": "Letzter Gesamtdurchlauf",
+      "title": "Eine Pflanze vom Samen bis zur Zucht nach Serverneustart",
+      "summary": "Der Kernablauf funktioniert zusammenhängend mit den installierten 0.2.27-JARs; dabei bleiben Samen und Gene erhalten.",
+      "steps": [
+        "Auf dem dedizierten Testserver ein freies, helles, bewässertes Ackerstück mit Crop Sticks und einen leeren Inventarplatz vorbereiten. Im Kommentar Server, Modversion und Ausgangsmenge der Samen festhalten. Verwende je mindestens zwei normale Weizensamen und Kartoffeln: einen zum Pflanzen, einen zum Analysieren. Frühere Testergebnisse nicht als Durchführung dieses neuen Falls zählen.",
+        "Weizen und Kartoffel jeweils auf eigene Crop Sticks pflanzen. ERWARTET: Beide werden als eigene Arten angenommen und wachsen dort. Falls du Knochenmehl benutzt, anwenden, bis die Pflanze sichtbar erntereif ist; ein Verbrauch ohne Wachstum ist kein Beweis für Reife.",
+        "Beide Pflanzen ernten und die Produkte zählen. ERWARTET: Es erscheinen passende Produkte; die Sticks und die Pflanzenart bleiben für eine weitere Ernte erhalten. Die zurückgelegten normalen Weizensamen und Kartoffeln einzeln im Analyzer analysieren. ERWARTET: Art und Growth/Gain/Strength sind sichtbar; kein Samen verschwindet.",
+        "Weizen- und Kartoffelpflanze als Eltern stehen lassen; dazwischen doppelte Crop Sticks für eine Kreuzung. Warten oder Wachstum gezielt beschleunigen, bis ein Karottenkind entstanden ist. ERWARTET: Das Kind kann entnommen und analysiert werden, ohne dass die Eltern oder deren Gene unerwartet wechseln. Wenn wegen Zufall kein Kind entsteht, weiter gültige Wachstumsversuche zählen; nicht als PASS ohne Kind markieren.",
+        "Inventar, Pflanzstand und Genwerte notieren, Welt speichern und den Testserver regulär neu starten. Danach dieselben Samen/Pflanzen erneut prüfen. ERWARTET: Arten, Gene, Mengen und die entdeckte Zucht bleiben erhalten. Im Kommentar Ausgang und Ende, Zahl der Kreuzungsversuche und gegebenenfalls Screenshots/Log nennen."
+      ],
+      "expected": "Pflanzen, Ernten, Analysieren, Züchten und Speichern/Laden funktionieren zusammenhängend ohne Verlust oder Verwechslung.",
+      "commands": [
+        {
+          "label": "Gehaltenen Samen vollständig lesen",
+          "context": "Minecraft-Chat mit Operatorrechten",
+          "description": "Optionaler Lesebefehl: den zu prüfenden Samen in der rechten Haupthand halten. Ausgabe vor und nach dem Neustart vergleichen; nicht in der Serverkonsole ausführen.",
+          "text": "/data get entity @s SelectedItem"
+        }
+      ]
+    }
+  ]
+}

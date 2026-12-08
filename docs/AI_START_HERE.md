@@ -1,5 +1,13 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Version-1-Freigabelauf (08.12.2026):** Aktuelle Tracker-Datei ist
+[`v1.22`](test-tracker/CropGenetics-V1-Freigabe-2026-12-08-v1.22.json) mit nur
+einem zusammenhängenden Smoke-Test auf 0.2.27-alpha. Der frühere Nutzerexport
+belegt bereits 150 Kürbisernten über fünf Gain-Stufen und 30 Karottenernten bei
+Gain 1; diese Stichproben nicht erneut anfordern. Die v1.21-Datei ist durch
+diesen Beleg überholt. Nach Smoke und Ergebnisprüfung steht noch die korrekte
+1.0.0-Versionierung und JAR-Abnahme an. [Beleg und Grenzen](test-results/manual-2026-12-06-v17-export2/README.md).
+
 **Nutzerexport Journal v1.20 (08.12.2026): 4/4 pass, 0 fail/open.** Der Nutzer
 bestätigte den dedizierten Server als Testumgebung; das alte Suite-Feld
 `Singleplayer-Testwelt` ist falsch. Der Screenshot mit mehreren
