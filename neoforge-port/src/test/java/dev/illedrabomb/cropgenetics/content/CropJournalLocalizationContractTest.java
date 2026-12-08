@@ -58,6 +58,9 @@ class CropJournalLocalizationContractTest {
                 assertNonEmpty(entries, key);
             }
             assertNonEmpty(entries, "screen.cropgenetics.journal");
+            assertNonEmpty(entries, "screen.cropgenetics.journal.progress");
+            assertNonEmpty(entries, "screen.cropgenetics.journal.search");
+            assertNonEmpty(entries, "screen.cropgenetics.journal.no_match");
             assertNonEmpty(entries, "key.cropgenetics.toggle_overlay");
             assertNonEmpty(entries, "screen.cropgenetics.overlay_key_current");
             assertNonEmpty(entries, "screen.cropgenetics.overlay_key_waiting");

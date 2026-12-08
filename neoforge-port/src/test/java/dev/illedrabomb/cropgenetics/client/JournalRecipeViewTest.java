@@ -30,10 +30,12 @@ class JournalRecipeViewTest {
             assertTrue(l.left()>=0 && l.top()>=0);
             assertTrue(l.left()+l.width()<=size[0] && l.top()+l.height()<=size[1]);
             assertTrue(l.pageWidth()>=160);
+            assertTrue(l.recipeRows()>=2);
             assertTrue(l.navigationY()+20<=l.top()+l.height());
         }
         assertFalse(JournalLayout.fit(320,240).spread());
         assertTrue(JournalLayout.fit(426,240).spread());
+        assertTrue(JournalLayout.fit(960,540).recipeRows()>3);
     }
 
     @Test void knownParentSeesCountButNeitherOtherParentNorChildEvenWhenOtherParentIsKnown() {
@@ -92,5 +94,19 @@ class JournalRecipeViewTest {
         assertEquals(List.of(new JournalRecipeView.OffspringRecipe(B,A,C)),JournalRecipeView.forOverview(List.of(C),view));
         assertTrue(JournalRecipeView.forOverview(List.of(A),null).isEmpty());
         assertTrue(JournalRecipeView.forOverview(List.of(A),rules(List.of())).isEmpty());
+    }
+    @Test void searchOnlyMatchesVisibleIdentitiesAndProgressUsesDeduplicatedRecipes(){
+        var view=rules(List.of(new MutationDefinition(C,A,B,.75),new MutationDefinition(C,B,A,.5),
+                new MutationDefinition(B,A,A,.25)));
+        var masked=JournalRecipeView.forOverview(List.of(A),view);
+        assertEquals(2,masked.size());
+        assertEquals(0,JournalRecipeView.discoveredCount(masked));
+        assertEquals(2,JournalRecipeView.matching(masked,"wheat",id->id.equals(A)?"Wheat":id).size());
+        assertTrue(JournalRecipeView.matching(masked,"carrot",id->id.equals(C)?"Carrot":id).isEmpty());
+        var known=JournalRecipeView.forOverview(List.of(A,B,C),view);
+        assertEquals(2,JournalRecipeView.discoveredCount(known));
+        assertEquals(1,JournalRecipeView.matching(known,"carrot",id->id.equals(C)?"Carrot":id).size());
+        assertEquals(2,JournalRecipeView.matching(known,"potato",id->id.equals(B)?"Potato":id).size());
+        assertEquals(known,JournalRecipeView.matching(known,"   ",id->id));
     }
 }

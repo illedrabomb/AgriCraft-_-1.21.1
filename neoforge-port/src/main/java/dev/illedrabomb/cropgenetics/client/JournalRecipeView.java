@@ -3,7 +3,10 @@ package dev.illedrabomb.cropgenetics.client;
 import dev.illedrabomb.cropgenetics.content.SeedJournalItem;
 import dev.illedrabomb.cropgenetics.data.PlantConditionsView;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 /** Current public server recipes filtered by this book's private discoveries. */
 final class JournalRecipeView {
@@ -11,6 +14,19 @@ final class JournalRecipeView {
 
     /** Hidden identities are absent, including from tooltips and record text. */
     record OffspringRecipe(String parent, String otherParent, String child) {}
+
+    static long discoveredCount(List<OffspringRecipe> recipes) {
+        return recipes.stream().filter(r -> r.child() != null).count();
+    }
+
+    /** Search only identities already visible on a card; masked recipe fields never participate. */
+    static List<OffspringRecipe> matching(List<OffspringRecipe> recipes, String query, Function<String, String> label) {
+        String needle = query.strip().toLowerCase(Locale.ROOT);
+        if (needle.isEmpty()) return recipes;
+        return recipes.stream().filter(r -> Stream.of(r.parent(), r.otherParent(), r.child())
+                .filter(java.util.Objects::nonNull)
+                .anyMatch(id -> label.apply(id).toLowerCase(Locale.ROOT).contains(needle))).toList();
+    }
 
     static List<OffspringRecipe> forParent(String parent, List<String> discovered, PlantConditionsView rules) {
         if (rules == null || parent == null || !discovered.contains(parent)) return List.of();

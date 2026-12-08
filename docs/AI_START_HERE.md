@@ -1,5 +1,14 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Letzte Journal-Revision für Version 1, Kandidat 0.2.27-alpha (08.12.2026):** Rezeptsuche
+über sichtbare Namen, Fortschritt, kompaktere Karten, Bodenhinweise je sichtbarer
+Art und ergänzte Bodenpflegehilfe. 293/293 Hauptmod- und 20/20 Pam-Tests sowie
+beide JAR-Builds grün. Installation und visuelle Spielabnahme stehen noch aus;
+installiert bleibt 0.2.26-alpha.
+[Umfang](JOURNAL_FINAL_REVISION_2026-12-08.md) ·
+[Nachtests v1.20](test-tracker/CropGenetics-Journal-Nachtest-2026-12-08-v1.20.json) ·
+[Patchouli als mögliche Version-1.1-Aufgabe](TODO_V1_1_BOOK.md).
+
 **Journal-Navigation im Quellstand vorbereitet (08.12.2026):** Fünf direkt
 anwählbare Kapitel, Guide über beide Buchseiten und keine Listenpfeile mehr.
 292/292 Hauptmod-JUnit-Tests grün; kein JAR-Build und keine Spielabnahme.

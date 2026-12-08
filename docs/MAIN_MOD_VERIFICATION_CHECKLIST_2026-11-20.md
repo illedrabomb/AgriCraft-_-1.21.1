@@ -1,5 +1,12 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Journal-Revision Version 1 (08.12.2026):** Rezeptsuche, Fortschrittszähler,
+kompaktere Karten, sichtbare Bodenbedingungen und Bodenhilfe im Kandidaten
+0.2.27-alpha. 293/293 Hauptmod-/20/20 Pam-Tests und beide Builds grün.
+Minecraft-GUI-Nachtest [v1.20](test-tracker/CropGenetics-Journal-Nachtest-2026-12-08-v1.20.json)
+und neue JAR-Auslieferung offen; installiert bleibt 0.2.26-alpha.
+[Revision](JOURNAL_FINAL_REVISION_2026-12-08.md).
+
 **Journal-Kapitel und Buchspalten (08.12.2026):** Code und Übersetzungen
 angepasst; 292/292 Hauptmod-JUnit-Tests bestanden. Der manuelle GUI-Nachtest
 der neuen Navigation bleibt offen. Kein neuer JAR-Build/Client- oder

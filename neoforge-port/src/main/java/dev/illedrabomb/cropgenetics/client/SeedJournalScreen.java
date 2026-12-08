@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -25,12 +26,15 @@ public final class SeedJournalScreen extends Screen {
     private List<String> discovered;
     private PlantConditionsView rules;
     private List<JournalRecipeView.OffspringRecipe> recipes=List.of();
+    private List<JournalRecipeView.OffspringRecipe> visibleRecipes=List.of();
     private Section section=Section.GUIDE;
     private JournalLayout layout;
     private String selectedSpecies,recipeParent;
     private int guidePage,listScroll,recipeScroll,detailScroll,guideScroll,guideMax;
     private boolean awaitingOverlayKey,draggingList;
     private Button back,overlayKeyButton;
+    private EditBox recipeSearch;
+    private String searchText="";
     private final GuiTooltipQueue tooltips=new GuiTooltipQueue();
     private final List<Button> tabs=new ArrayList<>();
     private final List<Button> chapters=new ArrayList<>();
@@ -51,6 +55,7 @@ public final class SeedJournalScreen extends Screen {
     private void refreshRecipes(){
         rules=ClientPlantConditions.current().orElse(null);
         recipes=recipeParent==null?JournalRecipeView.forOverview(discovered,rules):JournalRecipeView.forParent(recipeParent,discovered,rules);
+        visibleRecipes=JournalRecipeView.matching(recipes,searchText,id->CropSpeciesNames.label(id).getString());
         clamp();updateButtons();
     }
     private void clamp(){
@@ -58,7 +63,7 @@ public final class SeedJournalScreen extends Screen {
         listScroll=Math.max(0,Math.min(listScroll,Math.max(0,discovered.size()-layout.listRows())));
         recipeScroll=Math.max(0,Math.min(recipeScroll,recipeMax()));
     }
-    private int recipeMax(){return Math.max(0,(recipes.size()+layout.recipeColumns()-1)/layout.recipeColumns()-layout.recipeRows());}
+    private int recipeMax(){return Math.max(0,(visibleRecipes.size()+layout.recipeColumns()-1)/layout.recipeColumns()-layout.recipeRows());}
     @Override public void tick(){if(rules!=ClientPlantConditions.current().orElse(null))refreshRecipes();}
     @Override protected void init(){
         super.init();layout=JournalLayout.fit(width,height);tabs.clear();chapters.clear();
@@ -82,6 +87,15 @@ public final class SeedJournalScreen extends Screen {
         }).bounds(layout.firstX(),bottom,Math.max(35,Math.min(100,layout.width()-150)),18).build());
         overlayKeyButton=addRenderableWidget(Button.builder(Component.empty(),b->{awaitingOverlayKey=true;updateButtons();})
                 .bounds(layout.firstX(),layout.contentTop(),Math.min(250,layout.pageWidth()),18).build());
+        recipeSearch=addRenderableWidget(new EditBox(font,layout.firstX(),layout.contentTop(),layout.width()-28,18,
+                Component.translatable("screen.cropgenetics.journal.search")));
+        recipeSearch.setHint(Component.translatable("screen.cropgenetics.journal.search"));
+        recipeSearch.setMaxLength(80);
+        recipeSearch.setValue(searchText);
+        recipeSearch.setResponder(value->{searchText=value;
+            visibleRecipes=JournalRecipeView.matching(recipes,value,id->CropSpeciesNames.label(id).getString());
+            recipeScroll=0;updateButtons();
+        });
         if(embeddedClose!=null)addRenderableWidget(Button.builder(Component.translatable("screen.cropgenetics.journal.return_analyzer"),b->onClose())
                 .bounds(layout.left()+layout.width()-122,bottom,108,18).build());
         refreshRecipes();
@@ -97,6 +111,9 @@ public final class SeedJournalScreen extends Screen {
         if(overlayKeyButton!=null){overlayKeyButton.visible=section==Section.GUIDE&&guidePage==3;
             overlayKeyButton.setMessage(awaitingOverlayKey?Component.translatable("screen.cropgenetics.overlay_key_waiting"):
                     Component.translatable("screen.cropgenetics.overlay_key_current",CropGeneticsClient.TOGGLE_CROP_OVERLAY.getTranslatedKeyMessage()));}
+        if(recipeSearch!=null){recipeSearch.visible=section==Section.RECIPES;
+            if(!recipeSearch.visible)recipeSearch.setFocused(false);
+        }
     }
     @Override public void onClose(){if(embeddedClose!=null)embeddedClose.run();else super.onClose();}
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
@@ -183,40 +200,46 @@ public final class SeedJournalScreen extends Screen {
         return rules.plants().stream().filter(p->p.plantId().equals(selectedSpecies)).findFirst().map(PlantConditionRows::plant).orElse(List.of());
     }
     private void recipes(GuiGraphics g,int mx,int my){
-        heading(g,Component.translatable("screen.cropgenetics.journal.offspring_count",recipes.size()),layout.firstX(),layout.top()+39,layout.width()-28);
-        if(recipes.isEmpty()){fitText(g,Component.translatable(rules==null?"jei.cropgenetics.conditions.pending":"screen.cropgenetics.journal_no_mutations"),layout.firstX(),layout.contentTop()+15,layout.width()-28,.85F);return;}
-        int columns=layout.recipeColumns(),w=(layout.width()-34)/columns,first=recipeScroll*columns;
-        for(int i=0;i<layout.recipeRows()*columns&&first+i<recipes.size();i++){
-            int x=layout.firstX()+(i%columns)*w,y=layout.contentTop()+(i/columns)*52;
-            recipeCard(g,recipes.get(first+i),x,y,w-5,mx,my);
+        heading(g,Component.translatable("screen.cropgenetics.journal.progress",JournalRecipeView.discoveredCount(recipes),recipes.size()),layout.firstX(),layout.top()+39,layout.width()-28);
+        if(visibleRecipes.isEmpty()){
+            String message=recipes.isEmpty()?(rules==null?"jei.cropgenetics.conditions.pending":"screen.cropgenetics.journal_no_mutations"):
+                    "screen.cropgenetics.journal.no_match";
+            fitText(g,Component.translatable(message),layout.firstX(),layout.recipeTop()+15,layout.width()-28,1F);
+            return;
         }
-        scrollbar(g,layout.left()+layout.width()-16,layout.contentTop(),layout.contentHeight(),recipeScroll,recipeMax());
+        int columns=layout.recipeColumns(),w=(layout.width()-34)/columns,first=recipeScroll*columns;
+        for(int i=0;i<layout.recipeRows()*columns&&first+i<visibleRecipes.size();i++){
+            int x=layout.firstX()+(i%columns)*w,y=layout.recipeTop()+(i/columns)*layout.recipeRowHeight();
+            recipeCard(g,visibleRecipes.get(first+i),x,y,w-5,mx,my);
+        }
+        scrollbar(g,layout.left()+layout.width()-16,layout.recipeTop(),layout.recipeHeight(),recipeScroll,recipeMax());
     }
     private void recipeCard(GuiGraphics g,JournalRecipeView.OffspringRecipe recipe,int x,int y,int w,int mx,int my){
-        g.fill(x,y,x+w,y+49,0xFFE1D0AD);g.fill(x+1,y+1,x+w-1,y+48,0xFFF8EFD9);
+        g.fill(x,y,x+w,y+41,0xFFE1D0AD);g.fill(x+1,y+1,x+w-1,y+40,0xFFF8EFD9);
         String[] ids={recipe.parent(),recipe.otherParent(),recipe.child()};
         for(int i=0;i<3;i++){
             int center=x+w*(2*i+1)/6;
             if(ids[i]==null)g.drawCenteredString(font,"?",center,y+7,0x796342);else g.renderItem(iconFor(ids[i]),center-8,y+3);
             Component name=ids[i]==null?Component.translatable("screen.cropgenetics.journal.hidden_species"):CropSpeciesNames.label(ids[i]);
-            var lines=font.split(name,Math.max(12,(int)((w/3-6)/.7F)));
-            g.pose().pushPose();g.pose().translate(center,y+23,0);g.pose().scale(.7F,.7F,1);
-            for(int j=0;j<Math.min(3,lines.size());j++)g.drawString(font,lines.get(j),-font.width(lines.get(j))/2,j*10,i==2?0x34502A:0x49301C,false);
-            g.pose().popPose();
-            if(mx>=center-w/6&&mx<center+w/6&&my>=y&&my<y+49)tooltips.offer(List.of(name),0);
+            var lines=font.split(name,Math.max(12,w/3-6));
+            for(int j=0;j<Math.min(2,lines.size());j++)g.drawString(font,lines.get(j),center-font.width(lines.get(j))/2,y+22+j*9,i==2?0x34502A:0x49301C,false);
+            if(mx>=center-w/6&&mx<center+w/6&&my>=y&&my<y+41)tooltips.offer(List.of(name),0);
+            if(ids[i]!=null)drawSoilBadge(g,ids[i],center,y,mx,my);
         }
-        if(recipe.child()!=null && rules!=null) rules.plants().stream().filter(p->p.plantId().equals(recipe.child())).findFirst().ifPresent(plant->{
+        g.drawString(font,"+",x+w/3-3,y+7,0x796342,false);
+        int ax=x+w*2/3-5;g.fill(ax,y+10,ax+10,y+11,0xFF796342);g.fill(ax+7,y+8,ax+8,y+13,0xFF796342);g.fill(ax+8,y+9,ax+9,y+12,0xFF796342);
+    }
+    private void drawSoilBadge(GuiGraphics g,String id,int center,int y,int mx,int my){
+        if(rules==null)return;
+        rules.plants().stream().filter(p->p.plantId().equals(id)).findFirst().ifPresent(plant->{
             var rows=PlantConditionRows.plant(plant);var soil=rows.get(0);
             if(!soil.icons().isEmpty()){
                 var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(soil.icons().get(0)));
-                item.ifPresent(value->{g.pose().pushPose();g.pose().translate(x+w-13,y+2,0);g.pose().scale(.6F,.6F,1);g.renderItem(new ItemStack(value),0,0);g.pose().popPose();});
-                if(mx>=x+w-15&&mx<x+w&&my>=y&&my<y+16)tooltips.offer(
-                        rows.stream().<Component>map(r->r.label().copy().append(": ").append(r.value())).toList(),1);
-            }
+                item.ifPresent(value->{g.pose().pushPose();g.pose().translate(center+8,y+3,0);g.pose().scale(.45F,.45F,1);g.renderItem(new ItemStack(value),0,0);g.pose().popPose();});
+            } else g.drawString(font,"S",center+9,y+3,0x796342,false);
+            if(mx>=center+7&&mx<center+17&&my>=y+2&&my<y+13)tooltips.offer(
+                    rows.stream().<Component>map(r->r.label().copy().append(": ").append(r.value())).toList(),1);
         });
-        g.drawString(font,"+",x+w/3-3,y+7,0x796342,false);
-        // Draw the arrow geometrically: independent of missing Unicode font glyphs.
-        int ax=x+w*2/3-5;g.fill(ax,y+10,ax+10,y+11,0xFF796342);g.fill(ax+7,y+8,ax+8,y+13,0xFF796342);g.fill(ax+8,y+9,ax+9,y+12,0xFF796342);
     }
     private void scrollbar(GuiGraphics g,int x,int y,int h,int value,int max){
         if(max<=0)return;g.fill(x,y,x+3,y+h,0xFFBAA67D);int thumb=Math.max(12,h/4),sy=y+(h-thumb)*Math.max(0,Math.min(max,value))/max;g.fill(x,sy,x+3,sy+thumb,0xFF675039);

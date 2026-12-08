@@ -13,7 +13,10 @@ record JournalLayout(int left,int top,int width,int height,boolean spread) {
     int contentHeight(){return Math.max(1,height-102);}
     int listRows(){return Math.max(1,contentHeight()/22);}
     int recipeColumns(){return width>=300?2:1;}
-    int recipeRows(){return Math.max(1,contentHeight()/52);}
+    int recipeTop(){return contentTop()+22;}
+    int recipeHeight(){return Math.max(1,contentHeight()-22);}
+    int recipeRowHeight(){return Math.min(43,recipeHeight());}
+    int recipeRows(){return Math.max(1,recipeHeight()/recipeRowHeight());}
     int chapterY(){return top+height-48;}
     int chapterWidth(){return Math.max(1,(width-28)/5);}
     int guideHeight(int contentTop){return Math.max(1,chapterY()-5-contentTop);}

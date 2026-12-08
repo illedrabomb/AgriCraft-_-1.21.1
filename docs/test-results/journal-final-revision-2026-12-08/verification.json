@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "baseCommit": "40cc63473a034ae0e5763b947ed37e480bf3963f",
+  "version": "0.2.27-alpha",
+  "mainTests": {
+    "failures": 0,
+    "skipped": 0,
+    "tests": 293,
+    "errors": 0
+  },
+  "pamTests": {
+    "failures": 0,
+    "skipped": 0,
+    "tests": 20,
+    "errors": 0
+  },
+  "mainJarSha256": "98ceca5eb707883a4fed2c6f5dfe857d63b3c6d41b1848e345c8812c23aad320",
+  "pamJarSha256": "30c55d08ad699172ac45fb92f40ef179edcfb96fe04f3d0121d8d03e0e09ea54",
+  "addonCoreVersionRange": "[0.2.27-alpha]",
+  "versionGuard": "UPGRADE on server and client for both JARs",
+  "installation": "NOT_PERFORMED",
+  "visualGameplayTest": "NOT_PERFORMED"
+}

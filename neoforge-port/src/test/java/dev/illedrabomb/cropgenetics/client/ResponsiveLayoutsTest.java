@@ -18,7 +18,7 @@ class ResponsiveLayoutsTest {
         for(var l:new JournalLayout[]{small,large,JournalLayout.fit(320,180)}){
             assertTrue(l.contentTop()+l.contentHeight()<l.navigationY());
             assertTrue(l.listRows()*22<=l.contentHeight());
-            assertTrue(l.recipeRows()*52<=l.contentHeight());
+            assertTrue(l.recipeRows()*l.recipeRowHeight()<=l.recipeHeight());
         }
     }
 }
