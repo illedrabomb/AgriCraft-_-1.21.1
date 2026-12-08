@@ -1,10 +1,15 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Journal-Nachtest v1.20 (08.12.2026):** 4/4 Nutzer-PASS auf dem dedizierten
+Server, 0 fail/open. Das Suite-Feld `Singleplayer-Testwelt` war falsch;
+der Nutzer bestätigte den Servermodus. Mehrere Kinder aus Karotte + Kartoffel
+sind unterschiedliche Rezepte. [Auswertung](USER_PLAYTEST_V120_2026-12-08.md).
+
 **Journal-Revision Version 1 (08.12.2026):** Rezeptsuche, Fortschrittszähler,
 kompaktere Karten, sichtbare Bodenbedingungen und Bodenhilfe im Kandidaten
 0.2.27-alpha. 293/293 Hauptmod-/20/20 Pam-Tests und beide Builds grün.
 Minecraft-GUI-Nachtest [v1.20](test-tracker/CropGenetics-Journal-Nachtest-2026-12-08-v1.20.json)
-offen. Hauptmod/Pam-Add-on 0.2.27-alpha auf Client und Testserver installiert;
+laut Nutzerexport bestanden. Hauptmod/Pam-Add-on 0.2.27-alpha auf Client und Testserver installiert;
 dedizierter Server mit beiden Versionen gestartet.
 [Revision](JOURNAL_FINAL_REVISION_2026-12-08.md).
 

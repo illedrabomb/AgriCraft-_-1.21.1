@@ -1,11 +1,18 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Nutzerexport Journal v1.20 (08.12.2026): 4/4 pass, 0 fail/open.** Der Nutzer
+bestätigte den dedizierten Server als Testumgebung; das alte Suite-Feld
+`Singleplayer-Testwelt` ist falsch. Der Screenshot mit mehreren
+Karotte/Kartoffel-Karten zeigt verschiedene Kinder, keine identischen Rezepte.
+[Auswertung und Belege](USER_PLAYTEST_V120_2026-12-08.md). Keine neue JAR oder
+pauschale 1.0-Abnahme durch diesen Export.
+
 **Letzte Journal-Revision für Version 1, Kandidat 0.2.27-alpha (08.12.2026):** Rezeptsuche
 über sichtbare Namen, Fortschritt, kompaktere Karten, Bodenhinweise je sichtbarer
 Art und ergänzte Bodenpflegehilfe. 293/293 Hauptmod- und 20/20 Pam-Tests sowie
 beide JAR-Builds grün. Hauptmod/Pam-Add-on 0.2.27-alpha auf Client G: und
 Testserver installiert; Server mit beiden Versionen gestartet. Visuelle
-Spielabnahme v1.20 steht noch aus.
+Spielabnahme v1.20 ist inzwischen als Nutzer-PASS dokumentiert (siehe oben).
 [Umfang](JOURNAL_FINAL_REVISION_2026-12-08.md) ·
 [Nachtests v1.20](test-tracker/CropGenetics-Journal-Nachtest-2026-12-08-v1.20.json) ·
 [Patchouli als mögliche Version-1.1-Aufgabe](TODO_V1_1_BOOK.md).

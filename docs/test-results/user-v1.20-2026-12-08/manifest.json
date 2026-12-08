@@ -1,0 +1,21 @@
+{
+  "sourceZip": "test-results-2026-12-08 (1).zip",
+  "sourceSha256": "6e383f3389f638f95a4d4bec0432beaacb47833b3ddb693ed616a09afd68864b",
+  "exportedAtUtc": "2026-12-08T09:50:30.170Z",
+  "suiteId": "cropgenetics-journal-0227-20261208-v1.20",
+  "suiteFingerprint": "crc32-2866da05",
+  "entries": {
+    "results.json": {
+      "sha256": "336d993fcdf5142c5bf120f34207e62d51ac2803d6621fc55be2d22fe30f132d",
+      "bytes": 1209
+    },
+    "suite.json": {
+      "sha256": "02163673a5174986cb3ddc24e849143de053d6800c71bad95c3ab52d5fa2ddb2",
+      "bytes": 5336
+    },
+    "screenshots/JOURNAL-PROGRESS-SEARCH-0227/shot-1796723230760-orkzmrn2yrc.png": {
+      "sha256": "72dfc29f6e92d238aae84ab4a29e0558aaba6e6d2903544c7b67dba891922c59",
+      "bytes": 17963
+    }
+  }
+}

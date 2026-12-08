@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-journal-0227-20261208-v1.20",
+  "suiteFingerprint": "crc32-2866da05",
+  "suiteTitle": "Crop Genetics 0.2.27-alpha – Buch verständlich bedienen",
+  "exportedAt": "2026-12-08T09:50:30.170Z",
+  "tester": "",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.27-alpha",
+    "pamAddon": "0.2.27-alpha",
+    "pamCrops": "1.0.9",
+    "mode": "Singleplayer-Testwelt"
+  },
+  "results": {
+    "JOURNAL-CHAPTERS-0227": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "JOURNAL-PROGRESS-SEARCH-0227": {
+      "status": "pass",
+      "comment": "ja aber hier gibt es doppelungen z.b. mit potato und carrot... was ist da der unterschied?",
+      "screenshots": [
+        {
+          "id": "shot-1796723230760-orkzmrn2yrc",
+          "file": "screenshots/JOURNAL-PROGRESS-SEARCH-0227/shot-1796723230760-orkzmrn2yrc.png",
+          "caption": ""
+        }
+      ]
+    },
+    "JOURNAL-CARDS-SOIL-0227": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "JOURNAL-SCALE-SOIL-0227": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    }
+  }
+}

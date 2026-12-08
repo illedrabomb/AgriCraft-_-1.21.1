@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-journal-0227-20261208-v1.20",
+  "title": "Crop Genetics 0.2.27-alpha – Buch verständlich bedienen",
+  "description": "Vier offene Sichtprüfungen der Buch-Revision. Erst nach Installation von Hauptmod und Pam-Add-on 0.2.27-alpha ausführen. Bisherige bestandene Funktionstests bleiben gültig; hier sind keine Ergebnisse vorausgefüllt.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.27-alpha",
+    "pamAddon": "0.2.27-alpha",
+    "pamCrops": "1.0.9",
+    "mode": "Singleplayer-Testwelt"
+  },
+  "tests": [
+    {
+      "id": "JOURNAL-CHAPTERS-0227",
+      "category": "Buch-Bedienung",
+      "title": "Kapitel und beide Buchseiten sind sichtbar nutzbar",
+      "summary": "Die Anleitung hat direkt anwählbare Kapitel und verteilt Inhalt auf beide sichtbaren Seiten.",
+      "steps": [
+        "Journal öffnen. Unten nacheinander Start, Gene, Zucht, Anzeige und Boden anklicken. ERWARTET: Jeder Knopf öffnet sofort sein Kapitel; der aktuell geöffnete Knopf ist erkennbar. Beim Darüberfahren erscheint der volle Kapitelname.",
+        "Bei einer üblichen GUI-Größe Start und Boden ansehen. ERWARTET: Text nutzt beide sichtbaren Buchseiten. Werkzeugbilder gehören nur zu Start. Lange Abschnitte lassen sich mit dem Mausrad vollständig lesen; Text liegt nicht auf der Buchfalte oder den Kapitelknöpfen.",
+        "Unter Pflanzen eine Art auswählen, dann zu Rezepte wechseln. ERWARTET: Die Pflanzenansicht hat eine erkennbare Buchmitte. Listen lassen sich mit Mausrad/Scrollbalken bedienen; unten stehen keine irreführenden Listenpfeile mehr."
+      ],
+      "expected": "Alle fünf Kapitel und Inhalte sind erreichbar, beide Seiten lesbar, keine überflüssigen Listenpfeile.",
+      "commands": []
+    },
+    {
+      "id": "JOURNAL-PROGRESS-SEARCH-0227",
+      "category": "Zuchtrezepte",
+      "title": "Fortschritt und Suche zeigen nur bereits sichtbare Pflanzen",
+      "summary": "Der Zähler nennt entdeckte von allen Kombinationen; die Suche verrät keine verdeckten Namen.",
+      "steps": [
+        "Ein Journal mit mindestens einer entdeckten Art öffnen und Rezepte wählen. ERWARTET: Oben steht ein Zähler im Format entdeckt / insgesamt. Er zählt Zuchtkombinationen, nicht Pflanzenarten. Eine Kombination mit vertauschten Eltern wird nur einmal gezählt.",
+        "Im Suchfeld den Namen einer auf einer Karte sichtbaren Pflanze eingeben, zum Beispiel Karotte. ERWARTET: Karten mit dieser Pflanze als sichtbarem Elternteil oder sichtbarem Kind bleiben auffindbar. Der Fortschrittszähler bleibt auf den Gesamtbestand bezogen.",
+        "Mit einem noch nicht entdeckten Kind suchen. ERWARTET: Seine verdeckte Karte darf durch den geheimen Namen nicht als Treffer erscheinen. Fragezeichen und verdeckte Namen bleiben verdeckt. Suche leeren: Alle vorherigen Karten sind wieder da."
+      ],
+      "expected": "Suche und Zähler arbeiten mit den sichtbaren Rezepten, ohne unbekannte Pflanzennamen preiszugeben.",
+      "commands": []
+    },
+    {
+      "id": "JOURNAL-CARDS-SOIL-0227",
+      "category": "Zuchtrezepte",
+      "title": "Kompakte Karten und Bodenhinweise für sichtbare Pflanzen",
+      "summary": "Karten sind dichter, Namen bleiben lesbar und jede sichtbare Art erklärt ihren Boden.",
+      "steps": [
+        "Eine bekannte Rezeptkombination mit sichtbaren beiden Eltern und Kind öffnen. ERWARTET: Bei einer GUI-Fläche ab ungefähr 640×360 Punkten passen mehr als drei Kartenreihen auf die Rezeptseite. Kurze Namen stehen in voller Minecraft-Schriftgröße; lange Namen sind mit ihrem vollständigen Namen im Tooltip lesbar.",
+        "Nacheinander auf die kleinen Bodenhinweise bei Elternteil 1, Elternteil 2 und Kind zeigen. ERWARTET: Jeder sichtbare Teilnehmer hat einen eigenen Hinweis; der Tooltip nennt seine zugehörigen Bodenbedingungen.",
+        "Eine Rezeptkarte mit Fragezeichen ansehen. ERWARTET: Bei verdeckten Eltern oder Kindern erscheint auch kein Bodenhinweis oder Tooltip, der ihre Identität/Bodenanforderung verrät."
+      ],
+      "expected": "Kompakte Karten zeigen die öffentlichen Bodenbedingungen aller sichtbaren Teilnehmer ohne Geheimnisleck.",
+      "commands": []
+    },
+    {
+      "id": "JOURNAL-SCALE-SOIL-0227",
+      "category": "Lesbarkeit und Hilfe",
+      "title": "Schrift, Klickflächen und Bodenpflege bei GUI-Skalen prüfen",
+      "summary": "Das Buch bleibt bei verschiedenen GUI-Skalen lesbar und die Hilfe beschreibt echte Pflegeaktionen.",
+      "steps": [
+        "In Minecraft zwei GUI-Skalierungen einstellen und das Journal jedes Mal neu öffnen. ERWARTET: Kapitelknöpfe, Suchfeld, Karten, Tooltips und Scrollbereiche passen auf den Bildschirm. Namen sind nicht deutlich unschärfer als die übrige Minecraft-Schrift.",
+        "Kapitel Boden öffnen. ERWARTET: Der Bodenprüfer, Wasserbeet, Wassereimer auf Crop Sticks und Knochenmehl zur Nährstoffpflege werden erklärt. Eine frei nutzbare Säurebehandlung wird nicht behauptet.",
+        "Wenn ein Hinweis abgeschnitten oder unscharf ist, einen Screenshot mit eingestellter GUI-Skalierung hinzufügen und den Fall als Fehler markieren."
+      ],
+      "expected": "Buch und Hilfetext sind über die getesteten GUI-Skalen verständlich und bedienbar.",
+      "commands": []
+    }
+  ]
+}
