@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "cropgenetics-gesamtpaket-0226-20261208-v1.19",
+  "suiteFingerprint": "crc32-e9b44273",
+  "suiteTitle": "Crop Genetics 0.2.26-alpha – Nachprüfung einschließlich GUI-Ebenen",
+  "exportedAt": "2026-12-08T08:28:27.575Z",
+  "tester": "",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "modVersion": "0.2.26-alpha",
+    "pamAddon": "0.2.26-alpha",
+    "pamCrops": "1.0.9",
+    "mode": "Singleplayer-Testwelt"
+  },
+  "results": {
+    "JOURNAL-HIDDEN-VANILLA": {
+      "status": "pass",
+      "comment": "- ja es gibt jetzt scrollen.... aber wie du sehen kannst. es ist noch sehr viel platz bei Guide... wo man trotzdem scrollen soll... die zwei buchseiten Teilung hat mir eigentlich gut gefallen.\n- bei den Plants ist im leeren zustadn alles okay. wenn es gefüllt ist, kommen die pfeile nach rechts und links dazu, die bei einer Scrollansicht keinen Sinn machen.\n- for the example bambuu the split-screen/half page is also missing. but the design is quit good\n- für die filled recepies will ich den entsprechenden boden für jeden seed angezeigt bekommen und nicht nur für das Kind. \n- Außerdem soll man dort filtern bzw sortieren können nach z.b. karrotte und dann werden alle angezeigt, die karotte beinhalten. \n- außerdem sind die bixen zu hoch. ich möchte mehr als 3 übereinandere sehen können. hier sind auch wieder die pfeile, die rechts links in der ansicht keinen sinn machen. \n- die zahl oben soll eine von 20 / 71 oder sowas angezeigen. also wie viele man schon gefunden hat",
+      "screenshots": [
+        {
+          "id": "shot-1796716520028-53kdgvmtmrn",
+          "file": "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796716520028-53kdgvmtmrn.png",
+          "caption": "(leeres Buch (Guide)"
+        },
+        {
+          "id": "shot-1796716534131-6sff8jcxtsk",
+          "file": "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796716534131-6sff8jcxtsk.png",
+          "caption": "leeres buch (Plants)"
+        },
+        {
+          "id": "shot-1796716545924-bjfq0q7yy6o",
+          "file": "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796716545924-bjfq0q7yy6o.png",
+          "caption": "leeres Buch (recepies)"
+        },
+        {
+          "id": "shot-1796716583701-vcmjzdow8oh",
+          "file": "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796716583701-vcmjzdow8oh.png",
+          "caption": "im Analyzer (Plants)"
+        },
+        {
+          "id": "shot-1796717309948-zhnz4aaxaj",
+          "file": "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796717309948-zhnz4aaxaj.png",
+          "caption": "Plants (example Bambuu)"
+        },
+        {
+          "id": "shot-1796717391463-xahg0z6hj4",
+          "file": "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796717391463-xahg0z6hj4.png",
+          "caption": "Recepies (filled)"
+        }
+      ]
+    },
+    "UI-JOURNAL-ILLUSTRATED": {
+      "status": "pass",
+      "comment": "mit kleinere Gui skalierung sind die texte unscharf",
+      "screenshots": [
+        {
+          "id": "shot-1796718065773-lhj6zgkdxvp",
+          "file": "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796718065773-lhj6zgkdxvp.png",
+          "caption": "skaling"
+        }
+      ]
+    },
+    "ANALYZER-RESPONSIVE": {
+      "status": "pass",
+      "comment": "siehe bild \"skaling\" im vorherigen Task",
+      "screenshots": []
+    },
+    "JEI-CONDITIONS-TABLE": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    },
+    "WATER-PAD": {
+      "status": "pass",
+      "comment": "der boden analzer funktioniert zwar. aber es gibt im Guide keine Infos zu den Bodenwerten und wie man die werte ändern kann\n",
+      "screenshots": []
+    },
+    "GENETIC-SEED-MARKER": {
+      "status": "pass",
+      "comment": "",
+      "screenshots": []
+    }
+  }
+}

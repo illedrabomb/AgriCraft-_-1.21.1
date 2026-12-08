@@ -1,5 +1,16 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Nutzerexport v1.19 (08.12.2026): alle 6 Nachtests pass, 0 fail/open.**
+Suite und Fingerabdruck exakt geprüft, sieben Screenshots archiviert. Umgebung
+laut Export Singleplayer 0.2.26. Frühere 14 Nutzer-PASS bleiben dokumentiert.
+Weitere Kommentare noch offen: Zwei-Seiten-Buchlayout, passendere Navigation,
+Böden aller sichtbaren Rezeptbeteiligten, Rezeptfilter/-sortierung, kompaktere
+Karten, Entdeckt/Gesamt-Zähler, Schriftklarheit und auffindbare Bodenpflegehilfe.
+Die bestehende Bodenhilfe ist auf Guide-Seite 5/5, aber nicht ausreichend
+auffindbar/vollständig. [Auswertung und Belege](USER_PLAYTEST_V119_2026-12-08.md).
+Nur Auswertung, keine neue JAR oder automatisch erteilte 1.0-Freigabe.
+
+
 **0.2.26 installiert und Server geprüft (08.12.2026):** Hauptmod/Pam-Add-on
 auf Client G: und Testserver identisch aktualisiert, Vorgänger und Welt gesichert.
 17 Installer-/Guard-Tests grün; Versionen/TOML/SHA unabhängig nachgelesen.

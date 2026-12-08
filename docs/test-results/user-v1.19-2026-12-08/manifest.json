@@ -1,0 +1,26 @@
+{
+  "sourceZip": "C:\\Users\\tinob\\Downloads\\test-results-2026-12-08.zip",
+  "sourceZipSha256": "a9d755446cc3e1becc296d3c5f57cb1f84740f52a78ccaa0a9c66af16e3b2b84",
+  "exportedAt": "2026-12-08T08:28:27.575Z",
+  "sourceCommit": "efe6dd19b41874aaaee3d91577742498f1099f24",
+  "suiteId": "cropgenetics-gesamtpaket-0226-20261208-v1.19",
+  "suiteFingerprint": "crc32-e9b44273",
+  "suiteMatchesRepository": true,
+  "resultOrigin": "USER_REPORTED_SINGLEPLAYER",
+  "counts": {
+    "pass": 6
+  },
+  "screenshotCount": 7,
+  "automatedGameplayExecutedThisReview": false,
+  "files": {
+    "results.json": "cb74339329dbe37bfa36036d340c91d98ea61c8251d0949bc933718969b04b76",
+    "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796716520028-53kdgvmtmrn.png": "da5c60c0f8e1ab1cf264f7c78e8acfa40cd3fa1f5746883abf85967e66094e24",
+    "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796716534131-6sff8jcxtsk.png": "1da1cc995485d90e63260d7612ee3af7c44124b2d491a42b77afb719b980a4d9",
+    "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796716545924-bjfq0q7yy6o.png": "3d38c1fb508c1a86f1482a00a6dd07100f43e6a3715d4d530be63996d27d36c5",
+    "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796716583701-vcmjzdow8oh.png": "53798e5401000ec70035a9a57697d422a5e3cfa04ff9995d355475ef16a8f44e",
+    "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796717309948-zhnz4aaxaj.png": "1e241592eaddffba0ff7ff7cbe6076fd02cdcf13dfa90a22d456096187492431",
+    "screenshots/JOURNAL-HIDDEN-VANILLA/shot-1796717391463-xahg0z6hj4.png": "632f8891ff691d2c9137fde7fc9f1a73044d5f764e0af63ca56722e3b7c34f6d",
+    "screenshots/UI-JOURNAL-ILLUSTRATED/shot-1796718065773-lhj6zgkdxvp.png": "b128b601be2d29c52db9fdf748a18e9c131b3a470e488392967d7c2f68f26df2",
+    "suite.json": "9d6bc3ea0528932dae430e1b78e287a0f4982d8ae8403eb7f4006b6e1102e01c"
+  }
+}
