@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.illedrabomb.cropgenetics.client.GuideColumnFlowTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T08:41:13.273Z" hostname="DESKTOP-WORKSTA" time="0.012">
+  <properties/>
+  <testcase name="introductoryTextAndToolsUseBothPagesWithoutAnUnnecessaryScrollbar()" classname="dev.illedrabomb.cropgenetics.client.GuideColumnFlowTest" time="0.004"/>
+  <testcase name="aTallWindowStillDistributesContentAcrossBothVisiblePages()" classname="dev.illedrabomb.cropgenetics.client.GuideColumnFlowTest" time="0.0"/>
+  <testcase name="chapterControlsAndBodyFitEverySupportedGuiSize()" classname="dev.illedrabomb.cropgenetics.client.GuideColumnFlowTest" time="0.004"/>
+  <testcase name="longChaptersStayReachableInCompactAndSpreadViewsWithoutOverlappingBlocks()" classname="dev.illedrabomb.cropgenetics.client.GuideColumnFlowTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

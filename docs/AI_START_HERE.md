@@ -1,5 +1,12 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Journal-Navigation im Quellstand vorbereitet (08.12.2026):** Fünf direkt
+anwählbare Kapitel, Guide über beide Buchseiten und keine Listenpfeile mehr.
+292/292 Hauptmod-JUnit-Tests grün; kein JAR-Build und keine Spielabnahme.
+Client und Server laufen weiter mit 0.2.26-alpha. Vor Auslieferung neue
+eingebettete Version vergeben. Die übrigen v1.19-UX-Punkte bleiben offen.
+[Änderung und Belege](JOURNAL_CHAPTER_NAVIGATION_2026-12-08.md).
+
 **Nutzerexport v1.19 (08.12.2026): alle 6 Nachtests pass, 0 fail/open.**
 Suite und Fingerabdruck exakt geprüft, sieben Screenshots archiviert. Umgebung
 laut Export Singleplayer 0.2.26. Frühere 14 Nutzer-PASS bleiben dokumentiert.

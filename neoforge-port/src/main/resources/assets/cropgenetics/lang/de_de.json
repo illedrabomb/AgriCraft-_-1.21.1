@@ -221,5 +221,10 @@
   "conditions.cropgenetics.basin": "Gefülltes Wasserbeet; Robustheitstoleranz beachten.",
   "conditions.cropgenetics.site.sugar_cane_adjacent_water": "Wasser neben dem tragenden Boden",
   "conditions.cropgenetics.site.cactus_clear_sides": "Kaktus-Standortregeln",
-  "conditions.cropgenetics.site.mushroom_darkness_exemption": "Dunkelheit oder geeigneter Pilzboden"
+  "conditions.cropgenetics.site.mushroom_darkness_exemption": "Dunkelheit oder geeigneter Pilzboden",
+  "screen.cropgenetics.journal.chapter.0": "Start",
+  "screen.cropgenetics.journal.chapter.1": "Gene",
+  "screen.cropgenetics.journal.chapter.2": "Zucht",
+  "screen.cropgenetics.journal.chapter.3": "Anzeige",
+  "screen.cropgenetics.journal.chapter.4": "Boden"
 }

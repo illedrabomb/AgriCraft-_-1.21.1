@@ -221,5 +221,10 @@
   "conditions.cropgenetics.basin": "Filled water bed; check Strength tolerance.",
   "conditions.cropgenetics.site.sugar_cane_adjacent_water": "Water beside the supporting soil",
   "conditions.cropgenetics.site.cactus_clear_sides": "Cactus site rules",
-  "conditions.cropgenetics.site.mushroom_darkness_exemption": "Darkness, or a permitted mushroom soil"
+  "conditions.cropgenetics.site.mushroom_darkness_exemption": "Darkness, or a permitted mushroom soil",
+  "screen.cropgenetics.journal.chapter.0": "Start",
+  "screen.cropgenetics.journal.chapter.1": "Genes",
+  "screen.cropgenetics.journal.chapter.2": "Breeding",
+  "screen.cropgenetics.journal.chapter.3": "Display",
+  "screen.cropgenetics.journal.chapter.4": "Soil"
 }

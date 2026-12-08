@@ -14,5 +14,8 @@ record JournalLayout(int left,int top,int width,int height,boolean spread) {
     int listRows(){return Math.max(1,contentHeight()/22);}
     int recipeColumns(){return width>=300?2:1;}
     int recipeRows(){return Math.max(1,contentHeight()/52);}
+    int chapterY(){return top+height-48;}
+    int chapterWidth(){return Math.max(1,(width-28)/5);}
+    int guideHeight(int contentTop){return Math.max(1,chapterY()-5-contentTop);}
     int navigationY(){return top+height-26;}
 }

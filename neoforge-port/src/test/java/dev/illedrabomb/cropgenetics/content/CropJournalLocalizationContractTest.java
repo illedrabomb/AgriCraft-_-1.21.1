@@ -41,6 +41,7 @@ class CropJournalLocalizationContractTest {
         for (String locale : Set.of("en_us", "de_de")) {
             JsonObject entries = language(locale);
             for (int page = 0; page < 5; page++) {
+                assertNonEmpty(entries, "screen.cropgenetics.journal.chapter." + page);
                 for (int line = 0; line < 6; line++) {
                     assertNonEmpty(entries, "screen.cropgenetics.guide_" + page + "_" + line);
                 }

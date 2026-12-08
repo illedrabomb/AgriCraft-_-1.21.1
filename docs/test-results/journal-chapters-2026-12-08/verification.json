@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-08",
+  "baseCommit": "64ec09f0521d708eae4351444a00b4db8b5c9bf9",
+  "coreTests": {
+    "tests": 292,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": "gradle --no-daemon :test",
+  "jarBuild": "NOT_PERFORMED",
+  "installation": "NOT_PERFORMED",
+  "visualGameplayTest": "NOT_PERFORMED",
+  "pendingRelease": "Bundle with remaining journal feedback; bump embedded versions before building/distributing changed JARs"
+}

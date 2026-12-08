@@ -1,5 +1,11 @@
 # AgriCraft NeoForge 1.21.1 – zentrale Hauptmod-Prüfliste (20.11.2026)
 
+**Journal-Kapitel und Buchspalten (08.12.2026):** Code und Übersetzungen
+angepasst; 292/292 Hauptmod-JUnit-Tests bestanden. Der manuelle GUI-Nachtest
+der neuen Navigation bleibt offen. Kein neuer JAR-Build/Client- oder
+Serveraustausch; installiert bleibt 0.2.26-alpha.
+[Umsetzung und Belege](JOURNAL_CHAPTER_NAVIGATION_2026-12-08.md).
+
 **Nutzerexport v1.19 (08.12.2026): alle 6 Nachtests pass, 0 fail/open.**
 Suite und Fingerabdruck exakt geprüft, sieben Screenshots archiviert. Umgebung
 laut Export Singleplayer 0.2.26. Frühere 14 Nutzer-PASS bleiben dokumentiert.
