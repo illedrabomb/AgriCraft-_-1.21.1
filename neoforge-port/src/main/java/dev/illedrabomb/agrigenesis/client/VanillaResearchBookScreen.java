@@ -107,8 +107,14 @@ public final class VanillaResearchBookScreen extends Screen {
             String species = discoveries.get(page);
             var view = ClientPlantConditions.current().orElse(null);
             g.drawCenteredString(font, font.plainSubstrByWidth(CropSpeciesNames.label(species).getString(), half - 16), left + half / 2, top + 8, INK);
-            var plantLines = wrap(conditions(view, species), half - 22);
-            int leftHeight = 104 + plantLines.size() * 11;
+            var info = new ArrayList<>(conditions(view, species));
+            if (view != null) view.plants().stream().filter(p -> p.plantId().equals(species)).findFirst()
+                    .ifPresent(p -> info.add(Component.translatable("screen.agrigenesis.research.stages", p.stages().size())));
+            var plantLines = wrap(info, half - 22);
+            var entry = view == null ? null : view.plants().stream()
+                    .filter(p -> p.plantId().equals(species)).findFirst().orElse(null);
+            var products = entry == null ? List.<dev.illedrabomb.agrigenesis.data.PlantDefinition.HarvestProduct>of() : entry.harvestProducts();
+            int leftHeight = 106 + plantLines.size() * 11 + products.size() * 36;
             leftMax = Math.max(0, leftHeight - (bottom - 6 - start));
             leftScroll = Math.min(leftScroll, leftMax);
             g.enableScissor(left + 5, start, mid - 6, bottom - 6);
@@ -116,8 +122,25 @@ public final class VanillaResearchBookScreen extends Screen {
             picture(g, species, left + half / 2, ly + 4, 3);
             textLines(g, plantLines, left + 9, ly + 57);
             int harvestY = ly + 60 + plantLines.size() * 11;
-            g.drawString(font, Component.translatable("screen.agrigenesis.research.harvest_preview"), left + 9, harvestY, INK, false);
-            g.renderItem(ResearchBookIcons.produce(species), left + 10, harvestY + 13);
+            g.drawString(font, Component.translatable("screen.agrigenesis.research.harvest"), left + 9, harvestY, INK, false);
+            if (entry == null) {
+                g.drawString(font, Component.translatable("screen.agrigenesis.research.conditions_unavailable"), left + 9, harvestY + 13, INK, false);
+            } else {
+                int py = harvestY + 13;
+                for (var product : products) {
+                    var key = net.minecraft.resources.ResourceLocation.tryParse(product.itemId());
+                    var item = key == null ? net.minecraft.world.item.Items.AIR :
+                            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(key).orElse(net.minecraft.world.item.Items.AIR);
+                    var stack = new ItemStack(item);
+                    if (!stack.isEmpty()) g.renderItem(stack, left + 9, py);
+                    String name = stack.isEmpty() ? product.itemId() : stack.getHoverName().getString();
+                    g.drawString(font, font.plainSubstrByWidth(name, half - 40), left + 29, py, INK, false);
+                    g.drawString(font, product.minimum() + "–" + product.maximum() + " | " +
+                            String.format(java.util.Locale.ROOT, "%.1f%%", product.chance() * 100),
+                            left + 29, py + 11, INK, false);
+                    py += 36;
+                }
+            }
             g.disableScissor();
             scrollbar(g, mid - 7, start, bottom - 6, leftScroll, leftMax);
 

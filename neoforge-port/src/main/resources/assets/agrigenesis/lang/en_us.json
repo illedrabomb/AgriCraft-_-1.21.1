@@ -242,5 +242,7 @@
   "screen.agrigenesis.research.discovered": "Discovered",
   "screen.agrigenesis.research.no_crossing": "No recipes",
   "screen.agrigenesis.research.conditions_unavailable": "Conditions unavailable",
-  "screen.agrigenesis.research.harvest_preview": "Harvest icon (preview)"
+  "screen.agrigenesis.research.harvest_preview": "Harvest icon (preview)",
+  "screen.agrigenesis.research.harvest": "Harvest products (base values)",
+  "screen.agrigenesis.research.stages": "Growth stages: %s"
 }

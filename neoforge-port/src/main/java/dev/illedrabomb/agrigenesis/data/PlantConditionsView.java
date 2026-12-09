@@ -26,8 +26,18 @@ public record PlantConditionsView(List<Entry> plants, List<MutationDefinition> m
     }
 
     public record Entry(String plantId, List<String> seedItems,
-                        PlantRequirements requirements, SiteRule siteRule) {
+                        PlantRequirements requirements, SiteRule siteRule,
+                        List<Integer> stages, List<PlantDefinition.HarvestProduct> harvestProducts) {
+        public Entry(String plantId, List<String> seedItems, PlantRequirements requirements, SiteRule siteRule) {
+            this(plantId, seedItems, requirements, siteRule, List.of(), List.of());
+        }
         public Entry {
+            stages = List.copyOf(stages);
+            harvestProducts = List.copyOf(harvestProducts);
+            if (stages.size() > 64 || stages.stream().anyMatch(stage -> stage < 0 || stage > 4096)
+                    || harvestProducts.size() > 64)
+                throw new IllegalArgumentException("Invalid public harvest or stage list");
+            harvestProducts.forEach(product -> validateId(product.itemId()));
             validateId(plantId);
             seedItems = List.copyOf(seedItems);
             if (seedItems.size() > 64 || seedItems.stream().distinct().count() != seedItems.size())
@@ -84,7 +94,7 @@ public record PlantConditionsView(List<Entry> plants, List<MutationDefinition> m
                             .filter(seed -> plant.id().equals(snapshot.seedToPlant().get(seed)))
                             .distinct().sorted().toList();
                     entries.add(new Entry(plant.id(), validSeeds,
-                            plant.requirements(), siteRule(plant.id())));
+                            plant.requirements(), siteRule(plant.id()), plant.stages(), plant.harvestProducts()));
                 });
         var mutations = snapshot.mutations().values().stream()
                 .filter(m -> snapshot.plants().containsKey(m.parentA())

@@ -12,7 +12,7 @@ import java.util.Optional;
 
 /** Bounded, versioned public rules format. No item components or player data. */
 public final class PlantConditionsWire {
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
     public static final int MAX_BYTES = 262_144;
     private static final int MAX_ID = 128;
     private PlantConditionsWire() {}
@@ -27,6 +27,15 @@ public final class PlantConditionsWire {
                 writeString(out, entry.plantId());
                 writeStrings(out, entry.seedItems());
                 out.writeByte(entry.siteRule().ordinal());
+                out.writeByte(entry.stages().size());
+                for (int stage : entry.stages()) out.writeShort(stage);
+                out.writeByte(entry.harvestProducts().size());
+                for (var product : entry.harvestProducts()) {
+                    writeString(out, product.itemId());
+                    out.writeShort(product.minimum());
+                    out.writeShort(product.maximum());
+                    out.writeDouble(product.chance());
+                }
                 var rules = entry.requirements();
                 out.writeByte(rules.minLight());
                 out.writeByte(rules.maxLight());
@@ -94,6 +103,16 @@ public final class PlantConditionsWire {
                 int siteRule = in.readUnsignedByte();
                 if (siteRule >= PlantConditionsView.SiteRule.values().length)
                     throw new IllegalArgumentException("Invalid site rule");
+                int stageCount = in.readUnsignedByte();
+                if (stageCount > 64) throw new IllegalArgumentException("Too many stages");
+                var stages = new ArrayList<Integer>(stageCount);
+                for (int k = 0; k < stageCount; k++) stages.add(in.readUnsignedShort());
+                int productCount = in.readUnsignedByte();
+                if (productCount > 64) throw new IllegalArgumentException("Too many harvest products");
+                var products = new ArrayList<PlantDefinition.HarvestProduct>(productCount);
+                for (int k = 0; k < productCount; k++)
+                    products.add(new PlantDefinition.HarvestProduct(readString(in),
+                            in.readUnsignedShort(), in.readUnsignedShort(), in.readDouble()));
                 int minLight = in.readUnsignedByte();
                 int maxLight = in.readUnsignedByte();
                 int tolerance = in.readUnsignedByte();
@@ -110,7 +129,7 @@ public final class PlantConditionsWire {
                         biomesAllowed, biomesBlocked, dimensionsAllowed, dimensionsBlocked,
                         env, seasons, chemistry);
                 entries.add(new PlantConditionsView.Entry(id, seeds, rules,
-                        PlantConditionsView.SiteRule.values()[siteRule]));
+                        PlantConditionsView.SiteRule.values()[siteRule], stages, products));
             }
             int mutationCount = in.readInt();
             if (mutationCount < 0 || mutationCount > PlantConditionsView.MAX_MUTATIONS)
