@@ -76,3 +76,5 @@ Client bridge isolates Patchouli API calls; compileOnly API coordinate added (ar
 - Native prototypes: harvest item icon cycles independently; crossing component reuses canonical parent grouping and shows up to three outcome rows, masks unknown parents. Current crossing view is global rather than linked to selected plant, flattens grouped outcomes, and lacks conditions; shared selection, grouped cards and template binding remain open. No build/test execution.
 
 - Shared per-opening species selection now drives both native components; crossing rows filter by selected parent or child and reset offset when species changes. Selection clears with snapshot. Grouped visual cards and additional conditions remain pending; native template and runtime validation still open.
+
+- Native crossing prototype now displays two parent groups with up to three child icons each, cycles children, recipe variants and wrapped condition lines; conditions only for discovered parents and child. Shared paging counters affect both cards; per-card controls, clear labels and full simultaneous conditions remain open. Template not bound, native opening disabled, no tests/builds.
