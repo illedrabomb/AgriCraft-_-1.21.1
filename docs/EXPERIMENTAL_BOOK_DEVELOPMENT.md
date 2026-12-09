@@ -68,3 +68,5 @@ Client bridge isolates Patchouli API calls; compileOnly API coordinate added (ar
 - Native bridge now captures immutable per-stack snapshot on native opening, clears on new opening and failed API call, and rejects reads outside the research book. Native path remains disabled. Client tick/screen-close/logout hooks still required: current() alone cannot guarantee cleanup when no page reads occur. No builds/tests executed.
 
 - Client-only lifecycle subscriber checks the active research book each post tick and clears on logout, guarded by Patchouli presence. Tick polling cannot detect close/reopen within a single tick; exact screen transition handling and native page initialization ordering remain to verify before enabling native opening. No build/test execution.
+
+- Native plant component prototype: discovered-only selection, botanical illustration, server conditions, harvest ID and range, paged text. Not registered in a template yet. Harvest accessor names, stage indexing, component coordinates and compile compatibility require review; icons, localized names, stage gallery and empty state still open. Native opening remains disabled.
