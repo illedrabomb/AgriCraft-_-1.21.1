@@ -31,6 +31,14 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
                        MultiBufferSource buffers, int packedLight, int packedOverlay) {
         Genome genome = crop.genome();
         if (genome == null || !crop.getBlockState().getValue(CropSticksBlock.PLANTED)) return;
+        // Water pads have a basin floor at 8/16 of the supporting block.
+        // Shift the plant mesh only, preserving its growth height and gameplay position.
+        boolean recessed = crop.getLevel() != null
+                && dev.illedrabomb.agrigenesis.content.WaterPadBlock.isPad(
+                        crop.getLevel().getBlockState(crop.getBlockPos().below()));
+        poses.pushPose();
+        try {
+        if (recessed) poses.translate(0.0D, -0.5D, 0.0D);
         // New fruits grow inside the crop sticks. Render a compact vanilla fruit
         // block on the same tile, without replacing the plant or a neighbor.
         boolean isGourd = genome.plantId().equals("minecraft:melon_plant")
@@ -79,6 +87,7 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
 
         // Physical melon/pumpkin blocks are rendered by Minecraft itself.
         // Do not draw the old virtual fruit overlay on the stem.
+        } finally { poses.popPose(); }
     }
 
     private static int vanillaTint(ResourceLocation sprite, String plantId, int stage,

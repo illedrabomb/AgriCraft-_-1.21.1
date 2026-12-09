@@ -20,3 +20,5 @@
 
 Status: Nutzerwunsch für 1.1, noch nicht implementiert oder getestet. Das
 Wasserbeet in 1.0 bewässert benachbarten Acker nicht automatisch.
+
+- R09: Pflanzenrenderer auf leeren und gefüllten Water Pads um 8/16 Block abgesenkt, einschließlich internem Kürbis/Melonenfruchtmodell. Blockposition, Crop-Stick-Modell und Gameplay unverändert. Sichtbarkeit unter Wasser, Licht und Frustum-Culling im Spiel prüfen; kein Build/Test.

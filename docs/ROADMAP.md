@@ -131,3 +131,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Experimenteller Analyzer: Shift-Klick-Routing für Seeds, Bücher und Rücktransfer ins Spielerinventar ergänzt. Volle Slots, Teiltransfer, Analyse beim Merge und Client/Server-Synchronisation prüfen; kein Build/Test.
 
 - Experimenteller Analyzer: farblich getrennte Analysefläche, nummerierte Buchplätze und Genwertanzeige für analysierte Seeds ergänzt. Layout/Übersetzungen und Skalierung im Spiel prüfen; kein Build/Test.
+
+- R09: Pflanzenrenderer auf leeren und gefüllten Water Pads um 8/16 Block abgesenkt, einschließlich internem Kürbis/Melonenfruchtmodell. Blockposition, Crop-Stick-Modell und Gameplay unverändert. Sichtbarkeit unter Wasser, Licht und Frustum-Culling im Spiel prüfen; kein Build/Test.
