@@ -125,3 +125,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Farmer's Guide: einzelne bebilderte Genwert-Einträge und Analyse-Vorher/Nachher-Seite DE/EN ergänzt. Eigene Analyzer-Grafik weiterhin offen; keine festen Vererbungswahrscheinlichkeiten. Kein Build/Test.
 
 - Forschungsbücher: unveränderlicher ResearchBookSnapshot pro Öffnung eingeführt und Vanilla-GUI angebunden. Test für unabhängige Snapshots und unbekannte Mutationsergebnisse ergänzt, nicht ausgeführt. Native Patchouli-Anbindung offen.
+
+- Experimenteller Analyzer: explizit leeres BlockEntity-UpdateTag für Chunk-Watcher; persistente Inventardaten bleiben unverändert. Serverseitiger Analyse-Aufruf beim Einlegen analog zum normalen Analyzer. Multiplayer-Sichtbarkeit und Menü-Synchronisation prüfen; kein Build/Test.

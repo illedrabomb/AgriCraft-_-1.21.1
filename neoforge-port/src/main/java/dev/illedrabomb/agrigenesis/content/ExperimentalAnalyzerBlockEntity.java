@@ -26,7 +26,17 @@ public final class ExperimentalAnalyzerBlockEntity extends SeedInventoryBlockEnt
                 ? CropItems.analyzedSeedCopy(stack) : stack);
     }
 
-    @Override protected void onStored(int slot, ItemStack stack) { reconcileBooks(); }
+    // No world renderer consumes inventory data. Only an authorized open menu
+    // receives the real stacks; chunk watchers receive an empty update tag.
+    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return new net.minecraft.nbt.CompoundTag();
+    }
+
+    @Override protected void onStored(int slot, ItemStack stack) {
+        if (level == null || level.isClientSide || !CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()) return;
+        if (slot == 0 && !stack.isEmpty()) CropItems.analyzeSeed(stack);
+        reconcileBooks();
+    }
 
     void reconcileBooks() {
         if (level == null || level.isClientSide || !CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()) return;
