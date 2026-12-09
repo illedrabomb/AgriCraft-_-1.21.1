@@ -4,6 +4,14 @@
   "icon": "minecraft:water_bucket",
   "pages": [
     {
+      "type": "patchouli:image",
+      "images": [
+        "agrigenesis:textures/gui/book/bed_types.png"
+      ],
+      "title": "Bed types",
+      "text": "Left dry, middle water, right straw."
+    },
+    {
       "type": "patchouli:spotlight",
       "item": "minecraft:dirt",
       "text": "Empty bed: DRY. It does not irrigate neighbors."
@@ -12,6 +20,14 @@
       "type": "patchouli:spotlight",
       "item": "minecraft:water_bucket",
       "text": "Fill an empty bed with a water bucket. A full bed is WATERY and irrigates eight neighbors at the same height. Drain it with an empty bucket."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "agrigenesis:textures/gui/book/bed_irrigation.png"
+      ],
+      "title": "Irrigation",
+      "text": "Top view: eight neighbors at the same height."
     },
     {
       "type": "patchouli:spotlight",

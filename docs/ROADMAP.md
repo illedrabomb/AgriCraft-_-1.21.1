@@ -157,3 +157,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Beet-Testplan: docs/TEST_PLAN_V1_1_BEDS.md (25 manuelle Fälle, nicht ausgeführt).
 
 - Farmer's Guide: DE/EN Kapitel zu drei Beettypen mit Item-Spotlights und praktischer Aufgabe. Eigene Beetgrafik und Ingame-Layoutprüfung offen.
+
+- Farmer's Guide: zwei eigene schematische PNG-Grafiken für Beetvarianten und Bewässerungsradius in DE/EN eingebunden. Darstellung im Spiel offen.

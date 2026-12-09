@@ -4,6 +4,14 @@
   "icon": "minecraft:water_bucket",
   "pages": [
     {
+      "type": "patchouli:image",
+      "images": [
+        "agrigenesis:textures/gui/book/bed_types.png"
+      ],
+      "title": "Beetvarianten",
+      "text": "Links trocken, Mitte Wasser, rechts Stroh."
+    },
+    {
       "type": "patchouli:spotlight",
       "item": "minecraft:dirt",
       "text": "Trockenes Beet: DRY. Es bewässert keine Nachbarn."
@@ -12,6 +20,14 @@
       "type": "patchouli:spotlight",
       "item": "minecraft:water_bucket",
       "text": "Fülle das leere Beet mit einem Wassereimer. Das volle Beet ist WATERY und bewässert acht Nachbarn auf gleicher Höhe. Entleere es mit einem Eimer."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "agrigenesis:textures/gui/book/bed_irrigation.png"
+      ],
+      "title": "Bewässerung",
+      "text": "Draufsicht: acht Nachbarn auf gleicher Höhe."
     },
     {
       "type": "patchouli:spotlight",
