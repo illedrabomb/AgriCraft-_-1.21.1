@@ -50,5 +50,25 @@ public final class ExperimentalAnalyzerMenu extends AbstractContainerMenu {
                         && inputs.stillValid(player)));
     }
 
-    @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
+    @Override public ItemStack quickMoveStack(Player player, int index) {
+        if (!stillValid(player) || index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        Slot source = slots.get(index);
+        if (!source.hasItem() || !source.mayPickup(player)) return ItemStack.EMPTY;
+        ItemStack stack = source.getItem();
+        ItemStack original = stack.copy();
+        int inputCount = ExperimentalBookBatch.SLOT_COUNT;
+        if (index < inputCount) {
+            if (!moveItemStackTo(stack, inputCount, slots.size(), true)) return ItemStack.EMPTY;
+        } else if (ExperimentalBookAccess.accepts(stack)) {
+            if (!moveItemStackTo(stack, 1, inputCount, false)) return ItemStack.EMPTY;
+        } else {
+            if (!slots.get(0).mayPlace(stack) || !moveItemStackTo(stack, 0, 1, false))
+                return ItemStack.EMPTY;
+        }
+        if (stack.isEmpty()) source.set(ItemStack.EMPTY);
+        else source.setChanged();
+        if (stack.getCount() == original.getCount()) return ItemStack.EMPTY;
+        source.onTake(player, stack);
+        return original;
+    }
 }
