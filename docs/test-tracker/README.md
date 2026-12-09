@@ -107,3 +107,6 @@ Für die konkrete Gestaltung der Testflächen zuerst die [F0–F5-Aufbauanleitun
 - Bisher fand **weder eine JUnit-/Minecraft-Ausführung noch ein bestätigter Browserimport** dieser Suite statt. Die JSON-Struktur und eindeutige Test-IDs werden lediglich statisch geprüft. Diese Datei ist **nicht** die vollständige technische Vorbereitungsdatei für Manipulationsszenarien; für GE-12 steht die [separate Weltkopie-/Datapack-Matrix](../CROSSBREEDING_SPECIES_FALLBACK_TESTS_2026-11-20.md) bereit.
 
 **Versionsregel:** Bei geänderten Tests oder zusätzlichen Fällen eine neue `suiteId` und neue Dateiversion verwenden. Bereits exportierte Resultate bleiben dem alten Suite-Stand zugeordnet.
+
+## Neue AgriGenesis-1.1-Suite (vorbereitet, nicht freigegeben)
+[AgriGenesis-1.1-Validierung-v1.0.json](AgriGenesis-1.1-Validierung-v1.0.json): 85 manuelle Definitionen. Datum im Dateinamen bewusst ausstehend, da kein Testtermin vereinbart; neue datierte Version erst nach Terminentscheidung. BOOK-39 durch HUD-01–03 ersetzt. Vor Import ZIP sichern; Testerfeld mit tatsächlichem Commit/JAR/SHA-256 befüllen. Core zuerst, Mod-Support und Multiplayer separat nach Freigabe. P0-Fehler blockieren abhängige Fälle. Alle Ergebnisse offen; Browserimport nicht durchgeführt.

@@ -1,0 +1,1232 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "agrigenesis-1.1-core-validation-v1.0",
+  "title": "AgriGenesis 1.1 – gemeinsamer Validierungslauf v1.0",
+  "description": "Vorbereitet am 09.12.2026; Testdatum und Build noch nicht freigegeben. Core zuerst, optionale Mods und Multiplayer in gesonderten Profilen nach Freigabe. Alte PASS nicht übernehmen. Vor Import vorhandene Läufe als ZIP sichern.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "target": "1.1.x",
+    "build": "Noch nicht gebaut/geprüft",
+    "plannedTestDate": "Offen"
+  },
+  "tests": [
+    {
+      "id": "BOOK-01",
+      "category": "01 Start und Kompatibilität",
+      "title": "Start Client ohne Patchouli, neues und altes Vanilla-Buch öffnen",
+      "summary": "Kein Crash; beide Vanilla-Bücher nutzbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Start Client ohne Patchouli, neues und altes Vanilla-Buch öffnen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kein Crash; beide Vanilla-Bücher nutzbar.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-03",
+      "category": "01 Start und Kompatibilität",
+      "title": "Patchouli 1.21.1-93 installieren, Client und Server mit kompatiblen Mods starten",
+      "summary": "Keine Ladefehler; Forschungs- und Tutorialbuch verfügbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Patchouli 1.21.1-93 installieren, Client und Server mit kompatiblen Mods starten.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine Ladefehler; Forschungs- und Tutorialbuch verfügbar.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-04",
+      "category": "01 Start und Kompatibilität",
+      "title": "Experimentelle Config deaktivieren, Spiel neu starten",
+      "summary": "Experimentelle Inhalte nicht im vorgesehenen Creative-Zugang; Standard-Analyzer bleibt nutzbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Experimentelle Config deaktivieren, Spiel neu starten.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Experimentelle Inhalte nicht im vorgesehenen Creative-Zugang; Standard-Analyzer bleibt nutzbar.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-13",
+      "category": "02 Analyzer und Inventar",
+      "title": "Experimentellen Analyzer mit vier unterschiedlichen Büchern bestücken, Saatgut einsetzen",
+      "summary": "Alle unterstützten Buchplätze erhalten dieselbe neue Entdeckung ohne fremde Buchdaten zu übernehmen.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Experimentellen Analyzer mit vier unterschiedlichen Büchern bestücken, Saatgut einsetzen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Alle unterstützten Buchplätze erhalten dieselbe neue Entdeckung ohne fremde Buchdaten zu übernehmen.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-14",
+      "category": "02 Analyzer und Inventar",
+      "title": "Analyzer mit Büchern schließen, Chunk entladen, Welt neu laden",
+      "summary": "Inventar und jeweilige Forschungsdaten bleiben erhalten.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Analyzer mit Büchern schließen, Chunk entladen, Welt neu laden.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Inventar und jeweilige Forschungsdaten bleiben erhalten.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-15",
+      "category": "02 Analyzer und Inventar",
+      "title": "Analyzer mit vier Büchern und Saatgut abbauen; Drops zählen",
+      "summary": "Jeder gespeicherte Stack genau einmal, kein Verlust oder Duplikat.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Analyzer mit vier Büchern und Saatgut abbauen; Drops zählen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Jeder gespeicherte Stack genau einmal, kein Verlust oder Duplikat.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-17",
+      "category": "02 Analyzer und Inventar",
+      "title": "Analyzer mit gültigem Saatgut, ohne Buch bzw. ohne Saatgut betreiben",
+      "summary": "Keine unzulässige Entdeckung oder unerwartete Änderung.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Analyzer mit gültigem Saatgut, ohne Buch bzw. ohne Saatgut betreiben.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine unzulässige Entdeckung oder unerwartete Änderung.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-18",
+      "category": "02 Analyzer und Inventar",
+      "title": "Fremdes Buch, Questbuch und beliebiges Item in Buchslots einsetzen",
+      "summary": "Nicht unterstützte Items abgewiesen.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Fremdes Buch, Questbuch und beliebiges Item in Buchslots einsetzen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Nicht unterstützte Items abgewiesen.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-19",
+      "category": "02 Analyzer und Inventar",
+      "title": "Shift-Klick aller unterstützten Bücher und Saatgut in Analyzer und zurück",
+      "summary": "Richtige Slotzuordnung, keine Duplikation, Analyse erfolgt auch bei Schnelltransfer.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Shift-Klick aller unterstützten Bücher und Saatgut in Analyzer und zurück.",
+        "Identische analysierte Seeds in teilweise gefüllten Slot verschieben, danach anderes Genom versuchen. Bei vollem Spielerinventar Rücktransfer prüfen. Bei umgewandelten gewöhnlichen Seeds Anzahl und Komponenten vergleichen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Richtige Slotzuordnung, keine Duplikation, Analyse erfolgt auch bei Schnelltransfer.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-20",
+      "category": "02 Analyzer und Inventar",
+      "title": "Vier bereits unterschiedlich erforschte Bücher einsetzen und eine neue Art analysieren",
+      "summary": "Nur neue Art ergänzt; alte Entdeckungen bleiben pro Buch erhalten.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Vier bereits unterschiedlich erforschte Bücher einsetzen und eine neue Art analysieren.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Nur neue Art ergänzt; alte Entdeckungen bleiben pro Buch erhalten.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-05",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Originaljournal mit Standard-Analyzer wie in 1.0 verwenden; alte Weltkopie laden",
+      "summary": "Entdeckungen und gewohnte Bedienung bleiben erhalten.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Originaljournal mit Standard-Analyzer wie in 1.0 verwenden; alte Weltkopie laden.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Entdeckungen und gewohnte Bedienung bleiben erhalten.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-06",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Neues Vanilla-Buch A und B anlegen; nur A mit Weizen erforschen; beide öffnen",
+      "summary": "Weizen nur in A sichtbar; B bleibt leer.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Neues Vanilla-Buch A und B anlegen; nur A mit Weizen erforschen; beide öffnen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Weizen nur in A sichtbar; B bleibt leer.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-07",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Patchouli-Bücher A/B mit unterschiedlichen Pflanzen erforschen, abwechselnd öffnen",
+      "summary": "Nur jeweilige Entdeckungen, keine Vermischung.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Patchouli-Bücher A/B mit unterschiedlichen Pflanzen erforschen, abwechselnd öffnen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Nur jeweilige Entdeckungen, keine Vermischung.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-08",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "A schließen, B sofort öffnen; mehrfach wiederholen",
+      "summary": "Kein alter Kontext oder alte Auswahl.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "A schließen, B sofort öffnen; mehrfach wiederholen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kein alter Kontext oder alte Auswahl.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-09",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "A schließen; Forschungsbuch über Patchouli-Navigation ohne Itemkontext öffnen",
+      "summary": "Keine Daten von A sichtbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "A schließen; Forschungsbuch über Patchouli-Navigation ohne Itemkontext öffnen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine Daten von A sichtbar.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-11",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Bekannte Eltern und unbekanntes Kind als Rezept im Serverkatalog bereitstellen",
+      "summary": "Unbekanntes Kind erscheint weder in Liste noch Tooltip.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Bekannte Eltern und unbekanntes Kind als Rezept im Serverkatalog bereitstellen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Unbekanntes Kind erscheint weder in Liste noch Tooltip.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-12",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Bekanntes Kind mit unbekanntem Elternteil erforschen",
+      "summary": "Unbekannter Elternteil bleibt Fragezeichen; keine identifizierenden Zusatzbedingungen.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Bekanntes Kind mit unbekanntem Elternteil erforschen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Unbekannter Elternteil bleibt Fragezeichen; keine identifizierenden Zusatzbedingungen.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-21",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Patchouli-Forschungsbuch öffnen, zur Kategorie und zurück navigieren",
+      "summary": "Kontext bleibt innerhalb des Buches erhalten.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Patchouli-Forschungsbuch öffnen, zur Kategorie und zurück navigieren.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kontext bleibt innerhalb des Buches erhalten.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-22",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Patchouli-Forschungsbuch schließen, Questbuch öffnen, dann Forschungsbuch erneut öffnen",
+      "summary": "Keine alten temporären Daten im Questbuch; korrekter neuer Kontext.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Patchouli-Forschungsbuch schließen, Questbuch öffnen, dann Forschungsbuch erneut öffnen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine alten temporären Daten im Questbuch; korrekter neuer Kontext.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-23",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Leeres neues Vanilla- und Patchouli-Forschungsbuch öffnen",
+      "summary": "Verständlicher Leerzustand, keine Crashs.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Leeres neues Vanilla- und Patchouli-Forschungsbuch öffnen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Verständlicher Leerzustand, keine Crashs.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-24",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Pflanze mit mehr als vier Wachstumsstadien auswählen und alle Bilder durchblättern",
+      "summary": "Jede Stufe erreichbar, keine abgeschnittenen oder übersprungenen Stufen.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Pflanze mit mehr als vier Wachstumsstadien auswählen und alle Bilder durchblättern.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Jede Stufe erreichbar, keine abgeschnittenen oder übersprungenen Stufen.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-25",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Pflanze mit mehreren Ernteprodukten und unterschiedlichen Chancen auswählen",
+      "summary": "Korrekte Item-Icons, Namen, Basismengen und Basiswahrscheinlichkeiten gemäß Katalog.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Pflanze mit mehreren Ernteprodukten und unterschiedlichen Chancen auswählen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Korrekte Item-Icons, Namen, Basismengen und Basiswahrscheinlichkeiten gemäß Katalog.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-26",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Pflanze mit Licht-, Boden-, Feuchte- und Sonderbedingungen auswählen",
+      "summary": "Alle Bedingungen erreichbar und entsprechen Serverkatalog.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Pflanze mit Licht-, Boden-, Feuchte- und Sonderbedingungen auswählen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Alle Bedingungen erreichbar und entsprechen Serverkatalog.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-27",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Bekannte Pflanzen wechseln, links und rechts vergleichen",
+      "summary": "Rechts ausschließlich Kreuzungen mit gewählter Art als Elternteil oder Ergebnis.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Bekannte Pflanzen wechseln, links und rechts vergleichen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Rechts ausschließlich Kreuzungen mit gewählter Art als Elternteil oder Ergebnis.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-28",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Bekanntes Elternpaar mit mehreren bekannten Kindern auswählen",
+      "summary": "Gemeinsame Gruppe, alle bekannten Kinder auswählbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Bekanntes Elternpaar mit mehreren bekannten Kindern auswählen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Gemeinsame Gruppe, alle bekannten Kinder auswählbar.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-29",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Dasselbe Kind mit mehreren Regelvarianten testen",
+      "summary": "Varianten separat, vollständige Bedingungen erreichbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Dasselbe Kind mit mehreren Regelvarianten testen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Varianten separat, vollständige Bedingungen erreichbar.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-30",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Zwei Kreuzungskarten mit mehreren Kindern bedienen",
+      "summary": "Kartenzustände unabhängig; unbekannte Namen nicht in Tooltips.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Zwei Kreuzungskarten mit mehreren Kindern bedienen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kartenzustände unabhängig; unbekannte Namen nicht in Tooltips.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-31",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Server-Datapack mit geänderten Pflanzbedingungen laden, Client neu verbinden bzw. Reload prüfen",
+      "summary": "Buch zeigt synchronisierte aktuelle Regeln, keine veralteten Standardwerte.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Server-Datapack mit geänderten Pflanzbedingungen laden, Client neu verbinden bzw. Reload prüfen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Buch zeigt synchronisierte aktuelle Regeln, keine veralteten Standardwerte.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-32",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Patchouli-Ressourcen neu laden (F3+T) und Forschungsbuch erneut öffnen",
+      "summary": "Keine Lade-/Templatefehler; Kontext korrekt neu aufgebaut.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Patchouli-Ressourcen neu laden (F3+T) und Forschungsbuch erneut öffnen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine Lade-/Templatefehler; Kontext korrekt neu aufgebaut.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-33",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "In isolierter Testkopie fehlenden dynamischen Eintrag simulieren",
+      "summary": "Öffnungsfehler führt zum Vanilla-Fallback und Logeintrag; gespeicherte Daten unverändert.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "In isolierter Testkopie fehlenden dynamischen Eintrag simulieren.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Öffnungsfehler führt zum Vanilla-Fallback und Logeintrag; gespeicherte Daten unverändert.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-34",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Questbuch öffnen, alle Kategorien und Seiten lesen",
+      "summary": "Bilder, Rezepte und Texte geladen; keine Forschungspflicht oder Belohnung.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Questbuch öffnen, alle Kategorien und Seiten lesen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Bilder, Rezepte und Texte geladen; keine Forschungspflicht oder Belohnung.",
+      "commands": [],
+      "priority": "P1",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-35",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Deutsch und Englisch wechseln; beide neuen Bücher und Questbuch prüfen",
+      "summary": "Keine fehlenden Übersetzungsschlüssel, Text lesbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Deutsch und Englisch wechseln; beide neuen Bücher und Questbuch prüfen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine fehlenden Übersetzungsschlüssel, Text lesbar.",
+      "commands": [],
+      "priority": "P2",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-36",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "GUI-Skalierung klein, mittel, groß und Fenstergröße ändern",
+      "summary": "Keine Überlappungen; alle Bedienelemente erreichbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "GUI-Skalierung klein, mittel, groß und Fenstergröße ändern.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine Überlappungen; alle Bedienelemente erreichbar.",
+      "commands": [],
+      "priority": "P2",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-37",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Vanilla-Forschungsbuch mit langer Pflanzen-/Kreuzungsliste scrollen und Scrollleisten ziehen",
+      "summary": "Listen unabhängig, keine abgeschnittenen Einträge.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Vanilla-Forschungsbuch mit langer Pflanzen-/Kreuzungsliste scrollen und Scrollleisten ziehen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Listen unabhängig, keine abgeschnittenen Einträge.",
+      "commands": [],
+      "priority": "P2",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-38",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Patchouli-Kreuzungsansicht mit mindestens drei bekannten Gruppen bedienen",
+      "summary": "Mindestens zwei vollständige Gruppen bei passender Skalierung angestrebt; alle Details erreichbar.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Patchouli-Kreuzungsansicht mit mindestens drei bekannten Gruppen bedienen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Mindestens zwei vollständige Gruppen bei passender Skalierung angestrebt; alle Details erreichbar.",
+      "commands": [],
+      "priority": "P2",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-40",
+      "category": "03 Forschungs- und Lehrbücher",
+      "title": "Pflanze mit fehlender optionaler Textur bzw. Mod-Art in Testkatalog prüfen",
+      "summary": "Sinnvolles Ersatzbild oder eindeutiger fehlender Datensatz; kein Crash.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Pflanze mit fehlender optionaler Textur bzw. Mod-Art in Testkatalog prüfen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Sinnvolles Ersatzbild oder eindeutiger fehlender Datensatz; kein Crash.",
+      "commands": [],
+      "priority": "P2",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BED-01",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Leeres Beet mit Bodenprüfer untersuchen",
+      "summary": "DRY",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Leeres Beet mit Bodenprüfer untersuchen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "DRY",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-02",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Im Survival einen Weizen direkt auf leeres Beet anwenden",
+      "summary": "DAMP, genau ein Weizen weniger",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Im Survival einen Weizen direkt auf leeres Beet anwenden",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "DAMP, genau ein Weizen weniger",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-03",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Shift-Rechtsklick mit leerer Hand auf Strohbeet",
+      "summary": "DRY, genau ein Weizen zurück",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Shift-Rechtsklick mit leerer Hand auf Strohbeet",
+        "Auch auf einfachen und doppelten leeren Crop Sticks mit beiden Händen leer testen; obere Stäbe dürfen bei Shift-Strohentnahme nicht entfernt werden.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "DRY, genau ein Weizen zurück",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-04",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "BED-03 mit vollem Inventar wiederholen",
+      "summary": "Ein Weizen als Drop, kein Verlust",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "BED-03 mit vollem Inventar wiederholen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Ein Weizen als Drop, kein Verlust",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-05",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Wassereimer auf Strohbeet anwenden",
+      "summary": "Keine Änderung, Eimer unverändert",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Wassereimer auf Strohbeet anwenden",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine Änderung, Eimer unverändert",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-06",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Leeres Beet füllen, dann mit Eimer entleeren",
+      "summary": "WATERY, dann DRY; korrekter Eimertausch",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Leeres Beet füllen, dann mit Eimer entleeren",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "WATERY, dann DRY; korrekter Eimertausch",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-07",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Je acht Ackerblöcke auf gleicher Höhe um gefülltes Beet platzieren",
+      "summary": "Alle erreichen Feuchtigkeit 7",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Je acht Ackerblöcke auf gleicher Höhe um gefülltes Beet platzieren",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Alle erreichen Feuchtigkeit 7",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-08",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Acker zwei Blöcke entfernt und eine Ebene höher platzieren, keine andere Wasserquelle",
+      "summary": "Keine Bewässerung durch Beet",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Acker zwei Blöcke entfernt und eine Ebene höher platzieren, keine andere Wasserquelle",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine Bewässerung durch Beet",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-09",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Beet entleeren und normale Randomticks abwarten",
+      "summary": "Acker trocknet normal; keine erzwungene sofortige Trocknung",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Beet entleeren und normale Randomticks abwarten",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Acker trocknet normal; keine erzwungene sofortige Trocknung",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-10",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "BED-09 mit unabhängiger Vanilla-Wasserquelle wiederholen",
+      "summary": "Acker bleibt bewässert",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "BED-09 mit unabhängiger Vanilla-Wasserquelle wiederholen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Acker bleibt bewässert",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-11",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Bodenprüfer auf Erde neben gefülltem Beet, danach entleeren",
+      "summary": "Mindestens WET während Bewässerung; danach ursprüngliche Feuchtigkeit",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Bodenprüfer auf Erde neben gefülltem Beet, danach entleeren",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Mindestens WET während Bewässerung; danach ursprüngliche Feuchtigkeit",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-12",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Säure und Nährstoffe vor/nach Stroh- und Wasserwechsel vergleichen",
+      "summary": "Unverändert",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Säure und Nährstoffe vor/nach Stroh- und Wasserwechsel vergleichen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Unverändert",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-13",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Welt speichern und neu laden",
+      "summary": "Beettyp und Bodenwerte erhalten",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Welt speichern und neu laden",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Beettyp und Bodenwerte erhalten",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-14",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Weizen ohne Shift auf reife Pflanze über Beet anwenden",
+      "summary": "Normale Ernte, kein Strohwechsel",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Weizen ohne Shift auf reife Pflanze über Beet anwenden",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Normale Ernte, kein Strohwechsel",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-15",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Shift+Weizen auf leere Crop Sticks über trockenem Beet",
+      "summary": "Strohfüllung, genau ein Weizen verbraucht",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Shift+Weizen auf leere Crop Sticks über trockenem Beet",
+        "Einfache und doppelte leere Sticks vergleichen; normalen Weizenklick separat prüfen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Strohfüllung, genau ein Weizen verbraucht",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-16",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Stroh einlegen/entfernen unter belegten Crop Sticks versuchen; Wasserwechsel separat mit passendem und unpassendem deklariertem Pflanzboden prüfen",
+      "summary": "Strohwechsel gesperrt; Wasserwechsel nur bei passendem deklariertem Boden erlaubt. Kein Materialtausch bei Ablehnung",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Stroh einlegen/entfernen unter belegten Crop Sticks versuchen; Wasserwechsel separat mit passendem und unpassendem deklariertem Pflanzboden prüfen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Strohwechsel gesperrt; Wasserwechsel nur bei passendem deklariertem Boden erlaubt. Kein Materialtausch bei Ablehnung",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-17",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Strohbeet abbauen, Drops zählen",
+      "summary": "Eine Erde, ein Weizen",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Strohbeet abbauen, Drops zählen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Eine Erde, ein Weizen",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-18",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Creative befüllen und entfernen",
+      "summary": "Kein Materialverbrauch oder Rückgabe",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Creative befüllen und entfernen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kein Materialverbrauch oder Rückgabe",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-19",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Zwei Spieler gleichzeitig dasselbe Beet befüllen/entleeren lassen",
+      "summary": "Nur ein erfolgreicher Wechsel pro Zustand, keine Duplikation",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Zwei Spieler gleichzeitig dasselbe Beet befüllen/entleeren lassen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Nur ein erfolgreicher Wechsel pro Zustand, keine Duplikation",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-20",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Pflanzen auf allen drei Beettypen betrachten, mehrere Wachstumsstadien",
+      "summary": "Basis auf jeweiliger Füllhöhe; keine schwebenden Pflanzen",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Pflanzen auf allen drei Beettypen betrachten, mehrere Wachstumsstadien",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Basis auf jeweiliger Füllhöhe; keine schwebenden Pflanzen",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-21",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Auf Strohfüllung laufen und springen",
+      "summary": "Kollision auf 12/16, Rand unverändert",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Auf Strohfüllung laufen und springen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kollision auf 12/16, Rand unverändert",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-22",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Gefülltes Beet an Chunkgrenze, Nachbarchunk entladen und wieder laden",
+      "summary": "Keine erzwungenen Chunkloads, Bewässerung nach Laden",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Gefülltes Beet an Chunkgrenze, Nachbarchunk entladen und wieder laden",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine erzwungenen Chunkloads, Bewässerung nach Laden",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-23",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Älteren Spielstand mit gefülltem Beet laden",
+      "summary": "Bewässerung startet bei normalen Randomticks",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Älteren Spielstand mit gefülltem Beet laden",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Bewässerung startet bei normalen Randomticks",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "BED-24",
+      "category": "04 Wasser- und Strohbeete",
+      "title": "Viele gefüllte Beete und erhöhte randomTickSpeed prüfen",
+      "summary": "Ticklast und zwischenzeitliche Austrocknung protokollieren",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Viele gefüllte Beete und erhöhte randomTickSpeed prüfen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Ticklast und zwischenzeitliche Austrocknung protokollieren",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "HUD-01",
+      "category": "05 Mod-Support und HUD",
+      "title": "Leere einfache und doppelte Crop Sticks ansehen",
+      "summary": "Kein Seed-Icon und keine Genwerte",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Leere einfache und doppelte Crop Sticks ansehen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kein Seed-Icon und keine Genwerte",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-02",
+      "category": "05 Mod-Support und HUD",
+      "title": "Unanalysierten gewöhnlichen Seed pflanzen",
+      "summary": "Art-Icon, Name, Stufe und Nicht analysiert; keine Genwerte",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Mit nativem HUD, Jade allein und WTHIT allein wiederholen; beide zusammen nur bei kompatiblem Profil.",
+        "Unanalysierten gewöhnlichen Seed pflanzen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Art-Icon, Name, Stufe und Nicht analysiert; keine Genwerte",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-03",
+      "category": "05 Mod-Support und HUD",
+      "title": "Analysierten Seed pflanzen",
+      "summary": "Art-Icon, Name, Stufe, korrekte Growth/Gain/Strength",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Mit nativem HUD, Jade allein und WTHIT allein wiederholen; beide zusammen nur bei kompatiblem Profil.",
+        "Analysierten Seed pflanzen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Art-Icon, Name, Stufe, korrekte Growth/Gain/Strength",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-04",
+      "category": "05 Mod-Support und HUD",
+      "title": "Gepflanzten Seed mit Handanalyzer untersuchen",
+      "summary": "Anzeige aktualisiert sich ohne Neupflanzung",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Gepflanzten Seed mit Handanalyzer untersuchen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Anzeige aktualisiert sich ohne Neupflanzung",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-05",
+      "category": "05 Mod-Support und HUD",
+      "title": "Neu entstandene Kreuzung ansehen",
+      "summary": "Keine Genwerte vor Analyse",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Neu entstandene Kreuzung ansehen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine Genwerte vor Analyse",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-06",
+      "category": "05 Mod-Support und HUD",
+      "title": "Art mit keinem verfügbaren Seed-Mapping ansehen",
+      "summary": "Generisches Seed-Icon, richtige Art, keine zusätzlichen Daten",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Art mit keinem verfügbaren Seed-Mapping ansehen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Generisches Seed-Icon, richtige Art, keine zusätzlichen Daten",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-07",
+      "category": "05 Mod-Support und HUD",
+      "title": "Pflanze wachsen lassen und ernten",
+      "summary": "Stufe aktuell, Icon unverändert",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Pflanze wachsen lassen und ernten",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Stufe aktuell, Icon unverändert",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-08",
+      "category": "05 Mod-Support und HUD",
+      "title": "Pflanze entfernen und andere Art pflanzen",
+      "summary": "Keine alte Anzeige oder Genwerte",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Pflanze entfernen und andere Art pflanzen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine alte Anzeige oder Genwerte",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-09",
+      "category": "05 Mod-Support und HUD",
+      "title": "Zweiter Client beobachtet Analyse/Ernte",
+      "summary": "Synchronisierte Anzeige; keine vorzeitige Offenlegung",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Zweiter Client beobachtet Analyse/Ernte",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Synchronisierte Anzeige; keine vorzeitige Offenlegung",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-10",
+      "category": "05 Mod-Support und HUD",
+      "title": "Server ohne Jade/WTHIT, Client mit jeweils optionaler Mod testen soweit kompatibel",
+      "summary": "Kein Pflichtdependency oder Classloading-Fehler",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Server ohne Jade/WTHIT, Client mit jeweils optionaler Mod testen soweit kompatibel",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kein Pflichtdependency oder Classloading-Fehler",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-11",
+      "category": "05 Mod-Support und HUD",
+      "title": "DE/EN, verschiedene GUI-Skalierungen",
+      "summary": "Lesbare Zeilen, keine Überlappungen",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "DE/EN, verschiedene GUI-Skalierungen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Lesbare Zeilen, keine Überlappungen",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "HUD-12",
+      "category": "05 Mod-Support und HUD",
+      "title": "Serverkatalog neu laden/erneut verbinden",
+      "summary": "Seed-Mapping aktualisiert, keine falsche alte Art",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Serverkatalog neu laden/erneut verbinden",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Seed-Mapping aktualisiert, keine falsche alte Art",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_HUD.md"
+    },
+    {
+      "id": "NET-01",
+      "category": "06 Netzwerk und Reload",
+      "title": "Identische 1.1-Builds verbinden",
+      "summary": "Verbindung erfolgreich; aktueller Katalog vollständig verfügbar.",
+      "steps": [
+        "Client und Server mit identischem Build und leerem Testprofil starten; verbinden; Pflanzenbuch und gegebenenfalls JEI öffnen; Katalog mit tatsächlich geladenen Pflanzenregeln vergleichen.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Verbindung erfolgreich; aktueller Katalog vollständig verfügbar.",
+      "commands": []
+    },
+    {
+      "id": "NET-02",
+      "category": "06 Netzwerk und Reload",
+      "title": "Abweichendes Netzwerkprotokoll",
+      "summary": "Inkompatible Kanalversion wird beim Verbindungsaufbau abgelehnt; kein stiller Teilkatalog.",
+      "steps": [
+        "Separaten Client mit bestätigtem 1.0-Build gegen 1.1-Testserver verbinden; keine produktive Welt verwenden. Meldung und Serverlog sichern.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Inkompatible Kanalversion wird beim Verbindungsaufbau abgelehnt; kein stiller Teilkatalog.",
+      "commands": []
+    },
+    {
+      "id": "NET-03",
+      "category": "06 Netzwerk und Reload",
+      "title": "Katalogwechsel ohne alte Daten",
+      "summary": "Beide Clients erhalten dieselbe neue Regel; keine alten Werte.",
+      "steps": [
+        "In isolierter Datapack-Testwelt eine bekannte Pflanzenregel ändern; Server-Reload durchführen. Zwei Clients beobachten dieselbe Pflanze im Buch und JEI, soweit installiert.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Beide Clients erhalten dieselbe neue Regel; keine alten Werte.",
+      "commands": []
+    },
+    {
+      "id": "NET-04",
+      "category": "06 Netzwerk und Reload",
+      "title": "Fehlender oder übergroßer Katalog",
+      "summary": "Kein Teilkatalog; alter Clientkatalog wird invalidiert. Kein Serverabsturz durch die erwartete Größenablehnung.",
+      "steps": [
+        "Nur in isolierter Testkopie einen zuvor vorbereiteten Katalog oberhalb der dokumentierten Wire-Grenze laden; bei fehlender Fixture BLOCKED. Log und Buch/JEI prüfen.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Kein Teilkatalog; alter Clientkatalog wird invalidiert. Kein Serverabsturz durch die erwartete Größenablehnung.",
+      "commands": []
+    },
+    {
+      "id": "BOOK-02",
+      "category": "07 Multiplayer und Server",
+      "title": "Dedicated Server ohne Patchouli starten, Client verbinden",
+      "summary": "Keine fehlenden Client-/Patchouli-Klassen; Login erfolgreich.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Dedicated Server ohne Patchouli starten, Client verbinden.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine fehlenden Client-/Patchouli-Klassen; Login erfolgreich.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-10",
+      "category": "07 Multiplayer und Server",
+      "title": "Server wechseln, danach neues Buch öffnen",
+      "summary": "Kein Kontext des vorherigen Servers.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Server wechseln, danach neues Buch öffnen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Kein Kontext des vorherigen Servers.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BOOK-16",
+      "category": "07 Multiplayer und Server",
+      "title": "Zwei Spieler an demselben Analyzer, gleichzeitig entnehmen/umstecken",
+      "summary": "Keine Duplikation, kein Verlust; beide Menüs synchron.",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Zwei Spieler an demselben Analyzer, gleichzeitig entnehmen/umstecken.",
+        "Zwei Spieler im Creative; nacheinander auch Berechtigungsverlust, Entfernung des Blocks und Distanz prüfen. Drops zählen.",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Keine Duplikation, kein Verlust; beide Menüs synchron.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/TEST_PLAN_V1_1_BOOKS.md"
+    },
+    {
+      "id": "BED-25",
+      "category": "08 Optionale Add-ons",
+      "title": "Pam HC2 Erdbeere auf Strohbeet bei erfüllten übrigen Bedingungen testen",
+      "summary": "Wachstum möglich; ohne Add-on keine Pflichtabhängigkeit",
+      "steps": [
+        "In einer separaten Testwelt das für diesen Fall nötige Profil und die benötigten Items vorbereiten; Build und Modliste im Testerfeld dokumentieren.",
+        "Pam HC2 Erdbeere auf Strohbeet bei erfüllten übrigen Bedingungen testen",
+        "Sollzustand prüfen und bei Abweichung genaue Beobachtung, Screenshot und gegebenenfalls Log festhalten."
+      ],
+      "expected": "Wachstum möglich; ohne Add-on keine Pflichtabhängigkeit",
+      "commands": [],
+      "source": "docs/TEST_PLAN_V1_1_BEDS.md"
+    },
+    {
+      "id": "REG-01",
+      "category": "09 Core-Regression",
+      "title": "Pflanzen, ernten und erneut wachsen",
+      "summary": "Passende Ernte; Pflanze und Sticks bleiben wie in 1.0 erhalten.",
+      "steps": [
+        "Weizen und Kartoffeln auf normalen bewässerten Crop Sticks pflanzen, reifen lassen, ernten und erneute Reife abwarten.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Passende Ernte; Pflanze und Sticks bleiben wie in 1.0 erhalten.",
+      "commands": []
+    },
+    {
+      "id": "REG-02",
+      "category": "09 Core-Regression",
+      "title": "Kreuzung und obere Crop Sticks",
+      "summary": "Kind vorhanden; obere Ebene verbraucht; Eltern unverändert. Ohne Kind kein PASS.",
+      "steps": [
+        "Zwei geeignete reife Eltern und leere doppelte Sticks vorbereiten. Auf tatsächlich erfolgreiches Kind warten; obere Ebene, Kind und Eltern prüfen.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Kind vorhanden; obere Ebene verbraucht; Eltern unverändert. Ohne Kind kein PASS.",
+      "commands": []
+    },
+    {
+      "id": "REG-03",
+      "category": "09 Core-Regression",
+      "title": "Genetische Stapel und Herkunft",
+      "summary": "Identische Stacks zusammenführbar; abweichende Komponenten bleiben getrennt.",
+      "steps": [
+        "Zwei Seeds gleicher Art mit identischen Data Components und Genwerten stapeln; danach anderen Genwert oder Analysestatus vergleichen.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Identische Stacks zusammenführbar; abweichende Komponenten bleiben getrennt.",
+      "commands": []
+    },
+    {
+      "id": "REG-04",
+      "category": "09 Core-Regression",
+      "title": "Melonen- und Kürbisernte",
+      "summary": "Wiederholte passende Fruchternte ohne Verlust der Sticks oder Verwechslung der Pflanze.",
+      "steps": [
+        "Beide Pflanzen bis zur Fruchtbildung wachsen lassen; jeweils zweimal ernten, dazwischen erneute Fruchtbildung abwarten.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Wiederholte passende Fruchternte ohne Verlust der Sticks oder Verwechslung der Pflanze.",
+      "commands": []
+    },
+    {
+      "id": "REG-05",
+      "category": "09 Core-Regression",
+      "title": "JEI und normale Analyzer-Funktion",
+      "summary": "Keine Regression in normaler Analyse oder vorhandener JEI-Darstellung.",
+      "steps": [
+        "Core mit optionalem JEI starten, Pflanzenbedingungen und Seed-Rezepte vergleichen; normalen Analyzer und Journal wie in 1.0 verwenden.",
+        "Beobachtung, Build und ggf. Log/Screenshot dokumentieren."
+      ],
+      "expected": "Keine Regression in normaler Analyse oder vorhandener JEI-Darstellung.",
+      "commands": []
+    }
+  ]
+}
