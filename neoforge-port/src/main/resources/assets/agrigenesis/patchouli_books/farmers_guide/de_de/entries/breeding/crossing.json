@@ -10,6 +10,11 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Anordnung",
+      "text": "$(bold)A — X — B$()$(br2)A und B: geeignete Elternpflanzen.$(br)X: leere doppelte Crop Sticks.$(br2)Alle drei Plätze liegen in einer Reihe. Prüfe die Bedingungen am Zielplatz."
+    },
+    {
+      "type": "patchouli:text",
       "text": "Aufgabe: Platziere zwei geeignete Elternpflanzen mit einem freien Zielplatz dazwischen. Setze dort doppelte Crop Sticks und beobachte die Kreuzung."
     }
   ]

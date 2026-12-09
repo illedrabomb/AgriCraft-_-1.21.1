@@ -10,6 +10,11 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Layout",
+      "text": "$(bold)A — X — B$()$(br2)A and B: suitable parent plants.$(br)X: empty double crop sticks.$(br2)All three positions are in a row. Check the conditions at the target position."
+    },
+    {
+      "type": "patchouli:text",
       "text": "Task: Place two suitable parent plants with a free target space between them. Place double crop sticks there and observe breeding."
     }
   ]
