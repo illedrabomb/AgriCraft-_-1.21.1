@@ -85,3 +85,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R03: reife Pflanzenillustration und nummerierte Wachstumsbilder aus Crop-Sticks-Atlastexturen im Vanilla-Buch/Fallback. 3D-Geometrie, Tints und Frucht-Sonderdarstellung noch offen.
 
 - R04: Elternpaar-Gruppierung mit separaten freigeschalteten Ergebnissen und Bedingungen umgesetzt; getrennte Regelvarianten desselben Kindes und Sichttest offen.
+
+- R03/R04: klick-/ziehbare Scrollleisten und Namens-Tooltips im neuen Vanilla-Buch/Fallback implementiert; Sicht- und Eingabetests offen.

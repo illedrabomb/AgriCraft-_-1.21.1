@@ -39,3 +39,6 @@ ResearchPlantPictures verwendet die erste Atlas-Texturlage der bestehenden Plant
 
 ## Zehntes Teilpaket – gruppierte Kreuzungen
 Kanonisches Elternpaar, deduplizierte freigeschaltete Kinder, Auswahl über Eltern oder Kind. Nur buchbekannte Ergebnisse, unbekannte Eltern bleiben Fragezeichen; keine neuen Kinder aus öffentlichem Snapshot. Pro Kind eigener Bedingungsbereich. Mehrere Regelvarianten desselben Kindes werden noch nicht getrennt dargestellt. Statisch zusätzlich doppelte lokale Variable total aus vorigem Paket beseitigt. Zwei Gruppierungstestquellen, nicht ausgeführt. Kompakte Karten, Tooltips und visuelle Prüfung offen.
+
+## Elftes Teilpaket – Bedienung
+Beide Scrollleisten per Klick und Ziehen bedienbar, Mausrad bleibt erhalten. Tooltips für Hauptpflanze, Ernteprodukt und Rezeptbeteiligte, unbekannte Eltern nur Fragezeichen. Tooltip erst nach Scissor und Widgets. Offene manuelle Prüfungen: Scrollgrenzen, Drag außerhalb der Seite, Loslassen, Seitenwechsel, GUI-Skalierung, abgeschnittene Karten und unbekannte Arten. Kein Build oder Test. Regelvarianten und Kartenverdichtung bleiben offen.

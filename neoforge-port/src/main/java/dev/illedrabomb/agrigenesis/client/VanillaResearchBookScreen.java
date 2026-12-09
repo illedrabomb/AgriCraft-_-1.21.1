@@ -21,6 +21,8 @@ public final class VanillaResearchBookScreen extends Screen {
     private final List<ResearchBookData.MutationHint> mutations;
     private int page, leftScroll, rightScroll, leftMax, rightMax;
     private int left, top, half, bottom;
+    private int draggingBar;
+    private Component hoverText;
     private static final int PAPER = 0xffead9ad, INK = 0xff403020;
 
     private VanillaResearchBookScreen(ItemStack book) {
@@ -35,7 +37,7 @@ public final class VanillaResearchBookScreen extends Screen {
     private int pages() { return Math.max(1, discoveries.size()); }
     private void changePage(int delta) {
         page = Math.max(0, Math.min(pages() - 1, page + delta));
-        leftScroll = rightScroll = 0;
+        leftScroll = rightScroll = draggingBar = 0;
     }
     @Override protected void init() {
         half = Math.min(190, (width - 16) / 2);
@@ -87,6 +89,40 @@ public final class VanillaResearchBookScreen extends Screen {
         g.fill(x, y, x + 3, end, 0xffc7af81);
         g.fill(x, pos, x + 3, pos + thumb, 0xff8d7046);
     }
+    private void dragBar(double y) {
+        int max = draggingBar == 1 ? leftMax : rightMax;
+        int h = Math.max(1, bottom - 6 - (top + 22));
+        int thumb = Math.min(h, Math.max(8, h * h / (h + max)));
+        int travel = Math.max(1, h - thumb);
+        int value = (int)Math.round((y - top - 22 - thumb / 2.0) * max / travel);
+        value = Math.max(0, Math.min(max, value));
+        if (draggingBar == 1) leftScroll = value;
+        else rightScroll = value;
+    }
+    @Override public boolean mouseClicked(double x, double y, int button) {
+        if (button == 0 && y >= top + 22 && y < bottom - 6) {
+            int mid = left + half, end = mid + half;
+            if (leftMax > 0 && x >= mid - 10 && x < mid - 2) draggingBar = 1;
+            else if (rightMax > 0 && x >= end - 10 && x < end - 2) draggingBar = 2;
+            if (draggingBar != 0) { dragBar(y); return true; }
+        }
+        return super.mouseClicked(x, y, button);
+    }
+    @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+        if (button == 0 && draggingBar != 0) { dragBar(y); return true; }
+        return super.mouseDragged(x, y, button, dx, dy);
+    }
+    @Override public boolean mouseReleased(double x, double y, int button) {
+        if (button == 0 && draggingBar != 0) { draggingBar = 0; return true; }
+        return super.mouseReleased(x, y, button);
+    }
+    private void hover(int mx, int my, int x, int y, int w, int h, Component text) {
+        if (my >= top + 22 && my < bottom - 6 && mx >= x && mx < x + w && my >= y && my < y + h)
+            hoverText = text;
+    }
+    private Component speciesTooltip(String species) {
+        return unlocked.contains(species) ? CropSpeciesNames.label(species) : Component.literal("?");
+    }
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
         if (x >= left && x < left + 2 * half && y >= top && y < bottom) {
             int delta = (int)Math.round(-dy * 24);
@@ -97,6 +133,7 @@ public final class VanillaResearchBookScreen extends Screen {
         return super.mouseScrolled(x, y, dx, dy);
     }
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        hoverText = null;
         renderBackground(g, mouseX, mouseY, partialTick);
         int mid = left + half, end = mid + half, start = top + 22;
         g.fill(left, top, end, bottom, 0xff654b32);
@@ -125,6 +162,7 @@ public final class VanillaResearchBookScreen extends Screen {
             int ly = start - leftScroll;
             int total = Math.max(1, stageCount);
             ResearchPlantPictures.draw(g, species, total - 1, total, left + half / 2 - 24, ly + 4, 48);
+            hover(mouseX, mouseY, left + half / 2 - 24, ly + 4, 48, 48, speciesTooltip(species));
             for (int i = 0; i < stageCount; i++) {
                 int sx = left + 9 + (i % columns) * 25;
                 int sy = ly + 55 + (i / columns) * 31;
@@ -149,6 +187,7 @@ public final class VanillaResearchBookScreen extends Screen {
                     g.drawString(font, product.minimum() + "–" + product.maximum() + " | " +
                             String.format(java.util.Locale.ROOT, "%.1f%%", product.chance() * 100),
                             left + 29, py + 11, INK, false);
+                    hover(mouseX, mouseY, left + 9, py, half - 22, 23, Component.literal(name));
                     py += 36;
                 }
             }
@@ -190,12 +229,15 @@ public final class VanillaResearchBookScreen extends Screen {
                     picture(g, group.parents().a(), mid + half / 4, ry + 4, 1);
                     picture(g, group.parents().b(), mid + half * 3 / 4, ry + 4, 1);
                     g.drawCenteredString(font, "+", mid + half / 2, ry + 8, INK);
+                    hover(mouseX, mouseY, mid + half / 4 - 8, ry + 4, 16, 16, speciesTooltip(group.parents().a()));
+                    hover(mouseX, mouseY, mid + half * 3 / 4 - 8, ry + 4, 16, 16, speciesTooltip(group.parents().b()));
                     int cy = ry + 25;
                     for (int k = 0; k < group.children().size(); k++) {
                         String child = group.children().get(k);
                         g.fill(mid + 10, cy, end - 12, cy + 1, 0xffbda578);
                         picture(g, child, mid + 20, cy + 3, 1);
                         g.drawString(font, font.plainSubstrByWidth(CropSpeciesNames.label(child).getString(), half - 44), mid + 32, cy + 7, INK, false);
+                        hover(mouseX, mouseY, mid + 12, cy + 3, half - 24, 17, speciesTooltip(child));
                         textLines(g, outcomes.get(k), mid + 12, cy + 22);
                         cy += 24 + outcomes.get(k).size() * 11;
                     }
@@ -210,6 +252,7 @@ public final class VanillaResearchBookScreen extends Screen {
         }
         g.drawCenteredString(font, (page + 1) + "/" + pages(), mid, bottom + 9, 0xffffffff);
         super.render(g, mouseX, mouseY, partialTick);
+        if (hoverText != null) g.renderTooltip(font, hoverText, mouseX, mouseY);
     }
     @Override public boolean isPauseScreen() { return false; }
 }
