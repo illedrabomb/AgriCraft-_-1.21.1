@@ -32,10 +32,19 @@ public final class PatchouliResearchBridge {
 
     public static void clear() { active = null; selected = 0; opening = false; }
 
+    static void closedScreen() {
+        if (!opening) clear();
+    }
+
     public static Optional<ResearchBookSnapshot> current() {
         if (active == null) return Optional.empty();
-        if (!opening && (!ModList.get().isLoaded("patchouli") || !BOOK.equals(PatchouliAPI.get().getOpenBookGui()))) {
-            clear();
+        if (!opening) {
+            try {
+                if (!ModList.get().isLoaded("patchouli") || !BOOK.equals(PatchouliAPI.get().getOpenBookGui())) clear();
+            } catch (RuntimeException | LinkageError error) {
+                clear();
+                LOGGER.warn("Could not validate optional Patchouli research context; discarded it", error);
+            }
         }
         return Optional.ofNullable(active);
     }
