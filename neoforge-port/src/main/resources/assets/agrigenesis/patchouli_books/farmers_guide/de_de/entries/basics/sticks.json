@@ -9,6 +9,14 @@
       "text": "Stelle Crop Sticks her und platziere sie auf geeignetem Boden. Pflanze unterstütztes Saatgut."
     },
     {
+      "type": "patchouli:image",
+      "images": [
+        "agrigenesis:textures/gui/book/sticks.png"
+      ],
+      "title": "Crop Sticks",
+      "text": "Links: einfach. Rechts: doppelt."
+    },
+    {
       "type": "patchouli:crafting",
       "recipe": "agrigenesis:crop_sticks"
     },

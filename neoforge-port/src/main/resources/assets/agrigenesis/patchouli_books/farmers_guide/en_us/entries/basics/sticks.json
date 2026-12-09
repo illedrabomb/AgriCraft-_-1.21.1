@@ -9,6 +9,14 @@
       "text": "Craft crop sticks and place them on suitable soil. Plant a supported seed."
     },
     {
+      "type": "patchouli:image",
+      "images": [
+        "agrigenesis:textures/gui/book/sticks.png"
+      ],
+      "title": "Crop Sticks",
+      "text": "Left: single. Right: double."
+    },
+    {
       "type": "patchouli:crafting",
       "recipe": "agrigenesis:crop_sticks"
     },

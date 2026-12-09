@@ -9,6 +9,14 @@
       "text": "Place crop sticks on suitable soil and plant a supported seed. Check the plant's requirements for light and soil before breeding."
     },
     {
+      "type": "patchouli:image",
+      "images": [
+        "agrigenesis:textures/gui/book/growth.png"
+      ],
+      "title": "Growth",
+      "text": "Illustrative development; stage count depends on species."
+    },
+    {
       "type": "patchouli:text",
       "text": "Task: Plant a seed and observe its growth."
     }

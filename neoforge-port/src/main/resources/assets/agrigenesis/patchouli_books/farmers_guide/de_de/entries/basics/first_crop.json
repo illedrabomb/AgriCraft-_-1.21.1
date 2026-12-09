@@ -9,6 +9,14 @@
       "text": "Platziere Crop Sticks auf geeignetem Boden und pflanze unterstütztes Saatgut. Beachte die Licht- und Bodenbedingungen der Pflanze vor der Züchtung."
     },
     {
+      "type": "patchouli:image",
+      "images": [
+        "agrigenesis:textures/gui/book/growth.png"
+      ],
+      "title": "Wachstum",
+      "text": "Schematische Entwicklung; Anzahl der Stadien ist artspezifisch."
+    },
+    {
       "type": "patchouli:text",
       "text": "Aufgabe: Pflanze einen Seed und beobachte sein Wachstum."
     }
