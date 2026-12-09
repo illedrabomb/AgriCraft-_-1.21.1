@@ -77,6 +77,11 @@ public final class PlantVisuals extends SimpleJsonResourceReloadListener {
         return snapshot.visuals().getOrDefault(plantId, FALLBACK_VISUAL);
     }
 
+    /** Unlike the world renderer, book previews must not depict fallback leaves as a known crop. */
+    public java.util.Optional<Visual> configuredVisual(String plantId) {
+        return java.util.Optional.ofNullable(snapshot.visuals().get(plantId));
+    }
+
     /** Client resource lookup diagnostics for configured texture paths. */
     public Map<String, List<ResourceLocation>> missingTextureFiles() {
         return snapshot.missingTextureFiles();

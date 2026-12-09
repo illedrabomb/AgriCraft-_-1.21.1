@@ -114,14 +114,25 @@ public final class VanillaResearchBookScreen extends Screen {
             var entry = view == null ? null : view.plants().stream()
                     .filter(p -> p.plantId().equals(species)).findFirst().orElse(null);
             var products = entry == null ? List.<dev.illedrabomb.agrigenesis.data.PlantDefinition.HarvestProduct>of() : entry.harvestProducts();
-            int leftHeight = 106 + plantLines.size() * 11 + products.size() * 36;
+            int stageCount = entry == null ? 0 : entry.stages().size();
+            int columns = Math.max(1, (half - 22) / 25);
+            int stageRows = (stageCount + columns - 1) / columns;
+            int stageHeight = stageRows * 31;
+            int leftHeight = 106 + stageHeight + plantLines.size() * 11 + products.size() * 36;
             leftMax = Math.max(0, leftHeight - (bottom - 6 - start));
             leftScroll = Math.min(leftScroll, leftMax);
             g.enableScissor(left + 5, start, mid - 6, bottom - 6);
             int ly = start - leftScroll;
-            picture(g, species, left + half / 2, ly + 4, 3);
-            textLines(g, plantLines, left + 9, ly + 57);
-            int harvestY = ly + 60 + plantLines.size() * 11;
+            int total = Math.max(1, stageCount);
+            ResearchPlantPictures.draw(g, species, total - 1, total, left + half / 2 - 24, ly + 4, 48);
+            for (int i = 0; i < stageCount; i++) {
+                int sx = left + 9 + (i % columns) * 25;
+                int sy = ly + 55 + (i / columns) * 31;
+                ResearchPlantPictures.draw(g, species, i, total, sx, sy, 20);
+                g.drawCenteredString(font, Integer.toString(i + 1), sx + 10, sy + 21, INK);
+            }
+            textLines(g, plantLines, left + 9, ly + 57 + stageHeight);
+            int harvestY = ly + 60 + stageHeight + plantLines.size() * 11;
             g.drawString(font, Component.translatable("screen.agrigenesis.research.harvest"), left + 9, harvestY, INK, false);
             if (entry == null) {
                 g.drawString(font, Component.translatable("screen.agrigenesis.research.conditions_unavailable"), left + 9, harvestY + 13, INK, false);

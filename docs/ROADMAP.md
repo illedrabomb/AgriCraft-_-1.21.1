@@ -81,3 +81,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R03/R04: bestätigtes Ziel-Layout: klassische Doppelseite, links Pflanzenbild/Wachstumsstadien/alle Eigenschaften/alle Ernteprodukte mit Itembildern, rechts alle freigeschalteten Kreuzungen mit Bedingungen, mindestens 2–3 vollständige Karten bei üblicher GUI-Größe, Scrollen statt Verkleinern. Für beide neuen Bücher; Original unverändert. Erste responsive Scrollansicht und Server-Bedingungen umgesetzt, Ziel noch nicht vollständig erreicht.
 
 - R03: deklarierte Ernteprodukte und Stufen aus Server-Snapshot (Wire v3), GUI mit Produktbildern und Basiswerten. Effektive Ernte inkl. Sonderpfade, Wachstumsbilder und Netzwerkprüfung offen.
+
+- R03: reife Pflanzenillustration und nummerierte Wachstumsbilder aus Crop-Sticks-Atlastexturen im Vanilla-Buch/Fallback. 3D-Geometrie, Tints und Frucht-Sonderdarstellung noch offen.
