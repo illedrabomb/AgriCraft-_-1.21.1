@@ -1,0 +1,12 @@
+{
+  "name": "Pflanzenbedingungen",
+  "category": "agrigenesis:conditions",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Prüfe die artspezifischen Anforderungen an Boden, Licht und Umgebung. Manche Pflanzen benötigen besondere Standorte. Nutze die Pflanzeninformationen in JEI, falls installiert."
+    }
+  ]
+}

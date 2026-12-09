@@ -1,0 +1,6 @@
+{
+  "name": "Plant requirements",
+  "description": "Check the species-specific soil, light and environmental requirements. Some plants require special surroundings. Use the plant information in JEI if installed.",
+  "icon": "minecraft:wheat_seeds",
+  "sortnum": 1
+}

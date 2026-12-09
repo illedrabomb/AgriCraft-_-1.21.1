@@ -1,0 +1,6 @@
+{
+  "name": "Seed analysis",
+  "description": "Use the seed analyzer to reveal Growth, Gain and Strength. Unanalyzed seeds do not show their genetic values.",
+  "icon": "agrigenesis:seed_analyzer",
+  "sortnum": 2
+}

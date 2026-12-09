@@ -1,0 +1,16 @@
+{
+  "name": "Forschungsjournal",
+  "category": "agrigenesis:research",
+  "icon": "agrigenesis:seed_journal",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:seed_journal",
+      "text": "Nutze das Journal mit dem Analyzer, um Entdeckungen festzuhalten. Forschungsbücher speichern ihre eigenen Entdeckungen."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "agrigenesis:seed_journal"
+    }
+  ]
+}

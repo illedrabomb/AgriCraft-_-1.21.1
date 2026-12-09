@@ -1,0 +1,12 @@
+{
+  "name": "Plant requirements",
+  "category": "agrigenesis:conditions",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Check the species-specific soil, light and environmental requirements. Some plants require special surroundings. Use the plant information in JEI if installed."
+    }
+  ]
+}

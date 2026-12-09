@@ -1,0 +1,12 @@
+{
+  "name": "Pflanzen kreuzen",
+  "category": "agrigenesis:breeding",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Bereite leere doppelte Crop Sticks in der Nähe geeigneter Elternpflanzen vor. Prüfe die Standortbedingungen und beobachte die entstehende Pflanze. Analysiere neu gewonnenes Saatgut separat."
+    }
+  ]
+}

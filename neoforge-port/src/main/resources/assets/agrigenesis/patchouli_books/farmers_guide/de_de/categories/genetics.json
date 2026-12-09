@@ -1,0 +1,6 @@
+{
+  "name": "Saatgutanalyse",
+  "description": "Nutze den Seed Analyzer, um Growth, Gain und Strength sichtbar zu machen. Nicht analysiertes Saatgut zeigt keine Genwerte.",
+  "icon": "agrigenesis:seed_analyzer",
+  "sortnum": 2
+}

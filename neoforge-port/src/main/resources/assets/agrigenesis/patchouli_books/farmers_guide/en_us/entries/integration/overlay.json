@@ -1,0 +1,12 @@
+{
+  "name": "Crop information",
+  "category": "agrigenesis:integration",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Look at planted crop sticks to see plant identity and growth. Jade and WTHIT are optional alternatives to the built-in overlay. Genetic values are shown only after analysis."
+    }
+  ]
+}

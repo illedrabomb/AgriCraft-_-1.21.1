@@ -1,0 +1,16 @@
+{
+  "name": "Research journal",
+  "category": "agrigenesis:research",
+  "icon": "agrigenesis:seed_journal",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:seed_journal",
+      "text": "Use the journal with the analyzer to record discoveries. Research books keep their own discoveries."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "agrigenesis:seed_journal"
+    }
+  ]
+}

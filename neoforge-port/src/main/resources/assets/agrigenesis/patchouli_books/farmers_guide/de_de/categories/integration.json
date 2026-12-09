@@ -1,0 +1,6 @@
+{
+  "name": "Pflanzenanzeige",
+  "description": "Schaue auf bepflanzte Crop Sticks, um Pflanzenart und Wachstum zu sehen. Jade und WTHIT sind optionale Ergänzungen zur eingebauten Anzeige. Genwerte werden erst nach der Analyse angezeigt.",
+  "icon": "minecraft:wheat_seeds",
+  "sortnum": 5
+}

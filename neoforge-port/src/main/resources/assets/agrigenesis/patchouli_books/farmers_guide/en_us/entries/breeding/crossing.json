@@ -1,0 +1,12 @@
+{
+  "name": "Crossing plants",
+  "category": "agrigenesis:breeding",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Prepare empty double crop sticks near suitable parent plants. Check the growing conditions and observe the resulting plant. Analyze newly obtained seeds separately."
+    }
+  ]
+}

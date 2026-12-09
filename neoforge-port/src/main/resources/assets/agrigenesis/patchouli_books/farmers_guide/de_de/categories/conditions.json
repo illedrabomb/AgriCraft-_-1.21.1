@@ -1,0 +1,6 @@
+{
+  "name": "Pflanzenbedingungen",
+  "description": "Prüfe die artspezifischen Anforderungen an Boden, Licht und Umgebung. Manche Pflanzen benötigen besondere Standorte. Nutze die Pflanzeninformationen in JEI, falls installiert.",
+  "icon": "minecraft:wheat_seeds",
+  "sortnum": 1
+}

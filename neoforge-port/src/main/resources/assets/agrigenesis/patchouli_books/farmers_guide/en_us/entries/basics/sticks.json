@@ -1,0 +1,16 @@
+{
+  "name": "Crop Sticks",
+  "category": "agrigenesis:basics",
+  "icon": "agrigenesis:crop_sticks",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:crop_sticks",
+      "text": "Craft crop sticks and place them on suitable soil. Plant a supported seed."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "agrigenesis:crop_sticks"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Crop Sticks",
+  "category": "agrigenesis:basics",
+  "icon": "agrigenesis:crop_sticks",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:crop_sticks",
+      "text": "Stelle Crop Sticks her und platziere sie auf geeignetem Boden. Pflanze unterstütztes Saatgut."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "agrigenesis:crop_sticks"
+    }
+  ]
+}

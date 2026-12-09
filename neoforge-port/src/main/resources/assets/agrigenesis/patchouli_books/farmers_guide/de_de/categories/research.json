@@ -1,0 +1,6 @@
+{
+  "name": "Forschungsjournal",
+  "description": "Nutze das Journal mit dem Analyzer, um Entdeckungen festzuhalten. Forschungsbücher speichern ihre eigenen Entdeckungen.",
+  "icon": "agrigenesis:seed_journal",
+  "sortnum": 4
+}

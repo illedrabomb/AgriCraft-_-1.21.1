@@ -1,0 +1,16 @@
+{
+  "name": "Saatgutanalyse",
+  "category": "agrigenesis:genetics",
+  "icon": "agrigenesis:seed_analyzer",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:seed_analyzer",
+      "text": "Nutze den Seed Analyzer, um Growth, Gain und Strength sichtbar zu machen. Nicht analysiertes Saatgut zeigt keine Genwerte."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "agrigenesis:seed_analyzer"
+    }
+  ]
+}

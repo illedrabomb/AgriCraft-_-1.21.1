@@ -1,0 +1,16 @@
+{
+  "name": "Seed analysis",
+  "category": "agrigenesis:genetics",
+  "icon": "agrigenesis:seed_analyzer",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:seed_analyzer",
+      "text": "Use the seed analyzer to reveal Growth, Gain and Strength. Unanalyzed seeds do not show their genetic values."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "agrigenesis:seed_analyzer"
+    }
+  ]
+}

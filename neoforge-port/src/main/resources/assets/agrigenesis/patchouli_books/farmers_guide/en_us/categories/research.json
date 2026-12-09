@@ -1,0 +1,6 @@
+{
+  "name": "Research journal",
+  "description": "Use the journal with the analyzer to record discoveries. Research books keep their own discoveries.",
+  "icon": "agrigenesis:seed_journal",
+  "sortnum": 4
+}
