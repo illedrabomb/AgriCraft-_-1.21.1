@@ -1,5 +1,13 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**1.1-Spieltestkandidat (09.12.2026):** `1.1.0-beta.1`, gebaut auf Basis
+`1da01c48e` mit angepasstem Feuchtigkeitstest: leeres Beet DRY, Strohbeet DAMP,
+gefülltes Beet WATERY gemäß 1.1-Profil. 307 Hauptmod- und 20 Pam-Tests grün.
+Hauptmod SHA-256 `5d759aca2163d1b41a6995e424d3a82a080e4cfb9b82e19aef736083a19c5676`,
+Pam-Add-on `0b9a6c71378f129326829f9075870b0f75c1c6a8aa3ce5d4cc4756e688310edc`.
+Testinstallation und Startnachweis stehen im Tester-Repository; die manuelle
+Spielabnahme ist offen. Testsuite: [1.1-Validierung](test-tracker/AgriGenesis-1.1-Validierung-v1.0.json).
+
 **Aktuelle 1.1-Entwicklung:** [Roadmap](ROADMAP.md) und [experimentelle Bücher](EXPERIMENTAL_BOOK_DEVELOPMENT.md). Bestätigtes Doppelseitenlayout, scrollbare Karten und Serverbedingungen im Quellstand; vollständige Erntedaten/Wachstumsbilder und native Patchouli-Anbindung offen. Keine 1.1-Builds oder Tests freigegeben.
 
 **1.1-Todo:** Gefüllte Wasserbeete sollen benachbarten Boden im Umkreis von

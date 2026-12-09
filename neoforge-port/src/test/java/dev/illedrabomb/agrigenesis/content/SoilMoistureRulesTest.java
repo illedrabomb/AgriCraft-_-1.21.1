@@ -15,7 +15,8 @@ class SoilMoistureRulesTest {
     }
     @Test void waterAndRainCannotMakeAnEmptyBasinWateryOrAFullBasinDry(){
         for(var h:Humidity.values()){
-            assertEquals(sample(Humidity.DAMP),SoilMoistureRules.normalize(CropBlocks.WATER_PAD.get().defaultBlockState(),true,sample(h)));
+            assertEquals(sample(Humidity.DRY),SoilMoistureRules.normalize(CropBlocks.WATER_PAD.get().defaultBlockState(),true,sample(h)));
+            assertEquals(sample(Humidity.DAMP),SoilMoistureRules.normalize(CropBlocks.STRAW_PAD.get().defaultBlockState(),true,sample(h)));
             assertEquals(sample(Humidity.WATERY),SoilMoistureRules.normalize(CropBlocks.FILLED_WATER_PAD.get().defaultBlockState(),true,sample(h)));
         }
     }
