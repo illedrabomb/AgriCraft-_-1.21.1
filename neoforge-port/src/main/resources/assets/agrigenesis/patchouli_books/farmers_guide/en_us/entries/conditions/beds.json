@@ -1,0 +1,26 @@
+{
+  "name": "Water and Straw Beds",
+  "category": "agrigenesis:conditions",
+  "icon": "minecraft:water_bucket",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:dirt",
+      "text": "Empty bed: DRY. It does not irrigate neighbors."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:water_bucket",
+      "text": "Fill an empty bed with a water bucket. A full bed is WATERY and irrigates eight neighbors at the same height. Drain it with an empty bucket."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat",
+      "text": "Use one wheat to fill an empty bed with straw. It is DAMP and does not irrigate neighbors. Sneak-use with an empty hand to remove straw."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Task: Compare all three beds with the soil probe. Then inspect farmland next to a full bed. Remove plants before changing the bed type."
+    }
+  ]
+}

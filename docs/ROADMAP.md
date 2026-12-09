@@ -155,3 +155,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Transaktionsreview: Wasser- und Strohwechsel verwenden Rollback bei abgelehnter Bodenpersistenz nach verifiziertem Blockwechsel. Kein Materialtausch bei Fehler. Rollback stellt Block und effektive Chemie wieder her, nicht zwingend ursprüngliche Override-Abwesenheit; keine Garantie gegen Exceptions, Seiteneffekte oder fehlgeschlagenen Rollback. Regressionstest ergänzt, nicht ausgeführt.
 
 - Beet-Testplan: docs/TEST_PLAN_V1_1_BEDS.md (25 manuelle Fälle, nicht ausgeführt).
+
+- Farmer's Guide: DE/EN Kapitel zu drei Beettypen mit Item-Spotlights und praktischer Aufgabe. Eigene Beetgrafik und Ingame-Layoutprüfung offen.

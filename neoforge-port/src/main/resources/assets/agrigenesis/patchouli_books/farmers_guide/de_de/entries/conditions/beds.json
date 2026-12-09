@@ -1,0 +1,26 @@
+{
+  "name": "Wasser- und Strohbeete",
+  "category": "agrigenesis:conditions",
+  "icon": "minecraft:water_bucket",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:dirt",
+      "text": "Trockenes Beet: DRY. Es bewässert keine Nachbarn."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:water_bucket",
+      "text": "Fülle das leere Beet mit einem Wassereimer. Das volle Beet ist WATERY und bewässert acht Nachbarn auf gleicher Höhe. Entleere es mit einem Eimer."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat",
+      "text": "Ein Weizen füllt ein leeres Beet mit Stroh. Es ist DAMP und bewässert keine Nachbarn. Entferne Stroh mit Shift und leerer Hand."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aufgabe: Vergleiche alle drei Beettypen mit dem Bodenprüfer. Prüfe danach den Acker neben einem gefüllten Beet. Entferne Pflanzen vor dem Beetwechsel."
+    }
+  ]
+}
