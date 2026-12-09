@@ -12,7 +12,10 @@ public final class PatchouliResearchBridge {
     private static final ResourceLocation BOOK =
             ResourceLocation.fromNamespaceAndPath("agrigenesis", "research_journal");
 
+    private static final ResourceLocation ENTRY = ResourceLocation.fromNamespaceAndPath("agrigenesis", "research/discoveries");
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     private static ResearchBookSnapshot active;
+    private static boolean opening;
     private static int selected;
 
     static int selection() { return selected; }
@@ -27,10 +30,11 @@ public final class PatchouliResearchBridge {
 
     private PatchouliResearchBridge() {}
 
-    public static void clear() { active = null; selected = 0; }
+    public static void clear() { active = null; selected = 0; opening = false; }
 
     public static Optional<ResearchBookSnapshot> current() {
-        if (!ModList.get().isLoaded("patchouli") || !BOOK.equals(PatchouliAPI.get().getOpenBookGui())) {
+        if (active == null) return Optional.empty();
+        if (!opening && (!ModList.get().isLoaded("patchouli") || !BOOK.equals(PatchouliAPI.get().getOpenBookGui()))) {
             clear();
         }
         return Optional.ofNullable(active);
@@ -39,20 +43,31 @@ public final class PatchouliResearchBridge {
     public static void open(ItemStack stack) {
         clear();
         if (!ModList.get().isLoaded("patchouli")) return;
-        // Keep research accessible until native dynamic pages are implemented.
+        try {
+            if (openNative(stack)) return;
+        } catch (RuntimeException | LinkageError error) {
+            LOGGER.warn("Could not open native Patchouli research journal; using vanilla view", error);
+        }
+        clear();
         VanillaResearchBookScreen.open(stack);
     }
 
-    /** Native opening entry point for the forthcoming dynamic page adapter. */
-    static void openNative(ItemStack stack) {
+    /** Preserve the per-stack context while Patchouli constructs its screen synchronously. */
+    static boolean openNative(ItemStack stack) {
         clear();
-        if (!ModList.get().isLoaded("patchouli") || PatchouliAPI.get().isStub()) return;
+        if (!ModList.get().isLoaded("patchouli") || PatchouliAPI.get().isStub()) return false;
         active = ResearchBookSnapshot.from(stack);
+        opening = true;
         try {
-            PatchouliAPI.get().openBookGUI(BOOK);
+            PatchouliAPI.get().openBookEntry(BOOK, ENTRY, 0);
+            if (BOOK.equals(PatchouliAPI.get().getOpenBookGui())) return true;
+            clear();
+            return false;
         } catch (RuntimeException | LinkageError error) {
             clear();
             throw error;
+        } finally {
+            opening = false;
         }
     }
 }

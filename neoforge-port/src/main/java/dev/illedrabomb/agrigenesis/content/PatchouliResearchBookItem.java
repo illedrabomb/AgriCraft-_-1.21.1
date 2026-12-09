@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
 
-/** Persistent research carrier; Patchouli rendering bridge is a separate step. */
+/** Persistent research carrier with optional native Patchouli client view. */
 public final class PatchouliResearchBookItem extends ResearchBookItem {
     public PatchouliResearchBookItem(Properties properties) { super(properties); }
 
@@ -19,8 +19,7 @@ public final class PatchouliResearchBookItem extends ResearchBookItem {
                 player.displayClientMessage(Component.translatable("message.agrigenesis.patchouli_missing"), true);
             return InteractionResultHolder.fail(book);
         }
-        // Interim read-only view of the actual stack until the Patchouli bridge
-        // can safely supply per-stack context to custom pages.
+        // The optional client bridge captures this stack's research snapshot.
         if (level.isClientSide)
             dev.illedrabomb.agrigenesis.client.PatchouliResearchBridge.open(book);
         return InteractionResultHolder.sidedSuccess(book, level.isClientSide);
