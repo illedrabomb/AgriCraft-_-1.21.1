@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "agrigenesis-1.1-beta5-playtest-v1.2",
+  "title": "AgriGenesis 1.1 – Verständlicher Playtest v1.2",
+  "description": "Neue manuelle Testauswahl für Beta 5 und die 1.1-Änderungen. Schritte einzeln bewerten; kein automatischer PASS aus älteren Tests. Ohne Mehrspielerfälle. Einige Tests benötigen Creative, Operatorrechte, Pam, Jade oder die Gießkannen-Erweiterung. Bei fehlender Voraussetzung blockiert markieren. Details in den jeweiligen Schritten. Vor Import bestehende Ergebnisse sichern. Kein vollständiger Ersatz der 85 technischen Fälle aus v1.0; Spezial-, Fehler- und Multiplayerfälle sind nicht enthalten.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "target": "AgriGenesis 1.1",
+    "build": "Hauptmod und Pam 1.1.0-beta.5; Watering Cans Add-on 1.1.0-beta.3",
+    "plannedTestDate": "Offen"
+  },
+  "tests": [
+    {
+      "id": "START-01",
+      "category": "01 Start",
+      "title": "Server und Client mit aktuellen Mods starten",
+      "summary": "Spiel startet und verbindet sich; Probleme mit Mods oder Abstürze mit Meldung und Screenshot festhalten.",
+      "steps": [
+        "Minecraft neu starten und dem Testserver beitreten.",
+        "Prüfen, ob Welt und Inventar ohne Fehlermeldung erscheinen. Jade, Patchouli, Pam, Watering Cans und die jeweiligen AgriGenesis-Erweiterungen geladen lassen."
+      ],
+      "expected": "Spiel startet und verbindet sich; Probleme mit Mods oder Abstürze mit Meldung und Screenshot festhalten.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BOOK-06",
+      "category": "02 Bücher",
+      "title": "Beide neuen Bücher scharf und lesbar",
+      "summary": "In beiden Büchern sind Inhalt und Schaltflächen scharf und gut lesbar; Seiten und Scrollen funktionieren.",
+      "steps": [
+        "Ein Forschungsbuch mit mindestens einer entdeckten Pflanze in die Hand nehmen und öffnen.",
+        "Pflanzenbild, Text, Seitenzahl und Pfeile betrachten; im Text nach unten scrollen.",
+        "Dasselbe mit dem zweiten neuen Buch wiederholen. Auch eine andere GUI-Skalierung ausprobieren."
+      ],
+      "expected": "In beiden Büchern sind Inhalt und Schaltflächen scharf und gut lesbar; Seiten und Scrollen funktionieren.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BOOK-24",
+      "category": "02 Bücher",
+      "title": "Wachstumsbilder und Ernteinformationen prüfen",
+      "summary": "Bilder, Zahlen und Texte sind lesbar, bleiben auf der Buchseite und passen zur gewählten Pflanze.",
+      "steps": [
+        "In beiden neuen Büchern eine entdeckte Pflanze mit mehreren Wachstumsstufen öffnen.",
+        "Bilder, Stufennummern und Ernteangaben betrachten; bei Bedarf nach unten scrollen."
+      ],
+      "expected": "Bilder, Zahlen und Texte sind lesbar, bleiben auf der Buchseite und passen zur gewählten Pflanze.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BOOK-07",
+      "category": "02 Bücher",
+      "title": "Entdeckungen bleiben im richtigen Buch",
+      "summary": "Jedes Buch zeigt seine eigenen Entdeckungen; beim Wechsel verschwinden oder vermischen sie sich nicht.",
+      "steps": [
+        "Zwei leere Forschungsbücher A und B bereitlegen. In A Weizen untersuchen und in B eine andere Art.",
+        "Beide Bücher mehrmals abwechselnd öffnen und jeweils die Pflanzenliste prüfen."
+      ],
+      "expected": "Jedes Buch zeigt seine eigenen Entdeckungen; beim Wechsel verschwinden oder vermischen sie sich nicht.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BOOK-11",
+      "category": "02 Bücher",
+      "title": "Unbekannte Kreuzung bleibt verborgen",
+      "summary": "Vorhandene Kreuzungen sind erkennbar; unbekannte Pflanzen bleiben verborgen. Beobachtung dokumentieren, falls das vorbereitete Buch keine passende Kreuzung enthält.",
+      "steps": [
+        "Ein Buch verwenden, in dem eine Elternpflanze bekannt ist und mindestens ein dazugehöriges Rezept noch nicht vollständig entdeckt wurde.",
+        "Die Kreuzungsseite der bekannten Pflanze öffnen und die angezeigten Einträge betrachten."
+      ],
+      "expected": "Vorhandene Kreuzungen sind erkennbar; unbekannte Pflanzen bleiben verborgen. Beobachtung dokumentieren, falls das vorbereitete Buch keine passende Kreuzung enthält.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "ANALYZER-01",
+      "category": "03 Analyzer",
+      "title": "Experimentellen Analyzer finden und verwenden",
+      "summary": "Der Block ist im Creative-Inventar verfügbar und lässt sich auch im Survival-Modus öffnen.",
+      "steps": [
+        "Im Creative-Inventar nach dem experimentellen Analyzer suchen und ihn aufstellen.",
+        "Den Spielmodus auf Survival ändern und den Block rechtsklicken.",
+        "Prüfen, ob sich das Fenster öffnen lässt."
+      ],
+      "expected": "Der Block ist im Creative-Inventar verfügbar und lässt sich auch im Survival-Modus öffnen.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "ANALYZER-02",
+      "category": "03 Analyzer",
+      "title": "Experimentellen Analyzer in JEI suchen",
+      "summary": "Das Block-Item erscheint nicht in der JEI-Itemliste, ist aber im Creative-Inventar vorhanden.",
+      "steps": [
+        "Bei geöffnetem Inventar im JEI-Suchfeld nach dem Namen des experimentellen Analyzers suchen.",
+        "Anschließend im Creative-Inventar nach demselben Block suchen."
+      ],
+      "expected": "Das Block-Item erscheint nicht in der JEI-Itemliste, ist aber im Creative-Inventar vorhanden.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "ANALYZER-03",
+      "category": "03 Analyzer",
+      "title": "Alle vier Buchknöpfe öffnen das richtige Buch",
+      "summary": "Jeder Knopf öffnet das zugehörige Buch. Beim Zurückkehren bleiben Bücher und Samen im richtigen Platz; es werden keine Gegenstände versehentlich bewegt.",
+      "steps": [
+        "Den experimentellen Analyzer öffnen und vier unterstützte Bücher in die vier Buchplätze legen. Wenn möglich unterschiedliche Bücher und Entdeckungen verwenden.",
+        "Über jedem belegten Platz den Buchknopf anklicken, Inhalt prüfen und zum Analyzer zurückkehren.",
+        "Alle vier Plätze einzeln prüfen; danach Bücher entnehmen."
+      ],
+      "expected": "Jeder Knopf öffnet das zugehörige Buch. Beim Zurückkehren bleiben Bücher und Samen im richtigen Platz; es werden keine Gegenstände versehentlich bewegt.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "ANALYZER-04",
+      "category": "03 Analyzer",
+      "title": "Samen analysieren und Entdeckungen in vier Büchern speichern",
+      "summary": "Der Samen ist analysiert und jedes eingelegte unterstützte Buch enthält die Entdeckung. Jedes Item bleibt erhalten.",
+      "steps": [
+        "Vier unterstützte Bücher und einen noch nicht analysierten Pflanzensamen bereitlegen.",
+        "Bücher in den experimentellen Analyzer legen und den Samen einsetzen.",
+        "Samen und Bücher nacheinander entnehmen und öffnen; Werte und Pflanze prüfen."
+      ],
+      "expected": "Der Samen ist analysiert und jedes eingelegte unterstützte Buch enthält die Entdeckung. Jedes Item bleibt erhalten.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "ANALYZER-05",
+      "category": "03 Analyzer",
+      "title": "Leere Plätze und ungeeignete Gegenstände",
+      "summary": "Leere Plätze verursachen keinen Absturz; ungeeignete Items werden nicht als Forschungsbuch angenommen.",
+      "steps": [
+        "Analyzer ohne Bücher öffnen und einen Samen einsetzen. Danach Samen entfernen und Bücher ohne Samen einlegen.",
+        "Versuchen, einen ungeeigneten Gegenstand in einen Buchplatz zu legen."
+      ],
+      "expected": "Leere Plätze verursachen keinen Absturz; ungeeignete Items werden nicht als Forschungsbuch angenommen.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "ANALYZER-06",
+      "category": "03 Analyzer",
+      "title": "Inventar nach Schließen und Neustart erhalten",
+      "summary": "Gegenstände und gespeicherte Entdeckungen bleiben erhalten und erscheinen nicht doppelt.",
+      "steps": [
+        "Samen und Bücher im experimentellen Analyzer lassen und Fenster schließen.",
+        "Erneut öffnen und Inhalt prüfen. Danach Server regulär neu starten und denselben Analyzer erneut öffnen."
+      ],
+      "expected": "Gegenstände und gespeicherte Entdeckungen bleiben erhalten und erscheinen nicht doppelt.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "ANALYZER-07",
+      "category": "03 Analyzer",
+      "title": "Block abbauen: Inhalte fallen heraus",
+      "summary": "Jeder eingelegte Gegenstand erscheint genau einmal. Der experimentelle Analyzer selbst fällt nicht als Item heraus.",
+      "steps": [
+        "In einer Testumgebung Samen und mehrere verschiedene Bücher in den Analyzer legen und Anzahl notieren.",
+        "Analyzer im Survival-Modus abbauen und alle Gegenstände aufsammeln."
+      ],
+      "expected": "Jeder eingelegte Gegenstand erscheint genau einmal. Der experimentelle Analyzer selbst fällt nicht als Item heraus.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "ANALYZER-08",
+      "category": "03 Analyzer",
+      "title": "Normaler Analyzer bleibt benutzbar",
+      "summary": "Analyse und Buch funktionieren weiterhin; Gegenstände bleiben erhalten.",
+      "steps": [
+        "Normalen Analyzer öffnen, einen noch nicht analysierten Samen und ein passendes Buch einsetzen.",
+        "Samenwerte und Bucheintrag prüfen; Gegenstände wieder entnehmen."
+      ],
+      "expected": "Analyse und Buch funktionieren weiterhin; Gegenstände bleiben erhalten.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BED-06",
+      "category": "04 Wasser und Stroh",
+      "title": "Beet füllen und wieder trocknen",
+      "summary": "Das Beet ist zunächst mit Wasser gefüllt und danach wieder leer; der Eimer wird entsprechend ausgetauscht.",
+      "steps": [
+        "Ein leeres AgriGenesis-Beet platzieren. Einen Wassereimer darauf verwenden.",
+        "Das gefüllte Beet mit leerem Eimer anklicken und anschließend erneut betrachten."
+      ],
+      "expected": "Das Beet ist zunächst mit Wasser gefüllt und danach wieder leer; der Eimer wird entsprechend ausgetauscht.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BED-07",
+      "category": "04 Wasser und Stroh",
+      "title": "Gefülltes Wasserbeet bewässert Nachbarfelder",
+      "summary": "Alle acht unmittelbar angrenzenden Äcker werden bewässert und bleiben feucht, solange Wasser im Beet ist.",
+      "steps": [
+        "Ohne andere Wasserquelle ein Wasserbeet aufstellen und die acht direkt angrenzenden Blöcke einschließlich der diagonalen zu Acker machen.",
+        "Das Beet mit Wasser füllen. Alle acht Äcker beobachten und nach einigen Minuten erneut prüfen."
+      ],
+      "expected": "Alle acht unmittelbar angrenzenden Äcker werden bewässert und bleiben feucht, solange Wasser im Beet ist.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BED-08",
+      "category": "04 Wasser und Stroh",
+      "title": "Leeres Beet bewässert nicht",
+      "summary": "Nur das mit Wasser gefüllte Beet dient als Wasserquelle; beim leeren Beet wird der Acker nicht dadurch feucht gehalten.",
+      "steps": [
+        "Ein leeres Beet ohne andere Wasserquelle aufstellen und daneben Acker anlegen.",
+        "Ein gefülltes Beet mit vergleichbarem Acker daneben als Vergleich aufstellen. Einige Minuten beobachten."
+      ],
+      "expected": "Nur das mit Wasser gefüllte Beet dient als Wasserquelle; beim leeren Beet wird der Acker nicht dadurch feucht gehalten.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BED-03",
+      "category": "04 Wasser und Stroh",
+      "title": "Stroh einlegen und wieder entfernen",
+      "summary": "Das Beet erhält eine sichtbare Strohfüllung; beim Entfernen wird der eingesetzte Weizen wieder zurückgegeben.",
+      "steps": [
+        "Ein leeres Beet aufstellen und Weizen in die Hand nehmen. Den Weizen auf dem Beet verwenden.",
+        "Mit leeren Händen und gedrückter Umschalttaste das Stroh wieder entfernen. Im Survival-Modus die Anzahl des Weizens vergleichen."
+      ],
+      "expected": "Das Beet erhält eine sichtbare Strohfüllung; beim Entfernen wird der eingesetzte Weizen wieder zurückgegeben.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BED-15",
+      "category": "04 Wasser und Stroh",
+      "title": "Stroh durch leere Crop Sticks einlegen",
+      "summary": "Die Strohfüllung erscheint, die Crop Sticks bleiben stehen und pro Füllung wird ein Weizen verbraucht.",
+      "steps": [
+        "Einfache Crop Sticks auf ein leeres Beet setzen. Weizen in die Hand nehmen und normal auf die Sticks rechtsklicken.",
+        "Mit doppelten Crop Sticks wiederholen. Im Survival-Modus den Weizenverbrauch vergleichen."
+      ],
+      "expected": "Die Strohfüllung erscheint, die Crop Sticks bleiben stehen und pro Füllung wird ein Weizen verbraucht.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BED-16",
+      "category": "04 Wasser und Stroh",
+      "title": "Belegtes Beet schützt Pflanze und Inhalt",
+      "summary": "Pflanze und Crop Sticks bleiben erhalten; Stroh wird unter der belegten Pflanze nicht unbeabsichtigt ausgetauscht.",
+      "steps": [
+        "Ein Beet mit Stroh füllen, Crop Sticks darauf setzen und eine passende Pflanze einsetzen.",
+        "Versuchen, das Stroh zu entfernen oder erneut einzulegen. Pflanze und Beet danach prüfen."
+      ],
+      "expected": "Pflanze und Crop Sticks bleiben erhalten; Stroh wird unter der belegten Pflanze nicht unbeabsichtigt ausgetauscht.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "BED-20",
+      "category": "04 Wasser und Stroh",
+      "title": "Pflanzen sitzen im Beet",
+      "summary": "Pflanzen erscheinen in den Crop Sticks an der passenden Höhe und schweben nicht sichtbar über dem Beet.",
+      "steps": [
+        "Auf leerem, wassergefülltem und strohgefülltem Beet jeweils Crop Sticks und eine zur jeweiligen Bedingung passende Pflanze setzen.",
+        "Frühe und reife Stadien seitlich ansehen. Bei Pam-Erdbeeren das Strohbeet zusätzlich betrachten."
+      ],
+      "expected": "Pflanzen erscheinen in den Crop Sticks an der passenden Höhe und schweben nicht sichtbar über dem Beet.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "CAN-01",
+      "category": "05 Gießkannen",
+      "title": "Gießkanne fördert Wachstum ohne Sofortreife",
+      "summary": "Die gegossene Pflanze kann schneller wachsen. Bei kurzen Anwendungen wirkt das Wachstum nicht mehr wie sofortiges vollständiges Ausreifen. Zufallsschwankungen sind möglich.",
+      "steps": [
+        "Zwei gleiche 1/1/1-Karotten unter gleichen Bedingungen in Crop Sticks pflanzen.",
+        "Nur eine Pflanze mit einer gefüllten Holzgießkanne mehrmals kurz gießen; die andere als Kontrolle stehen lassen.",
+        "Dasselbe mit einer Netherite-Gießkanne ausprobieren und die Wirkung notieren."
+      ],
+      "expected": "Die gegossene Pflanze kann schneller wachsen. Bei kurzen Anwendungen wirkt das Wachstum nicht mehr wie sofortiges vollständiges Ausreifen. Zufallsschwankungen sind möglich.",
+      "commands": [
+        {
+          "label": "Karotte 1/1/1",
+          "context": "Minecraft-Chat",
+          "description": "Im Spiel als Operator ausführen; freier Inventarplatz erforderlich.",
+          "text": "/agrigenesis testseed minecraft:carrot_plant 1 1 1"
+        }
+      ],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "CAN-02",
+      "category": "05 Gießkannen",
+      "title": "Growth 1 und 10 vergleichen",
+      "summary": "Growth 10 sollte im Durchschnitt schneller wachsen. Einzelne Pflanzen können durch Zufall anders wachsen; ein kurzer Einzelversuch beweist keinen Unterschied.",
+      "steps": [
+        "Mit den beiden Befehlen je mehrere 1/1/1- und 10/1/1-Karotten erzeugen und analysieren.",
+        "Je mindestens fünf Pflanzen gleicher Gruppe unter gleichen Bedingungen pflanzen. Beide Gruppen gleich oft mit derselben Gießkanne behandeln.",
+        "Nach mehreren Runden die reifen Pflanzen und ihre Stufen zählen; Beobachtungen notieren."
+      ],
+      "expected": "Growth 10 sollte im Durchschnitt schneller wachsen. Einzelne Pflanzen können durch Zufall anders wachsen; ein kurzer Einzelversuch beweist keinen Unterschied.",
+      "commands": [
+        {
+          "label": "Karotte 1/1/1",
+          "context": "Minecraft-Chat",
+          "description": "Im Spiel als Operator ausführen; freier Inventarplatz erforderlich.",
+          "text": "/agrigenesis testseed minecraft:carrot_plant 1 1 1"
+        },
+        {
+          "label": "Karotte 10/1/1",
+          "context": "Minecraft-Chat",
+          "description": "Im Spiel als Operator ausführen; freier Inventarplatz erforderlich.",
+          "text": "/agrigenesis testseed minecraft:carrot_plant 10 1 1"
+        }
+      ],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "CAN-03",
+      "category": "05 Gießkannen",
+      "title": "Wasserverbrauch und leere Kanne",
+      "summary": "Die Benutzung verbraucht Wasser entsprechend der Gießkanne; eine leere Kanne erzeugt keine normale Bewässerungswirkung.",
+      "steps": [
+        "Gefüllte Gießkanne verwenden und ihren Wasserstand vor und nach mehreren Anwendungen vergleichen.",
+        "Kanne leeren und erneut auf Pflanzen anwenden."
+      ],
+      "expected": "Die Benutzung verbraucht Wasser entsprechend der Gießkanne; eine leere Kanne erzeugt keine normale Bewässerungswirkung.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "CAN-08",
+      "category": "05 Gießkannen",
+      "title": "Leere Sticks und reife Kürbisse",
+      "summary": "Leere Sticks bleiben leer; reife Pflanzen werden nicht versehentlich entfernt oder geerntet.",
+      "steps": [
+        "Leere einfache und doppelte Crop Sticks sowie eine reife Kürbispflanze vorbereiten.",
+        "Alle nacheinander mit der Gießkanne behandeln und beobachten."
+      ],
+      "expected": "Leere Sticks bleiben leer; reife Pflanzen werden nicht versehentlich entfernt oder geerntet.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "GROW-01",
+      "category": "06 Wachstum und Ernte",
+      "title": "Gene auch ohne Gießkanne vergleichen",
+      "summary": "Beide Gruppen können wachsen; Growth 10 sollte über mehrere Pflanzen im Durchschnitt schneller sein. Zufall bei einzelnen Pflanzen beachten.",
+      "steps": [
+        "Mehrere 1/1/1- und 10/1/1-Karotten unter denselben Licht-, Boden- und Wasserbedingungen pflanzen.",
+        "Ohne Knochenmehl oder Gießkanne wachsen lassen. Nach gleichen Zeitabständen Wachstumsstufen notieren."
+      ],
+      "expected": "Beide Gruppen können wachsen; Growth 10 sollte über mehrere Pflanzen im Durchschnitt schneller sein. Zufall bei einzelnen Pflanzen beachten.",
+      "commands": [
+        {
+          "label": "Karotte 1/1/1",
+          "context": "Minecraft-Chat",
+          "description": "Im Spiel als Operator ausführen; freier Inventarplatz erforderlich.",
+          "text": "/agrigenesis testseed minecraft:carrot_plant 1 1 1"
+        },
+        {
+          "label": "Karotte 10/1/1",
+          "context": "Minecraft-Chat",
+          "description": "Im Spiel als Operator ausführen; freier Inventarplatz erforderlich.",
+          "text": "/agrigenesis testseed minecraft:carrot_plant 10 1 1"
+        }
+      ],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "REG-04",
+      "category": "06 Wachstum und Ernte",
+      "title": "Kürbisgröße und erneute Ernte",
+      "summary": "Die Kürbispflanze passt sichtbar in die Crop Sticks und wirkt nicht zu groß; Früchte und erneute Ernte funktionieren ohne Verlust der Pflanze.",
+      "steps": [
+        "Kürbissamen in Crop Sticks pflanzen und wachsen lassen. Die Pflanze seitlich und von oben betrachten.",
+        "Nach der Fruchtbildung ernten und bis zur nächsten Frucht wachsen lassen; die Ernte wiederholen.",
+        "Zum Vergleich eine Melonenpflanze daneben betrachten."
+      ],
+      "expected": "Die Kürbispflanze passt sichtbar in die Crop Sticks und wirkt nicht zu groß; Früchte und erneute Ernte funktionieren ohne Verlust der Pflanze.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "REG-01",
+      "category": "06 Wachstum und Ernte",
+      "title": "Karotte anbauen und erneut ernten",
+      "summary": "Pflanze wächst, liefert bei der Ernte Karotten und kann anschließend erneut wachsen.",
+      "steps": [
+        "Karottensamen in Crop Sticks auf geeignetem, bewässertem Acker pflanzen.",
+        "Bis zur Reife wachsen lassen, ernten und anschließend erneut wachsen lassen."
+      ],
+      "expected": "Pflanze wächst, liefert bei der Ernte Karotten und kann anschließend erneut wachsen.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "REG-02",
+      "category": "06 Wachstum und Ernte",
+      "title": "Kreuzung mit Crop Sticks",
+      "summary": "Auf den doppelten Crop Sticks kann eine neue Pflanze entstehen; Eltern und Crop Sticks bleiben erhalten. Zufallszeit notieren.",
+      "steps": [
+        "Zwei geeignete, ausgewachsene Elternpflanzen mit einem freien Feld dazwischen vorbereiten.",
+        "Auf dem freien Feld doppelte Crop Sticks aufstellen und warten, bis eine Pflanze entsteht; Bedarf und Licht beachten."
+      ],
+      "expected": "Auf den doppelten Crop Sticks kann eine neue Pflanze entstehen; Eltern und Crop Sticks bleiben erhalten. Zufallszeit notieren.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "PAM-01",
+      "category": "07 Pam-Add-on",
+      "title": "Pam-Samen einsetzen und analysieren",
+      "summary": "Der unterstützte Samen kann unter passenden Bedingungen gepflanzt werden; der Analyzer zeigt die genetischen Werte.",
+      "steps": [
+        "Mit installiertem Pam-Add-on einen unterstützten Pam-Samen und Crop Sticks vorbereiten.",
+        "Den Samen auf geeignetem Boden einpflanzen, wachsen lassen und gewonnenen genetischen Samen analysieren."
+      ],
+      "expected": "Der unterstützte Samen kann unter passenden Bedingungen gepflanzt werden; der Analyzer zeigt die genetischen Werte.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "PAM-02",
+      "category": "07 Pam-Add-on",
+      "title": "Pam-Reis auf nassem Boden",
+      "summary": "Reis lässt sich auf geeignetem nassem Boden pflanzen; ein ungeeigneter trockener Standort wird abgelehnt.",
+      "steps": [
+        "Ein Wasserbeet füllen, Crop Sticks darauf setzen und Pam-Reis mit passenden übrigen Bedingungen pflanzen.",
+        "Daneben einen trockenen Standort als Vergleich vorbereiten."
+      ],
+      "expected": "Reis lässt sich auf geeignetem nassem Boden pflanzen; ein ungeeigneter trockener Standort wird abgelehnt.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "PAM-03",
+      "category": "07 Pam-Add-on",
+      "title": "Erdbeeren im Strohbeet",
+      "summary": "Die Erdbeerpflanze wächst und sitzt sichtbar im Strohbeet, ohne auffällig zu schweben oder fehlerhaft dargestellt zu werden.",
+      "steps": [
+        "Ein Strohbeet mit Crop Sticks und Pam-Erdbeersamen vorbereiten.",
+        "Pflanze bei erfüllten Bedingungen bis zur Reife wachsen lassen und von der Seite betrachten."
+      ],
+      "expected": "Die Erdbeerpflanze wächst und sitzt sichtbar im Strohbeet, ohne auffällig zu schweben oder fehlerhaft dargestellt zu werden.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "HUD-01",
+      "category": "08 Anzeige",
+      "title": "Jade-Anzeige bei Samen und Pflanze",
+      "summary": "Die Anzeige passt zum betrachteten Block; bekannte Werte sind lesbar und es erscheinen keine fremden oder veralteten Pflanzenangaben.",
+      "steps": [
+        "Mit Jade zuerst leere Crop Sticks und dann eine gepflanzte Art ansehen.",
+        "Einen analysierten Samen pflanzen und die angezeigten Informationen vergleichen."
+      ],
+      "expected": "Die Anzeige passt zum betrachteten Block; bekannte Werte sind lesbar und es erscheinen keine fremden oder veralteten Pflanzenangaben.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    },
+    {
+      "id": "REG-05",
+      "category": "08 Anzeige",
+      "title": "JEI und normale Rezepte",
+      "summary": "Normale AgriGenesis-Gegenstände und verfügbare Informationen lassen sich finden und öffnen; das experimentelle Analyzer-Item bleibt in JEI verborgen.",
+      "steps": [
+        "JEI öffnen und nach Crop Sticks, normalem Analyzer und einigen Samen suchen.",
+        "Ein angezeigtes Rezept oder die zugehörigen Informationen öffnen."
+      ],
+      "expected": "Normale AgriGenesis-Gegenstände und verfügbare Informationen lassen sich finden und öffnen; das experimentelle Analyzer-Item bleibt in JEI verborgen.",
+      "commands": [],
+      "priority": "P0",
+      "source": "docs/test-tracker/AgriGenesis-1.1-Nachtest-v1.1.json"
+    }
+  ]
+}
