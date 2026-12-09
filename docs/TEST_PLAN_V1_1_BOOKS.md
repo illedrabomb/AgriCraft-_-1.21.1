@@ -57,3 +57,8 @@ Status: vorbereitet, nicht ausgeführt. Keine Build-/Testfreigabe. P0 = Release-
 ## Auswertung
 
 Alle Fälle zunächst NOT RUN. Abweichungen dokumentieren; insbesondere P0 vor Release beheben und erneut prüfen. BOOK-33 prüft nur Öffnungsfehler, nicht beliebige spätere Renderfehler. BOOK-38 ist ein Layoutziel, kein bestätigtes Ergebnis. Testtracker-JSON erst bei Zusammenführung der gesamten 1.1-Suite erzeugen. Bestehende Unit-Tests zusätzlich nach Freigabe ausführen. Release-Config des experimentellen Analyzers auf false prüfen; endgültige Priorität R28 bleibt Nutzerentscheidung.
+
+### Additional BO checks within existing cases
+- BOOK-19: shift-click identical analyzed seeds into a partially filled seed slot, then shift-click a different genome; verify limits, exact item counts and immediate reconciliation. Try full player inventory on extraction. Compare ordinary food seeds converted to canonical genetic seeds, including their count and components.
+- BOOK-04/16: lose Creative permission, disable config where supported, move beyond interaction range, or remove analyzer while menu open; no further input pickup/insertion through stale menu. On legitimate block removal count drops. Do not modify production worlds.
+- BOOK-20/31: all four books use a consistent mutation snapshot during a reconciliation; compare their own independently earned discoveries after reload.

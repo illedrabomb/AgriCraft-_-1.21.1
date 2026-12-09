@@ -33,6 +33,7 @@ public final class ExperimentalAnalyzerMenu extends AbstractContainerMenu {
                     return owner.level().isClientSide || CropItems.isGeneticSeedStack(stack)
                             || CropGeneticsSeedRecognition.isUnmodifiedRegisteredSeed(stack);
                 }
+                @Override public boolean mayPickup(Player player) { return stillValid(player); }
                 @Override public int getMaxStackSize() { return index == 0 ? 64 : 1; }
             });
         }
@@ -69,6 +70,8 @@ public final class ExperimentalAnalyzerMenu extends AbstractContainerMenu {
         else source.setChanged();
         if (stack.getCount() == original.getCount()) return ItemStack.EMPTY;
         source.onTake(player, stack);
+        if (inputs instanceof ExperimentalAnalyzerBlockEntity analyzer && !owner.level().isClientSide)
+            analyzer.reconcileBooks();
         return original;
     }
 }

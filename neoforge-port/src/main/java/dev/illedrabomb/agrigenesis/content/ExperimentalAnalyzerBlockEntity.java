@@ -41,7 +41,8 @@ public final class ExperimentalAnalyzerBlockEntity extends SeedInventoryBlockEnt
     void reconcileBooks() {
         if (level == null || level.isClientSide || !CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()) return;
         ItemStack seed = getItem(0);
+        var mutations = CropGeneticsMod.plants().snapshot().mutations();
         if (ExperimentalBookBatch.reconcile(index -> ExperimentalBookAccess.reconcile(
-                getItem(index), seed, CropGeneticsMod.plants().snapshot().mutations()))) setChanged();
+                getItem(index), seed, mutations))) setChanged();
     }
 }
