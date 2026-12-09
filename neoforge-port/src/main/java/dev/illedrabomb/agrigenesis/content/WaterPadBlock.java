@@ -32,9 +32,15 @@ public final class WaterPadBlock extends Block {
     private static final VoxelShape OUTLINE = box(0,0,0,16,15,16);
     private static final VoxelShape COLLISION = Shapes.or(box(0,0,0,16,8,16),
             box(0,8,0,1,15,16),box(15,8,0,16,15,16),box(1,8,0,15,15,1),box(1,8,15,15,15,16));
+    private static final MapCodec<WaterPadBlock> STRAW_CODEC = simpleCodec(p -> new WaterPadBlock(p, false, true));
     private final boolean filled;
-    public WaterPadBlock(Properties properties, boolean filled) { super(properties); this.filled = filled; }
-    @Override protected MapCodec<? extends Block> codec() { return filled ? FULL_CODEC : EMPTY_CODEC; }
+    private final boolean straw;
+    public WaterPadBlock(Properties properties, boolean filled) { this(properties, filled, false); }
+    public WaterPadBlock(Properties properties, boolean filled, boolean straw) {
+        super(properties); this.filled = filled; this.straw = straw;
+    }
+    @Override protected MapCodec<? extends Block> codec() { return straw ? STRAW_CODEC : filled ? FULL_CODEC : EMPTY_CODEC; }
+    public static boolean isStraw(BlockState state) { return state.getBlock() instanceof WaterPadBlock pad && pad.straw; }
     public static boolean isPad(BlockState state) { return state.getBlock() instanceof WaterPadBlock; }
     public static boolean isFilled(BlockState state) { return state.getBlock() instanceof WaterPadBlock pad && pad.filled; }
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
@@ -73,6 +79,7 @@ public final class WaterPadBlock extends Block {
                                            BlockPos pos, Player player, InteractionHand hand) {
         if (!isPad(state) || (!stack.is(Items.WATER_BUCKET) && !stack.is(Items.BUCKET)))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (isStraw(state)) return ItemInteractionResult.SUCCESS;
         // Consume failed/no-op bucket clicks too: never fall through to native
         // bucket placement, which could wash out sticks or create free water.
         var action = WaterPadRules.bucketAction(isFilled(state),stack.is(Items.WATER_BUCKET),stack.is(Items.BUCKET));

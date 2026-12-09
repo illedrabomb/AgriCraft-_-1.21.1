@@ -38,7 +38,8 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
                         crop.getLevel().getBlockState(crop.getBlockPos().below()));
         poses.pushPose();
         try {
-        if (recessed) poses.translate(0.0D, -0.5D, 0.0D);
+        if (recessed) poses.translate(0.0D,
+                dev.illedrabomb.agrigenesis.content.WaterPadBlock.isStraw(crop.getLevel().getBlockState(crop.getBlockPos().below())) ? -0.25D : -0.5D, 0.0D);
         // New fruits grow inside the crop sticks. Render a compact vanilla fruit
         // block on the same tile, without replacing the plant or a neighbor.
         boolean isGourd = genome.plantId().equals("minecraft:melon_plant")

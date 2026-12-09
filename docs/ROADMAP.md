@@ -141,3 +141,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R10 Vorbereitung: separates Strohfüllungsmodell (8–12/16 Höhe, Vanilla-Heutexturen) hinzugefügt, noch nicht an Blockstate gebunden. Vorschlag: DAMP wie leeres Beet, keine Bewässerung, Pflanzenbasis auf 12/16. Materialverbrauch, Rückgewinnung und Bedienung noch festlegen. Keine Add-on-Änderung, kein Build/Test.
 
 - Nutzerkorrektur: leeres Beet DRY statt DAMP; Strohbeet DAMP, gefülltes Beet WATERY. Leeres Beet in Bodenprofil und Normalisierung korrigiert. Strohbeet weiterhin in Vorbereitung; bestehende Tests und Dokumentation auf alte DAMP-Annahmen prüfen.
+
+- R10: Strohbeet als Block straw_pad registriert, Modell, DAMP-Profil, farmland_soils und Pflanzenversatz -0.25 ergänzt; Eimerinteraktion blockiert. Noch keine Survival-Bedienung, Loot, Kollisionsanpassung oder Übersetzung; kein Build/Test.

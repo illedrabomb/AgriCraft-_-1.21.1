@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "agrigenesis:block/water_pad_moist"
+      }
+    },
+    {
+      "apply": {
+        "model": "agrigenesis:block/water_pad_straw"
+      }
+    }
+  ]
+}

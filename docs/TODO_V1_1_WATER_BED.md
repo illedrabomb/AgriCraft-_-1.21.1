@@ -32,3 +32,5 @@ Wasserbeet in 1.0 bewässert benachbarten Acker nicht automatisch.
 - Nutzerkorrektur: leeres Beet DRY statt DAMP; Strohbeet DAMP, gefülltes Beet WATERY. Leeres Beet in Bodenprofil und Normalisierung korrigiert. Strohbeet weiterhin in Vorbereitung; bestehende Tests und Dokumentation auf alte DAMP-Annahmen prüfen.
 
 - Leeres Beet verwendet trockene Vanilla-Ackertextur; gefülltes Beet behält separates feuchtes Basismodell. Strohbeet kann das feuchte Basismodell wiederverwenden. Kein Build/Test.
+
+- R10: Strohbeet als Block straw_pad registriert, Modell, DAMP-Profil, farmland_soils und Pflanzenversatz -0.25 ergänzt; Eimerinteraktion blockiert. Noch keine Survival-Bedienung, Loot, Kollisionsanpassung oder Übersetzung; kein Build/Test.
