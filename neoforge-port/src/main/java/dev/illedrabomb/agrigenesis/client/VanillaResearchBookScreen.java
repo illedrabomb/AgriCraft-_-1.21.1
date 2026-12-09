@@ -56,6 +56,25 @@ public final class VanillaResearchBookScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal(">"), b -> changePage(1))
                 .bounds(left + half * 2 - 32, bottom + 3, 24, 20).build());
     }
+    private void drawBook(GuiGraphics g, int mid, int end) {
+        g.fill(left-2, top+3, end+2, bottom+4, 0x66000000);
+        g.fill(left, top, end, bottom, 0xff654b32);
+        g.fill(left+2,top+3,end-2,bottom-2,0xff99754d);
+        for (int i=0;i<3;i++) {
+            g.fill(left+4+i,top+5+i,mid-2,bottom-3-i,0xffc7aa76);
+            g.fill(mid+2,top+5+i,end-4-i,bottom-3-i,0xffc7aa76);
+        }
+        g.fill(left+7,top+4,mid-2,bottom-6,PAPER);
+        g.fill(mid+2,top+4,end-7,bottom-6,PAPER);
+        g.fillGradient(mid-8,top+4,mid-2,bottom-6,0xffd5bd90,0xffbda174);
+        g.fillGradient(mid+2,top+4,mid+8,bottom-6,0xffcbb184,0xffdac49b);
+        g.fill(mid-2,top+3,mid+2,bottom-3,0xff8e704d);
+        g.fill(left+12,top+19,mid-12,top+20,0xffb89b6d);
+        g.fill(mid+12,top+19,end-12,top+20,0xffb89b6d);
+    }
+    private void centeredFit(GuiGraphics g, Component text, int center, int y, int available) {
+        g.drawCenteredString(font, font.plainSubstrByWidth(text.getString(), Math.max(1,available)), center,y,INK);
+    }
     private void picture(GuiGraphics g, String species, int center, int y, int scale) {
         if (!unlocked.contains(species)) {
             g.drawCenteredString(font, "?", center, y + 8, INK);
@@ -178,10 +197,8 @@ public final class VanillaResearchBookScreen extends Screen {
         detailHits.clear();
         renderBackground(g, mouseX, mouseY, partialTick);
         int mid = left + half, end = mid + half, start = top + 22;
-        g.fill(left, top, end, bottom, 0xff654b32);
-        g.fill(left + 4, top + 4, mid - 2, bottom - 4, PAPER);
-        g.fill(mid + 2, top + 4, end - 4, bottom - 4, PAPER);
-        g.drawCenteredString(font, Component.translatable("screen.agrigenesis.research.crossing"), mid + half / 2, top + 8, INK);
+        drawBook(g, mid, end);
+        centeredFit(g, Component.translatable("screen.agrigenesis.research.crossing"), mid + half / 2, top + 8, half-24);
         if (!discoveries.isEmpty()) {
             String species = discoveries.get(page);
             var view = ClientPlantConditions.current().orElse(null);
@@ -331,7 +348,9 @@ public final class VanillaResearchBookScreen extends Screen {
             g.disableScissor();
             scrollbar(g, end - 7, start, bottom - 6, rightScroll, rightMax);
         } else {
-            g.drawCenteredString(font, Component.translatable("screen.agrigenesis.research.empty"), left + half / 2, start + 10, INK);
+            var empty = Component.translatable("screen.agrigenesis.research.empty");
+            textLines(g, wrap(List.of(empty), half-28), left+14, start+12);
+            textLines(g, wrap(List.of(Component.translatable("screen.agrigenesis.research.empty_help")), half-28), mid+14, start+12);
         }
         g.drawCenteredString(font, (page + 1) + "/" + pages(), mid, bottom + 9, 0xffffffff);
         super.render(g, mouseX, mouseY, partialTick);

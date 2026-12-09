@@ -18,20 +18,26 @@ public final class PatchouliCrossingComponent implements ICustomComponent {
     private transient String previousSpecies;
     @Override public void onVariablesAvailable(UnaryOperator<IVariable> lookup, HolderLookup.Provider registries) {}
     @Override public void build(int componentX,int componentY,int pageNum) { x=componentX;y=componentY;offset=0;states=new HashMap<>();visible=List.of(); }
+    private void message(GuiGraphics g, String key, int yy) {
+        var font = Minecraft.getInstance().font;
+        var lines=font.split(Component.translatable(key),110);
+        for(int i=0;i<Math.min(3,lines.size());i++)
+            g.drawString(font,lines.get(i),x,yy+i*10,0x403020,false);
+    }
     @Override public void render(GuiGraphics g,IComponentRenderContext context,float pticks,int mouseX,int mouseY) {
         var snapshot=PatchouliResearchBridge.current();
         visible=List.of();
-        if(snapshot.isEmpty()) { states.clear(); g.drawString(Minecraft.getInstance().font,Component.translatable("screen.agrigenesis.patchouli.no_context"),x,y,0x403020,false); return; }
+        if(snapshot.isEmpty()) { states.clear(); message(g,"screen.agrigenesis.patchouli.no_context",y); return; }
         var known=Set.copyOf(snapshot.get().discoveries());
         var selected=PatchouliResearchBridge.selectedSpecies();
-        if(selected.isEmpty()) { g.drawString(Minecraft.getInstance().font,Component.translatable("screen.agrigenesis.patchouli.no_discoveries"),x,y,0x403020,false); return; }
+        if(selected.isEmpty()) { message(g,"screen.agrigenesis.patchouli.no_discoveries",y); return; }
         String id=selected.get();
         if(!Objects.equals(previousSpecies,id)){offset=0;states.clear();previousSpecies=id;}
         var groups=ResearchCrossingGroups.forSpecies(id,snapshot.get().mutations(),known);
         offset=Math.max(0,Math.min(offset,Math.max(0,groups.size()-2)));
         visible=groups.subList(offset,Math.min(offset+2,groups.size()));
         var font=Minecraft.getInstance().font;
-        if(groups.isEmpty()) g.drawString(font,Component.translatable("screen.agrigenesis.patchouli.no_crossings"),x,y,0x403020,false);
+        if(groups.isEmpty()) message(g,"screen.agrigenesis.patchouli.no_crossings",y);
         for(int i=0;i<2 && i+offset<groups.size();i++){
             var group=groups.get(i+offset);int yy=y+i*54;
             var state=states.computeIfAbsent(group.parents(),k->new CardState());
@@ -62,10 +68,10 @@ public final class PatchouliCrossingComponent implements ICustomComponent {
                         context.setHoverTooltipComponents(lines);
                     g.drawString(font,"V "+(Math.floorMod(state.variant,variants.size())+1)+"/"+variants.size(),x,yy+42,0x403020,false);
                 } else {
-                    g.drawString(font,Component.translatable("screen.agrigenesis.patchouli.no_rules"),x,yy+32,0x403020,false);
+                    g.drawString(font,font.plainSubstrByWidth(Component.translatable("screen.agrigenesis.patchouli.no_rules").getString(),110),x,yy+32,0x403020,false);
                 }
             } else {
-                g.drawString(font,Component.translatable("screen.agrigenesis.patchouli.locked_rules"),x,yy+32,0x403020,false);
+                g.drawString(font,font.plainSubstrByWidth(Component.translatable("screen.agrigenesis.patchouli.locked_rules").getString(),110),x,yy+32,0x403020,false);
             }
         }
         g.drawString(font,"- / +",x,y+114,0x403020,false);

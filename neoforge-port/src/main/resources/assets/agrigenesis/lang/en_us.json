@@ -266,5 +266,6 @@
   "message.agrigenesis.experimental_analyzer.creative_required": "The experimental analyzer requires Creative mode.",
   "message.agrigenesis.experimental_analyzer.disabled": "Experimental analyzer disabled: experimental.enableExperimentalAnalyzer",
   "message.agrigenesis.experimental_analyzer.missing_inventory": "The experimental analyzer inventory is missing.",
-  "message.agrigenesis.experimental_analyzer.open_failed": "The experimental analyzer could not open its menu."
+  "message.agrigenesis.experimental_analyzer.open_failed": "The experimental analyzer could not open its menu.",
+  "screen.agrigenesis.research.empty_help": "Place this book and seeds in the analyzer to discover plants."
 }
