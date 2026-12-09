@@ -70,3 +70,5 @@ Client bridge isolates Patchouli API calls; compileOnly API coordinate added (ar
 - Client-only lifecycle subscriber checks the active research book each post tick and clears on logout, guarded by Patchouli presence. Tick polling cannot detect close/reopen within a single tick; exact screen transition handling and native page initialization ordering remain to verify before enabling native opening. No build/test execution.
 
 - Native plant component prototype: discovered-only selection, botanical illustration, server conditions, harvest ID and range, paged text. Not registered in a template yet. Harvest accessor names, stage indexing, component coordinates and compile compatibility require review; icons, localized names, stage gallery and empty state still open. Native opening remains disabled.
+
+- Plant component: corrected HarvestProduct minimum()/maximum() against actual record, localized species/product labels, base chance and paged stage illustrations. Harvest icons and template binding still pending. Native opening disabled; no compile or runtime validation.
