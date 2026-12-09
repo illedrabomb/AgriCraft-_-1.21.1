@@ -254,5 +254,7 @@
   "screen.agrigenesis.research.stage_detail": "Growth stage %s of %s",
   "screen.agrigenesis.research.base_amount": "Base amount: %s–%s",
   "screen.agrigenesis.research.base_chance": "Declared drop chance: %s",
-  "screen.agrigenesis.research.base_note": "Actual harvest may differ."
+  "screen.agrigenesis.research.base_note": "Actual harvest may differ.",
+  "book.agrigenesis.farmers_guide": "AgriGenesis – Farmer's Guide",
+  "book.agrigenesis.farmers_guide.landing": "Learn the basics of AgriGenesis."
 }

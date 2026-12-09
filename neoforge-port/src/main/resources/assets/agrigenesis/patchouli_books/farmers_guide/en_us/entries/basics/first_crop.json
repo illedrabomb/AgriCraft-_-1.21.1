@@ -1,0 +1,16 @@
+{
+  "name": "Your first crop",
+  "category": "agrigenesis:basics",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Place crop sticks on suitable soil and plant a supported seed. Check the plant's requirements for light and soil before breeding."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Task: Plant a seed and observe its growth."
+    }
+  ]
+}

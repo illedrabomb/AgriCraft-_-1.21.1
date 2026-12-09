@@ -1,0 +1,16 @@
+{
+  "name": "Deine erste Pflanze",
+  "category": "agrigenesis:basics",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Platziere Crop Sticks auf geeignetem Boden und pflanze unterstütztes Saatgut. Beachte die Licht- und Bodenbedingungen der Pflanze vor der Züchtung."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aufgabe: Pflanze einen Seed und beobachte sein Wachstum."
+    }
+  ]
+}

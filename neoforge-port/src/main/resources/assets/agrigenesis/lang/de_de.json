@@ -254,5 +254,7 @@
   "screen.agrigenesis.research.stage_detail": "Wachstumsstadium %s von %s",
   "screen.agrigenesis.research.base_amount": "Basismenge: %s–%s",
   "screen.agrigenesis.research.base_chance": "Deklarierte Drop-Chance: %s",
-  "screen.agrigenesis.research.base_note": "Tatsächliche Ernte kann abweichen."
+  "screen.agrigenesis.research.base_note": "Tatsächliche Ernte kann abweichen.",
+  "book.agrigenesis.farmers_guide": "AgriGenesis – Handbuch der Pflanzenzüchtung",
+  "book.agrigenesis.farmers_guide.landing": "Lerne die Grundlagen von AgriGenesis."
 }

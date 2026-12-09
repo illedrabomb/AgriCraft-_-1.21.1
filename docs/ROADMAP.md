@@ -107,3 +107,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Zunächst statischer Leitfaden; optionale automatische Fortschrittserkennung über Advancements separat prüfen. Keine Questbelohnungen oder Pflichtprogression ohne Freigabe.
 - Kein Forschungsdatenträger, kein Analyzer-Buchslot erforderlich; keine unbekannten Mutationsrezepte offenlegen. Patchouli bleibt optional.
 - Status: Konzept; native Patchouli-API und Implementierung offen. Kein Build/Test.
+
+- Farmer's Guide: erste eigenständige Patchouli-Ressourcen DE/EN angelegt, ohne Java-Abhängigkeit oder eigene Itemregistrierung. Bucherzeugung, Übersetzungen und Ressourcenladen mit/ohne Patchouli prüfen; kein Build/Test. Weitere Kapitel offen.
