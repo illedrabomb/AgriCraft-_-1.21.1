@@ -1,0 +1,12 @@
+{
+  "name": "Gain",
+  "category": "agrigenesis:genetics",
+  "icon": "minecraft:wheat",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat",
+      "text": "Gain affects yield. Actual harvest products depend on the species and its harvest conditions."
+    }
+  ]
+}

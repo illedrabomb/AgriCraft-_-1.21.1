@@ -15,6 +15,11 @@
     {
       "type": "patchouli:text",
       "text": "Task: Analyze a seed and compare its display before and after analysis."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Before and after",
+      "text": "$(bold)Unanalyzed:$() Genetic values hidden.$(br2)$(bold)Analyzed:$() Growth, Gain and Strength visible.$(br2)Analysis reveals existing values; it is not breeding."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "name": "Strength – Robustheit",
+  "category": "agrigenesis:genetics",
+  "icon": "minecraft:shield",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:shield",
+      "text": "Strength beschreibt die Robustheit. Beachte weiterhin die Standortbedingungen; hohe Genwerte ersetzen nicht automatisch alle Anforderungen."
+    }
+  ]
+}

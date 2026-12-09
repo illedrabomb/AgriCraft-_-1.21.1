@@ -1,0 +1,12 @@
+{
+  "name": "Strength",
+  "category": "agrigenesis:genetics",
+  "icon": "minecraft:shield",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:shield",
+      "text": "Strength describes robustness. Continue to consider site conditions; high genetic values do not automatically replace every requirement."
+    }
+  ]
+}

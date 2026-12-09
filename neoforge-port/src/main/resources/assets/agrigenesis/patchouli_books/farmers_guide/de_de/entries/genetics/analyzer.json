@@ -15,6 +15,11 @@
     {
       "type": "patchouli:text",
       "text": "Aufgabe: Analysiere einen Seed und vergleiche seine Anzeige vor und nach der Analyse."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Vorher und nachher",
+      "text": "$(bold)Nicht analysiert:$() Genwerte verborgen.$(br2)$(bold)Analysiert:$() Growth, Gain und Strength sichtbar.$(br2)Die Analyse macht vorhandene Werte sichtbar; sie ist keine Züchtung."
     }
   ]
 }

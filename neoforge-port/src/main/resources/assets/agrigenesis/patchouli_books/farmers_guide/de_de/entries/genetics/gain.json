@@ -1,0 +1,12 @@
+{
+  "name": "Gain – Ertrag",
+  "category": "agrigenesis:genetics",
+  "icon": "minecraft:wheat",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat",
+      "text": "Gain beeinflusst den Ertrag. Die tatsächlichen Ernteprodukte hängen von der Pflanzenart und ihren Erntebedingungen ab."
+    }
+  ]
+}

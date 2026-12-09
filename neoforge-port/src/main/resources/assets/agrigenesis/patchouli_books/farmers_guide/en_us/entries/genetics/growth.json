@@ -1,0 +1,12 @@
+{
+  "name": "Growth",
+  "category": "agrigenesis:genetics",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Growth affects plant development. Compare plants of the same species under equal site conditions."
+    }
+  ]
+}

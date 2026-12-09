@@ -121,3 +121,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Farmer's Guide: eigene PNG-Skizze des Kreuzungsbeets und zweisprachige Patchouli-Bildseite hinzugefügt. Darstellung und Bildskalierung im Spiel offen.
 
 - Farmer's Guide: PNG-Skizzen für einfache/doppelte Crop Sticks und exemplarisches Pflanzenwachstum, DE/EN Bildseiten. Keine tatsächlichen Modellrenders; Skalierung im Spiel offen.
+
+- Farmer's Guide: einzelne bebilderte Genwert-Einträge und Analyse-Vorher/Nachher-Seite DE/EN ergänzt. Eigene Analyzer-Grafik weiterhin offen; keine festen Vererbungswahrscheinlichkeiten. Kein Build/Test.

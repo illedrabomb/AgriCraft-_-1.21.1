@@ -1,0 +1,12 @@
+{
+  "name": "Growth – Wachstum",
+  "category": "agrigenesis:genetics",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Growth beeinflusst die Entwicklung der Pflanze. Vergleiche Pflanzen derselben Art unter gleichen Standortbedingungen."
+    }
+  ]
+}
