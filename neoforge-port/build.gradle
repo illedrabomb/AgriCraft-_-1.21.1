@@ -50,6 +50,8 @@ dependencies {
     // Compile against Jade 1.21.1 only. It is NOT bundled or required at runtime.
     compileOnly 'maven.modrinth:jade:15.10.6+neoforge'
     compileOnly 'mcp.mobius.waila:wthit-api:neo-12.5.3'
+    // Optional Patchouli API; never bundled or required at runtime.
+    compileOnly 'vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE:api'
     // All supported local test mods can be loaded with -PloadTestMods.
     if (project.hasProperty('loadTestMods')) runtimeOnly fileTree(dir: 'test-mods', include: '*.jar')
     // Local, opt-in test dependency; never bundled or downloaded by a normal build.

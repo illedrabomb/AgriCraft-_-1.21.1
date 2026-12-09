@@ -61,3 +61,6 @@ Wachstumsbilder zeigen Pflanzenname und Stufennummer/Gesamtzahl; Ernteprodukte N
 - Ohne Patchouli weiterhin bestehendes Vanilla-Buch nutzbar; kein Pflichtdependency.
 - Abnahmetests: zwei unterschiedlich erforschte Bücher, beide Hände, erneutes Öffnen, Logout, dedizierter Server ohne Patchouli, paralleler Analyzer.
 - Status: Integrationsvertrag dokumentiert, native API und dynamische Seitendarstellung noch nicht implementiert. Kein Build/Test.
+
+## Optional native adapter
+Client bridge isolates Patchouli API calls; compileOnly API coordinate added (artifact resolution not verified). Native open method is staged but deliberately not called by item use until dynamic pages and per-opening context lifecycle are implemented. Existing research fallback remains accessible. No builds or tests executed.

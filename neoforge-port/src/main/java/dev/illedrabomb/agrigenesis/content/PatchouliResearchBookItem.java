@@ -22,7 +22,7 @@ public final class PatchouliResearchBookItem extends ResearchBookItem {
         // Interim read-only view of the actual stack until the Patchouli bridge
         // can safely supply per-stack context to custom pages.
         if (level.isClientSide)
-            dev.illedrabomb.agrigenesis.client.VanillaResearchBookScreen.open(book);
+            dev.illedrabomb.agrigenesis.client.PatchouliResearchBridge.open(book);
         return InteractionResultHolder.sidedSuccess(book, level.isClientSide);
     }
 }
