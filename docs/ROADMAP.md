@@ -5,20 +5,22 @@ Stand: 2026-12-09. Ziel: Minecraft 1.21.1 / NeoForge. Nutzer meldet 1.0 veröffe
 - P1 (Pflicht): R02, R03, R09.
 - P2 (soll): R01, R04, R06, R07, R10, R27.
 - P3: keine.
-- Unentschieden: R16.
+- Unentschieden: R16, R28.
 - Raus (nicht für 1.1, im Backlog behalten): R05, R08, R11–R15, R17–R26.
 - R08 ist als separates Arbeitspaket zurückgestellt. Die für R06/R07 erforderliche Mindestvalidierung bleibt eine offene Freigabefrage; keine Tests ohne Nutzerfreigabe und keine ungetestete Funktion als geprüft kennzeichnen.
 - Keine neue Add-on-Entwicklung für 1.1 eingeplant. R16 ist nicht freigegeben, bis entschieden.
+- Bestehendes Journal bleibt unverändert; neues Buch nur parallel. Diese Nutzerpräzisierung hat Vorrang vor älteren Migrationsideen im Buch-TODO.
 - Die folgenden fachlichen Abschnitte bleiben als Quellen- und Aufgabenstruktur erhalten; die expliziten Prioritätsmarkierungen haben Vorrang.
 
 ## Buch, Wasserbeete, Genetik und neue Add-ons
 ### Buch und Tutorials
-- [ ] R01 [P2] Patchouli-Prototyp: Kompatibilität, Gestaltung, Übersetzungen, Abhängigkeit und Paketgröße prüfen.
-- [ ] R02 [P1] Dynamisches Journal erhalten: Entdeckungen, verdeckte Rezepte, Spielstand ohne Informationsleck oder Datenverlust; statisches Handbuch ggf. separat.
-- [ ] R03 [P1] Bedienung/Bilder mit V1 vergleichen; erst dann Migration entscheiden.
+- [ ] R01 [P2] Patchouli als Option für ein zusätzliches Buch (alternativ eigene Implementierung): Kompatibilität, Gestaltung, Übersetzungen, Abhängigkeit und Paketgröße prüfen.
+- [ ] R02 [P1] Bestehendes Journal unverändert parallel erhalten; neues Buch separat entwickeln, Entdeckungen und verdeckte Rezepte ohne Informationsleck oder Datenverlust behandeln.
+- [ ] R03 [P1] Neues Buch parallel entwickeln: Patchouli oder eigenes Buch auf Grundlage des aktuellen Designs. Bedienung/Bilder vergleichen; keine Ablösung oder Migration des bestehenden Journals für 1.1.
 - [ ] R04 [P2] Mehrere mögliche Kinder pro Elternpaar erklären; Chancen nur korrekt unter Bedingungsfiltern und sequentieller Prüfung darstellen.
 - [ ] R05 [RAUS – später] Ponder-Unterstützung prüfen (Nutzer nennt „Pownder“; genaue Bezeichnung und Umfang bestätigen).
-Quelle: [Buch-TODO](TODO_V1_1_BOOK.md), Nutzerauftrag 09.12.
+- [ ] R28 [UNENTSCHIEDEN] Experimenteller Analyzer als per Config freischaltbares Kreativ-Item mit drei oder vier Buch-Slots für parallele Buchtests. Slotzahl, Config-Typ, genaue Analyse-/Synchronisationslogik und Priorität noch festlegen; regulären Analyzer unverändert lassen.
+Quelle: Nutzerpräzisierung 09.12.; [Buch-TODO](TODO_V1_1_BOOK.md), Nutzerauftrag 09.12.
 
 ### Wasserbeete
 - [ ] R06 [P2] Gefüllte Beete bewässern Boden im Radius 1; leere nicht.
