@@ -28,3 +28,5 @@ Wasserbeet in 1.0 bewässert benachbarten Acker nicht automatisch.
 - R06/R07 Teil 2: gefüllte Water Pads setzen benachbarten Vanilla-Acker bei Platzierung und alle 20 Ticks auf MOISTURE=7; RandomTick startet ältere Pads ohne geplanten Tick. Keine Flüssigkeit, keine Erdumwandlung, keine Chunkloads. Nach Entleerung normale Vanilla-Trocknung. Zwischenzeitliche Vanilla-Trocknung, hohe randomTickSpeed, Altwelten und Performance prüfen. Kein Build/Test.
 
 - R10 Vorbereitung: separates Strohfüllungsmodell (8–12/16 Höhe, Vanilla-Heutexturen) hinzugefügt, noch nicht an Blockstate gebunden. Vorschlag: DAMP wie leeres Beet, keine Bewässerung, Pflanzenbasis auf 12/16. Materialverbrauch, Rückgewinnung und Bedienung noch festlegen. Keine Add-on-Änderung, kein Build/Test.
+
+- Nutzerkorrektur: leeres Beet DRY statt DAMP; Strohbeet DAMP, gefülltes Beet WATERY. Leeres Beet in Bodenprofil und Normalisierung korrigiert. Strohbeet weiterhin in Vorbereitung; bestehende Tests und Dokumentation auf alte DAMP-Annahmen prüfen.

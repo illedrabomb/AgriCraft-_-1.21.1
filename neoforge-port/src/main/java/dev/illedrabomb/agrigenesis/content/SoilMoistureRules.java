@@ -13,7 +13,7 @@ public final class SoilMoistureRules {
     public static SoilChemistryAccess.Sample normalize(BlockState soil, boolean cropSticks,
                                                        SoilChemistryAccess.Sample sample) {
         Humidity humidity = sample.humidity();
-        if (WaterPadBlock.isPad(soil)) humidity = WaterPadBlock.isFilled(soil) ? Humidity.WATERY : Humidity.DAMP;
+        if (WaterPadBlock.isPad(soil)) humidity = WaterPadBlock.isFilled(soil) ? Humidity.WATERY : Humidity.DRY;
         else if (cropSticks && (soil.is(Blocks.FARMLAND) || soil.is(Blocks.DIRT) || soil.is(Blocks.GRASS_BLOCK)
                 || soil.is(Blocks.COARSE_DIRT) || soil.is(Blocks.ROOTED_DIRT) || soil.is(Blocks.DIRT_PATH)) && humidity.ordinal() > Humidity.WET.ordinal())
             humidity = Humidity.WET;
