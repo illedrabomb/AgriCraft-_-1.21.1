@@ -44,3 +44,5 @@ Wasserbeet in 1.0 bewässert benachbarten Acker nicht automatisch.
 - Review Materialtransaktion: bestehende Tests auf DRY und vier Bodentypen angepasst, neuer Stroh-Zyklus-Test für unveränderte Säure/Nährstoffe. commitTransfer zahlt erst nach Speicherung; Fehler nach Blockwechsel wirft weiterhin Exception, keine atomare Rollback-Garantie. Creative→Survival und reale Interaktionen offen. Tests nicht ausgeführt.
 
 - Transaktionsreview: Wasser- und Strohwechsel verwenden Rollback bei abgelehnter Bodenpersistenz nach verifiziertem Blockwechsel. Kein Materialtausch bei Fehler. Rollback stellt Block und effektive Chemie wieder her, nicht zwingend ursprüngliche Override-Abwesenheit; keine Garantie gegen Exceptions, Seiteneffekte oder fehlgeschlagenen Rollback. Regressionstest ergänzt, nicht ausgeführt.
+
+- Korrektur des aktuellen Stands: Nur Strohwechsel sind unter bepflanzten Sticks grundsätzlich gesperrt. Wasserwechsel behalten die bisherige Prüfung des deklarierten Bodens. Beide Transferpfade verwenden die 5-Argument-Rollback-Methode. Shift-Leerhand-Interaktion durch Crop Sticks ergänzt; Ingame-Routing noch nicht geprüft.

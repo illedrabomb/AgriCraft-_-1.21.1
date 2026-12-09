@@ -18,7 +18,7 @@ Status: vorbereitet, nicht ausgeführt. Entwicklungsbranch. Testwelt mit Creativ
 | BED-13 | Welt speichern und neu laden | Beettyp und Bodenwerte erhalten |
 | BED-14 | Weizen ohne Shift auf reife Pflanze über Beet anwenden | Normale Ernte, kein Strohwechsel |
 | BED-15 | Shift+Weizen auf leere Crop Sticks über trockenem Beet | Strohfüllung, genau ein Weizen verbraucht |
-| BED-16 | Beetwechsel unter belegten Crop Sticks versuchen | Gesperrt, kein Materialtausch |
+| BED-16 | Stroh einlegen/entfernen unter belegten Crop Sticks versuchen; Wasserwechsel separat mit passendem und unpassendem deklariertem Pflanzboden prüfen | Strohwechsel gesperrt; Wasserwechsel nur bei passendem deklariertem Boden erlaubt. Kein Materialtausch bei Ablehnung |
 | BED-17 | Strohbeet abbauen, Drops zählen | Eine Erde, ein Weizen |
 | BED-18 | Creative befüllen und entfernen | Kein Materialverbrauch oder Rückgabe |
 | BED-19 | Zwei Spieler gleichzeitig dasselbe Beet befüllen/entleeren lassen | Nur ein erfolgreicher Wechsel pro Zustand, keine Duplikation |
@@ -30,3 +30,5 @@ Status: vorbereitet, nicht ausgeführt. Entwicklungsbranch. Testwelt mit Creativ
 | BED-25 | Pam HC2 Erdbeere auf Strohbeet bei erfüllten übrigen Bedingungen testen | Wachstum möglich; ohne Add-on keine Pflichtabhängigkeit |
 
 BED-24 ist explorativ; keine Performancegrenze vereinbart. BED-25 optional mit bestehendem Add-on. Fehlerpfade der Persistenz zusätzlich per Unit-Test prüfen; keine künstliche Beschädigung produktiver Welten. Creative/Survival-Wechsel, Schutzmods und Rückabwicklung bleiben separate Reviewpunkte.
+
+- BED-03/15 zusätzlich über leere einfache und gekreuzte Crop Sticks prüfen: Shift + beide Hände leer entfernt Stroh, ohne obere Stäbe zu entfernen; normaler Klick behält bestehende Stabinteraktion. Tatsächliches Vanilla-Secondary-Use-Routing mit Shift muss im Spiel bestätigt werden.

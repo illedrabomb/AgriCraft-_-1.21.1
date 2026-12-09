@@ -26,3 +26,5 @@ Stand 09.12.2026; Basis 197988bb1fdbe6e41660cbff644e5b89ce228b36. Dokumentations
 6. Erst nach Freigabe Build und Tests, anschließend Release-Check R27.
 
 R08 und alle als RAUS markierten eigenständigen Arbeitspakete bleiben zurückgestellt. Mindestvalidierung neuer Funktionen ist davon getrennt. R16/R28 sowie Questbuch-Priorität bleiben offen. Keine neuen Add-ons, kein Merge nach master. Dieser Abgleich beruht auf vorhandenen Entwicklungsdokumenten und ersetzt keine vollständige Codeprüfung.
+
+- BL: beide tatsächlichen Transferaufrufe und Rollback-Testquelle überprüft; BED-16 korrigiert (Stroh gesperrt unter Pflanzen, Wasserwechsel weiterhin nach deklariertem Boden). Explizites Shift-Leerhand-Routing über Crop Sticks ergänzt. Exakte Override-Rückabwicklung und mögliche Bewässerungsseiteneffekte bleiben offen; keine Builds/Tests.

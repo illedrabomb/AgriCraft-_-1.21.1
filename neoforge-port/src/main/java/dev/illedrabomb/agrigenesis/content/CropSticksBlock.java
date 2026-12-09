@@ -527,6 +527,13 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
         // a mature crop accidentally while the player still holds that item.
         if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty())
             return InteractionResult.PASS;
+        // Explicit substrate care takes precedence over harvesting or removing
+        // the upper stick layer only on a straw basin.
+        if (player.isShiftKeyDown() && WaterPadBlock.isStraw(level.getBlockState(pos.below()))) {
+            var result = WaterPadBlock.useBucket(ItemStack.EMPTY, level.getBlockState(pos.below()),
+                    level, pos.below(), player, InteractionHand.MAIN_HAND);
+            if (result.consumesAction()) return InteractionResult.SUCCESS;
+        }
         // Empty crossed sticks are reserved for breeding: remove the upper
         // layer with an empty-hand right-click before planting a seed.
         if (crop.genome() == null && state.getValue(CROSS)
