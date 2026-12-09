@@ -41,6 +41,8 @@ public final class CropGeneticsJadePlugin implements IWailaPlugin {
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             if (!(accessor.getBlockEntity() instanceof CropSticksBlockEntity crop)) return;
+            var icon = dev.illedrabomb.agrigenesis.client.CropDisplaySeed.icon(crop);
+            if (!icon.isEmpty()) tooltip.add(snownee.jade.api.ui.IElementHelper.get().item(icon, 0.75f));
             for (var line : dev.illedrabomb.agrigenesis.content.CropDisplayLines.lines(crop)) tooltip.add(line);
         }
 
