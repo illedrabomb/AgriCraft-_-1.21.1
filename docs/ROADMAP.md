@@ -169,3 +169,5 @@ Siehe [1.1-Entwicklungsstand und Restarbeiten](V1_1_READINESS.md). Historische E
 
 ## Gießkannen-Kompatibilität (P2, 1.1.x)
 - Nutzerauftrag 09.12.2026: NotTyzo Watering Cans beschleunigt Crop-Stick-Wachstum nicht. Allgemeinen Kompatibilitätspfad untersuchen; Singleplayer und Multiplayer prüfen. [Analyse und Testplan](TODO_V1_1_WATERING_CANS.md). Status: offen, genaue Fremdmod-Version und Aufruf nicht verifiziert; keine Implementierung oder Tests.
+
+- Gießkannen P2: Nutzer-JAR statisch bestätigt; optionales separates Add-on für intern 1.0.6 implementiert. Allgemeine Kompatibilität mit anderen Mods offen. [Details und CAN-Nachtests](TODO_V1_1_WATERING_CANS.md).

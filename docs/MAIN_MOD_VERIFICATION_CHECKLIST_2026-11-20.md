@@ -432,3 +432,6 @@ Auf Dokumentationscommit 4b2e78db, unveränderter JAR-Hash 9e272b6c…: ER-14/ER
 - Minimalfix: Menü- und generischen Screen-Typ für beide Register-Aufrufe explizit angeben. Kein Menü-/NBT-/ItemStack-Verhalten geändert; Compiler ist der direkte Syntax-/Typnachweis. Statischer Diff geprüft; einmaliger freigegebener Folgelauf noch offen.
 
 - Folgelauf 1c1b7cd4: 220 JUnit, 219 pass, 1 failure, 0 skipped; compileJava erfolgreich, :build wegen :test nicht abgeschlossen. Offener P2: SeedChestRestrictedMenu.restrictPlacement liest geerbten Menüindex statt Container-Slotindex (Bytecode bestätigt). Kein P2-Fix, kein Minecraftstart. Neues JAR 403187 Bytes, SHA-256 7408c8226446f85af40299df7161eae96c6c2c11be635f2b3350e42869308a2c, nicht abgenommen. [Vollständiger Bericht/Belege](test-results/core-regression-2026-11-23/README.md).
+
+## Gießkannen P2 (optional, nach Core-Gate)
+- [ ] CAN-01–09: siehe [Gießkannen-Testplan](TODO_V1_1_WATERING_CANS.md). Nur Basisfehler auf 1.0 vom Nutzer reproduziert; neuer Patch NOT RUN.

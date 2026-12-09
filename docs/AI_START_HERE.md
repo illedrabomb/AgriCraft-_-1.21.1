@@ -1,5 +1,7 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Gießkannen P2:** separates `:watering-cans`-Add-on im Quellstand; Nutzer-JAR intern 1.0.6, Basisfehler im Multiplayer 1.0 reproduziert. [Analyse und Nachtests](TODO_V1_1_WATERING_CANS.md). Kein Add-on-Build oder Laufzeittest; Core-Gate zuerst.
+
 **1.1-Spieltestkandidat (09.12.2026):** `1.1.0-beta.1`, gebaut auf Basis
 `1da01c48e` mit angepasstem Feuchtigkeitstest: leeres Beet DRY, Strohbeet DAMP,
 gefülltes Beet WATERY gemäß 1.1-Profil. 307 Hauptmod- und 20 Pam-Tests grün.
