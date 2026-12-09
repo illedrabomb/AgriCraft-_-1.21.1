@@ -230,6 +230,6 @@
   "screen.agrigenesis.journal.chapter.2": "Breeding",
   "screen.agrigenesis.journal.chapter.3": "Display",
   "screen.agrigenesis.journal.chapter.4": "Soil",
-  "item.agrigenesis.experimental_analyzer": "Experimental Analyzer",
+  "block.agrigenesis.experimental_analyzer": "Experimental Analyzer",
   "container.agrigenesis.experimental_analyzer": "Experimental Analyzer"
 }

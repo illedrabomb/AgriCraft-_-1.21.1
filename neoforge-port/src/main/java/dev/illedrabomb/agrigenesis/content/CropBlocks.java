@@ -34,6 +34,16 @@ public final class CropBlocks {
             BLOCKS.registerBlock("seed_analyzer", SeedAnalyzerBlock::new,
                     BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion());
 
+    public static final DeferredBlock<ExperimentalAnalyzerBlock> EXPERIMENTAL_ANALYZER =
+            BLOCKS.registerBlock("experimental_analyzer", ExperimentalAnalyzerBlock::new,
+                    BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD)
+                            .noOcclusion().pushReaction(PushReaction.BLOCK));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExperimentalAnalyzerBlockEntity>>
+            EXPERIMENTAL_ANALYZER_ENTITY = BLOCK_ENTITIES.register("experimental_analyzer",
+                    () -> BlockEntityType.Builder.of(ExperimentalAnalyzerBlockEntity::new,
+                            EXPERIMENTAL_ANALYZER.get()).build(null));
+
     public static final DeferredBlock<SeedChestBlock> SEED_CHEST =
             BLOCKS.registerBlock("seed_chest", SeedChestBlock::new,
                     BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.WOOD));

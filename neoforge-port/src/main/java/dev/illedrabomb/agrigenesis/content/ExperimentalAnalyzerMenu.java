@@ -1,6 +1,5 @@
 package dev.illedrabomb.agrigenesis.content;
 
-import dev.illedrabomb.agrigenesis.CropGeneticsMod;
 import dev.illedrabomb.agrigenesis.config.CropBalanceConfig;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -10,14 +9,19 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/** Session-local inventory, returned on close; never persisted inside the tool. */
+/** Menu backed by persistent server block inventory and client dummy storage. */
 public final class ExperimentalAnalyzerMenu extends AbstractContainerMenu {
     private final Player owner;
-    private final SimpleContainer inputs = new SimpleContainer(ExperimentalBookBatch.SLOT_COUNT);
-    private boolean reconciling;
+    private final Container inputs;
 
     public ExperimentalAnalyzerMenu(int id, Inventory inventory) {
+        this(id, inventory, new SimpleContainer(ExperimentalBookBatch.SLOT_COUNT));
+    }
+
+    ExperimentalAnalyzerMenu(int id, Inventory inventory, Container inputs) {
         super(CropMenus.EXPERIMENTAL_ANALYZER.get(), id);
+        this.inputs = inputs;
+        checkContainerSize(inputs, ExperimentalBookBatch.SLOT_COUNT);
         owner = inventory.player;
         for (int i = 0; i < ExperimentalBookBatch.SLOT_COUNT; i++) {
             final int index = i;
@@ -37,44 +41,14 @@ public final class ExperimentalAnalyzerMenu extends AbstractContainerMenu {
                 addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
         for (int col = 0; col < 9; col++)
             addSlot(new Slot(inventory, col, 8 + col * 18, 142));
-        inputs.addListener(this::slotsChanged);
+
     }
 
     @Override public boolean stillValid(Player player) {
         return player == owner && player.getAbilities().instabuild
-                && (player.level().isClientSide || CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get());
+                && (player.level().isClientSide || (CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()
+                        && inputs.stillValid(player)));
     }
 
-    @Override public void slotsChanged(Container container) {
-        if (container != inputs || owner.level().isClientSide || reconciling || !stillValid(owner)) return;
-        reconciling = true;
-        try {
-            ItemStack seed = inputs.getItem(0);
-            if (!seed.isEmpty() && (CropItems.isGeneticSeedStack(seed)
-                    || CropGeneticsSeedRecognition.isUnmodifiedRegisteredSeed(seed))) {
-                ItemStack analyzed = CropItems.analyzedSeedCopy(seed);
-                if (!ItemStack.matches(seed, analyzed)) inputs.setItem(0, analyzed);
-            }
-            ItemStack analyzed = inputs.getItem(0);
-            ExperimentalBookBatch.reconcile(index -> {
-                ItemStack book = inputs.getItem(index);
-                if (!book.is(CropItems.SEED_JOURNAL.get())) return false;
-                boolean changed = false;
-                if (CropItems.isAnalyzed(analyzed) && CropItems.hasGenome(analyzed))
-                    changed = SeedJournalItem.recordDiscovery(book, analyzed.get(CropComponents.GENOME.get()).plantId());
-                changed |= SeedJournalItem.refreshKnownMutations(book, CropGeneticsMod.plants().snapshot().mutations());
-                return changed;
-            });
-        } finally {
-            reconciling = false;
-        }
-    }
-
-    // Disable shift-click in this first test UI to avoid ambiguous routing.
     @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
-
-    @Override public void removed(Player player) {
-        super.removed(player);
-        if (!player.level().isClientSide) clearContainer(player, inputs);
-    }
 }

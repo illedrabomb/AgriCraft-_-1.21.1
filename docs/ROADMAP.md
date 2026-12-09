@@ -69,3 +69,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R28 begonnen: isolierte Vier-Buch-Slot-Traversierung und drei nicht ausgeführte JUnit-Fälle. Noch keine Spielintegration. [Technischer Plan](EXPERIMENTAL_BOOK_DEVELOPMENT.md).
 
 - R28: portables Kreativ-Item, separates Menü/GUI und Entwicklungsconfig ergänzt; bisher nur bestehende Journale akzeptiert. Build und Spielprüfung offen.
+
+- R28: auf Nutzerwunsch portables Werkzeug durch platzierbaren Block mit persistentem Inventar ersetzt; Build/Spielprüfung offen.

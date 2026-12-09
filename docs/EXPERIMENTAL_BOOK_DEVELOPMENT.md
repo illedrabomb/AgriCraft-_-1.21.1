@@ -15,3 +15,6 @@ Erstes Teilpaket: isolierte Slot-Traversierung ExperimentalBookBatch und drei JU
 
 ## Zweites Teilpaket
 Portables Kreativ-Item, eigenes Menü und einfache GUI, vier Buchslots, serverseitige Config (Entwicklungsdefault true), vorhandene Journal-Stacks als erste Testadapter. Kein Rezept. Inventar nur für Menüsession, Rückgabe beim Schließen; Shift-Klick bewusst deaktiviert. Item bleibt registriert und im Kreativtab sichtbar, auch wenn Config aus; Benutzung serverseitig gesperrt. Neue Buchtypen und Patchouli noch nicht implementiert. Statische Prüfung, kein Build. Prüfen: Slot-Sync bei Normal-/Kreativklick, Rückgabe bei Disconnect/Tod, Config aus während Sitzung, JEI, dedizierter Server, Modell und Übersetzungen.
+
+## Drittes Teilpaket – Korrektur nach Nutzerwunsch
+Portables Item ersetzt durch platzierbaren Block mit eigenem BlockEntity-Typ und persistenter Speicherung über SeedInventoryBlockEntity. Kein Leeren beim Schließen; Drops beim Entfernen auch bei deaktivierter Config. Vorläufig bestehendes Blockmodell, keine eigene Inhaltsanimation, kein Direkt-Einlegen oder Chest-Anschluss. Kreativmodus und Config für GUI erforderlich. Testfälle: Neustart, Chunk-Unload, Abbau, zwei Spieler, Config aus, Distanz. Kein Build ausgeführt.
