@@ -11,14 +11,18 @@ import vazkii.patchouli.api.*;
 /** Discovered outcomes only; unknown parents never receive names or icons. */
 public final class PatchouliCrossingComponent implements ICustomComponent {
     private transient int x,y,offset;
+    private transient String previousSpecies;
     @Override public void onVariablesAvailable(UnaryOperator<IVariable> lookup, HolderLookup.Provider registries) {}
     @Override public void build(int componentX,int componentY,int pageNum) { x=componentX;y=componentY;offset=0; }
     @Override public void render(GuiGraphics g,IComponentRenderContext context,float pticks,int mouseX,int mouseY) {
         var snapshot=PatchouliResearchBridge.current();
         if(snapshot.isEmpty()) return;
         var known=Set.copyOf(snapshot.get().discoveries());
-        var groups=new LinkedHashSet<ResearchCrossingGroups.Group>();
-        for(String id:known) groups.addAll(ResearchCrossingGroups.forSpecies(id,snapshot.get().mutations(),known));
+        var selected=PatchouliResearchBridge.selectedSpecies();
+        if(selected.isEmpty()) return;
+        String id=selected.get();
+        if(!Objects.equals(previousSpecies,id)){offset=0;previousSpecies=id;}
+        var groups=ResearchCrossingGroups.forSpecies(id,snapshot.get().mutations(),known);
         var rows=new ArrayList<Map.Entry<ResearchCrossingGroups.Parents,String>>();
         for(var group:groups) for(String child:group.children()) rows.add(Map.entry(group.parents(),child));
         offset=Math.max(0,Math.min(offset,Math.max(0,rows.size()-3)));

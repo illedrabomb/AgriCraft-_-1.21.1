@@ -74,3 +74,5 @@ Client bridge isolates Patchouli API calls; compileOnly API coordinate added (ar
 - Plant component: corrected HarvestProduct minimum()/maximum() against actual record, localized species/product labels, base chance and paged stage illustrations. Harvest icons and template binding still pending. Native opening disabled; no compile or runtime validation.
 
 - Native prototypes: harvest item icon cycles independently; crossing component reuses canonical parent grouping and shows up to three outcome rows, masks unknown parents. Current crossing view is global rather than linked to selected plant, flattens grouped outcomes, and lacks conditions; shared selection, grouped cards and template binding remain open. No build/test execution.
+
+- Shared per-opening species selection now drives both native components; crossing rows filter by selected parent or child and reset offset when species changes. Selection clears with snapshot. Grouped visual cards and additional conditions remain pending; native template and runtime validation still open.

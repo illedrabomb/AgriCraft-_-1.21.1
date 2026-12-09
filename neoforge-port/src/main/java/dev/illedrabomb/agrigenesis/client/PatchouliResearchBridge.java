@@ -13,10 +13,21 @@ public final class PatchouliResearchBridge {
             ResourceLocation.fromNamespaceAndPath("agrigenesis", "research_journal");
 
     private static ResearchBookSnapshot active;
+    private static int selected;
+
+    static int selection() { return selected; }
+    static void select(int delta) {
+        var ids = current().map(ResearchBookSnapshot::discoveries).orElse(java.util.List.of());
+        selected = ids.isEmpty() ? 0 : Math.floorMod(selected + delta, ids.size());
+    }
+    static Optional<String> selectedSpecies() {
+        return current().filter(s -> !s.discoveries().isEmpty())
+                .map(s -> s.discoveries().get(Math.floorMod(selected,s.discoveries().size())));
+    }
 
     private PatchouliResearchBridge() {}
 
-    public static void clear() { active = null; }
+    public static void clear() { active = null; selected = 0; }
 
     public static Optional<ResearchBookSnapshot> current() {
         if (!ModList.get().isLoaded("patchouli") || !BOOK.equals(PatchouliAPI.get().getOpenBookGui())) {

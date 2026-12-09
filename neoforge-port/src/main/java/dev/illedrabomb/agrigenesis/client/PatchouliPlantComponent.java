@@ -23,7 +23,7 @@ public final class PatchouliPlantComponent implements ICustomComponent {
         var font = Minecraft.getInstance().font;
         var ids = species();
         if (ids.isEmpty()) return;
-        selected = Math.floorMod(selected, ids.size());
+        selected = Math.floorMod(PatchouliResearchBridge.selection(), ids.size());
         String id = ids.get(selected);
         var plant = ClientPlantConditions.current().flatMap(c -> c.plants().stream()
                 .filter(p -> p.plantId().equals(id)).findFirst());
@@ -58,7 +58,8 @@ public final class PatchouliPlantComponent implements ICustomComponent {
     @Override public boolean mouseClicked(IComponentRenderContext context, double mx, double my, int button) {
         if (button != 0 || mx < x || mx >= x+110) return false;
         if (my >= y && my < y+10 && !species().isEmpty()) {
-            selected = Math.floorMod(selected+(mx<x+25?-1:1), species().size());
+            PatchouliResearchBridge.select(mx<x+25?-1:1);
+            selected = PatchouliResearchBridge.selection();
             offset=0; stageOffset=0; harvestOffset=0; return true;
         }
         if (my >= y+24 && my < y+40 && mx >= x+76 && mx < x+90) { harvestOffset++; return true; }
