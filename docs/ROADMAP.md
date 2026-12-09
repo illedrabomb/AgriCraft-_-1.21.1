@@ -166,3 +166,6 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 Siehe [1.1-Entwicklungsstand und Restarbeiten](V1_1_READINESS.md). Historische Einträge oben sind chronologische Nachweise, nicht aktuelle offene Aufgaben. 65 manuelle Testfälle vorbereitet, keine ausgeführt. Nutzerpriorisierung unverändert.
 
 - WTHIT: Saatgut-Icon neben Pflanzenname/Stufe implementiert; gemeinsame Disclosure-Regeln unverändert. [HUD-Testplan](TEST_PLAN_V1_1_HUD.md), keine Laufzeitprüfung. Wiki/CurseForge erst nach Bestätigung aktualisieren.
+
+## Gießkannen-Kompatibilität (P2, 1.1.x)
+- Nutzerauftrag 09.12.2026: NotTyzo Watering Cans beschleunigt Crop-Stick-Wachstum nicht. Allgemeinen Kompatibilitätspfad untersuchen; Singleplayer und Multiplayer prüfen. [Analyse und Testplan](TODO_V1_1_WATERING_CANS.md). Status: offen, genaue Fremdmod-Version und Aufruf nicht verifiziert; keine Implementierung oder Tests.
