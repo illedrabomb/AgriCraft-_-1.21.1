@@ -47,9 +47,11 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
         if (isGourd && crop.getBlockState().getValue(CropSticksBlock.FRUIT)
                 && crop.fruitDirection() == null && crop.fruitToken() == null) {
             poses.pushPose();
-            // 85% of a vanilla block, centered on the crop tile.
-            poses.translate(0.075D, 0.05D, 0.075D);
-            poses.scale(0.85F, 0.85F, 0.85F);
+            // Reduce the previously tested 0.74 scale by another 15%, centered.
+            float fruitScale = 0.74F * 0.85F;
+            double inset = (1.0D - fruitScale) / 2.0D;
+            poses.translate(inset, 0.05D, inset);
+            poses.scale(fruitScale, fruitScale, fruitScale);
             Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
                     genome.plantId().equals("minecraft:melon_plant")
                             ? Blocks.MELON.defaultBlockState()
