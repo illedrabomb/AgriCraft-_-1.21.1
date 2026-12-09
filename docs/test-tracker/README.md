@@ -110,3 +110,5 @@ Für die konkrete Gestaltung der Testflächen zuerst die [F0–F5-Aufbauanleitun
 
 ## Neue AgriGenesis-1.1-Suite (vorbereitet, nicht freigegeben)
 [AgriGenesis-1.1-Validierung-v1.0.json](AgriGenesis-1.1-Validierung-v1.0.json): 85 manuelle Definitionen. Datum im Dateinamen bewusst ausstehend, da kein Testtermin vereinbart; neue datierte Version erst nach Terminentscheidung. BOOK-39 durch HUD-01–03 ersetzt. Vor Import ZIP sichern; Testerfeld mit tatsächlichem Commit/JAR/SHA-256 befüllen. Core zuerst, Mod-Support und Multiplayer separat nach Freigabe. P0-Fehler blockieren abhängige Fälle. Alle Ergebnisse offen; Browserimport nicht durchgeführt.
+
+- F05: [Korrektur-Nachtest v1.1](AgriGenesis-1.1-Nachtest-v1.1.json) with 68 selected cases, retaining IDs but new suiteId. Prior ZIP not reopened in this step; conservative selection based on known issues and changed areas, not exact fail/blocked-only list. HUD-04 removed, NET-04 deferred to technical fixture. JSON validated structurally, browser import/build/runtime not executed. Actual build/date and release config remain open.
