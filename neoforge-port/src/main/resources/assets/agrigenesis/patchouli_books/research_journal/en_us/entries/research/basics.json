@@ -16,6 +16,11 @@
       "type": "patchouli:spotlight",
       "item": "agrigenesis:patchouli_research_book",
       "text": "Each book stores its own discoveries."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Crossing groups",
+      "text": "Known outcomes of a parent pair appear together on the right. Select an offspring and rule variant for further conditions. Question marks represent unknown parents. The list does not show guaranteed success probabilities."
     }
   ]
 }

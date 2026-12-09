@@ -24,6 +24,11 @@
     {
       "type": "patchouli:text",
       "text": "Task: Place two suitable parent plants with a free target space between them. Place double crop sticks there and observe breeding."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Multiple outcomes",
+      "text": "The same parent pair can have several possible offspring. Site and additional breeding conditions affect which recipes qualify. A known recipe does not guarantee a particular offspring."
     }
   ]
 }

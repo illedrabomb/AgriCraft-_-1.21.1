@@ -15,6 +15,11 @@
     {
       "type": "patchouli:text",
       "text": "Aufgabe: Lege ein Forschungsjournal und einen passenden Seed in den Analyzer. Prüfe anschließend die Entdeckungen im Journal."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weitere Bücher",
+      "text": "Das ursprüngliche Journal bleibt erhalten. Die neuen Forschungsbücher und der Vier-Slot-Analyzer sind experimentelle Entwicklungsinhalte. Das Lehrbuch selbst speichert keine Entdeckungen."
     }
   ]
 }

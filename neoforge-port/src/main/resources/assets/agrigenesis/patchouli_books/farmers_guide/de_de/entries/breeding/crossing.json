@@ -24,6 +24,11 @@
     {
       "type": "patchouli:text",
       "text": "Aufgabe: Platziere zwei geeignete Elternpflanzen mit einem freien Zielplatz dazwischen. Setze dort doppelte Crop Sticks und beobachte die Kreuzung."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mehrere Ergebnisse",
+      "text": "Dasselbe Elternpaar kann mehrere mögliche Kinder haben. Standort und weitere Zuchtbedingungen beeinflussen, welche Rezepte infrage kommen. Ein bekanntes Rezept garantiert kein bestimmtes Kind."
     }
   ]
 }

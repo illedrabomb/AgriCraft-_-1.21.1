@@ -15,6 +15,11 @@
     {
       "type": "patchouli:text",
       "text": "Task: Place a research journal and a suitable seed in the analyzer. Check the journal's discoveries afterwards."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Additional books",
+      "text": "The original journal remains available. The new research books and four-slot analyzer are experimental development features. This guide itself does not store discoveries."
     }
   ]
 }

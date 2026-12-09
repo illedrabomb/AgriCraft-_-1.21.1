@@ -16,6 +16,11 @@
       "type": "patchouli:spotlight",
       "item": "agrigenesis:patchouli_research_book",
       "text": "Jedes Buch speichert seine eigenen Entdeckungen."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Kreuzungsgruppen",
+      "text": "Rechts stehen bekannte Ergebnisse eines Elternpaars zusammen. Wähle ein Kind und eine Regelvariante für weitere Bedingungen. Fragezeichen stehen für unbekannte Eltern. Die Liste zeigt keine garantierten Erfolgswahrscheinlichkeiten."
     }
   ]
 }
