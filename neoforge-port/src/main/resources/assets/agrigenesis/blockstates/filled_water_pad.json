@@ -2,7 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "agrigenesis:block/water_pad"
+        "model": "agrigenesis:block/water_pad_moist"
       }
     },
     {
