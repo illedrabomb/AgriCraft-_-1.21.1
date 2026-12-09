@@ -74,9 +74,57 @@ public final class WaterPadBlock extends Block {
         return useBucket(stack,state,level,pos,player,hand);
     }
 
+    @Override protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level,
+            BlockPos pos, Player player, BlockHitResult hit) {
+        if (!isStraw(state) || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty())
+            return net.minecraft.world.InteractionResult.PASS;
+        changeStraw(ItemStack.EMPTY, state, level, pos, player, InteractionHand.MAIN_HAND, false);
+        return net.minecraft.world.InteractionResult.SUCCESS;
+    }
+
+    private static ItemInteractionResult changeStraw(ItemStack stack, BlockState state, Level level,
+            BlockPos pos, Player player, InteractionHand hand, boolean insert) {
+        if (!(level instanceof ServerLevel server)) return ItemInteractionResult.SUCCESS;
+        if (!server.hasChunkAt(pos) || !server.mayInteract(player,pos)
+                || !player.mayUseItemAt(pos,net.minecraft.core.Direction.UP,stack)
+                || (insert && (!stack.is(Items.WHEAT) || !stack.getComponentsPatch().isEmpty())))
+            return ItemInteractionResult.SUCCESS;
+        var target = (insert ? CropBlocks.STRAW_PAD.get() : CropBlocks.WATER_PAD.get()).defaultBlockState();
+        if (server.getBlockEntity(pos.above()) instanceof CropSticksBlockEntity crop && crop.genome() != null) {
+            var plant = CropGeneticsMod.plants().plants().get(crop.genome().plantId());
+            if (plant == null || !CropConditions.matchesDeclaredSoil(target,plant.requirements())) {
+                player.displayClientMessage(Component.translatable("message.agrigenesis.water_pad.occupied"),true);
+                return ItemInteractionResult.SUCCESS;
+            }
+        }
+        var before = SoilChemistryAccess.sample(server,pos);
+        var profile = CropGeneticsMod.soilProfiles().sample(target);
+        var saved = SoilOverrideSavedData.get(server);
+        if (before.isEmpty() || profile.isEmpty() || !saved.canStore(pos)) return ItemInteractionResult.SUCCESS;
+        WaterPadRules.commitTransfer(
+                () -> server.getBlockState(pos).equals(state) && server.setBlock(pos,target,3),
+                () -> server.getBlockState(pos).equals(target),
+                () -> saved.put(pos,target,WaterPadRules.afterTransfer(before.get(),profile.get())),
+                () -> {
+                    if (player.isCreative()) return;
+                    if (insert) stack.shrink(1);
+                    else {
+                        ItemStack wheat = new ItemStack(Items.WHEAT);
+                        if (!player.getInventory().add(wheat)) player.drop(wheat,false);
+                    }
+                });
+        return ItemInteractionResult.SUCCESS;
+    }
+
     /** Also used when the player targets the Crop Sticks above the basin. */
     static ItemInteractionResult useBucket(ItemStack stack, BlockState state, Level level,
                                            BlockPos pos, Player player, InteractionHand hand) {
+        if (isPad(state) && stack.is(Items.WHEAT) && !isFilled(state) && !isStraw(state)) {
+            return changeStraw(stack, state, level, pos, player, hand, true);
+        }
+        if (isStraw(state) && stack.isEmpty() && player.isShiftKeyDown()) {
+            return changeStraw(stack, state, level, pos, player, hand, false);
+        }
         if (!isPad(state) || (!stack.is(Items.WATER_BUCKET) && !stack.is(Items.BUCKET)))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (isStraw(state)) return ItemInteractionResult.SUCCESS;

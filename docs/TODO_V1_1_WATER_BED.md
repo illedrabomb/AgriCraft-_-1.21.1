@@ -34,3 +34,5 @@ Wasserbeet in 1.0 bewässert benachbarten Acker nicht automatisch.
 - Leeres Beet verwendet trockene Vanilla-Ackertextur; gefülltes Beet behält separates feuchtes Basismodell. Strohbeet kann das feuchte Basismodell wiederverwenden. Kein Build/Test.
 
 - R10: Strohbeet als Block straw_pad registriert, Modell, DAMP-Profil, farmland_soils und Pflanzenversatz -0.25 ergänzt; Eimerinteraktion blockiert. Noch keine Survival-Bedienung, Loot, Kollisionsanpassung oder Übersetzung; kein Build/Test.
+
+- R10 Bedienung: 1 Weizen auf leeres Beet, Shift-Rechtsklick mit leerer Hand auf Strohbeet zur Rückgewinnung; Creative ohne Materialtausch. Vorhandene Bodenchemie und deklarierter Pflanzboden geprüft. Keine Prüfung sämtlicher Feuchtigkeitsanforderungen beim Wechsel; Loot, Crop-Stick-Interaktionspriorität, Kollisionsform und Tests offen.
