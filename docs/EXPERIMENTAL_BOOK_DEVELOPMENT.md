@@ -64,3 +64,5 @@ Wachstumsbilder zeigen Pflanzenname und Stufennummer/Gesamtzahl; Ernteprodukte N
 
 ## Optional native adapter
 Client bridge isolates Patchouli API calls; compileOnly API coordinate added (artifact resolution not verified). Native open method is staged but deliberately not called by item use until dynamic pages and per-opening context lifecycle are implemented. Existing research fallback remains accessible. No builds or tests executed.
+
+- Native bridge now captures immutable per-stack snapshot on native opening, clears on new opening and failed API call, and rejects reads outside the research book. Native path remains disabled. Client tick/screen-close/logout hooks still required: current() alone cannot guarantee cleanup when no page reads occur. No builds/tests executed.
