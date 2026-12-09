@@ -262,5 +262,9 @@
   "screen.agrigenesis.patchouli.no_discoveries": "No discoveries",
   "screen.agrigenesis.patchouli.no_crossings": "No known crossings",
   "screen.agrigenesis.patchouli.no_rules": "No recipe data",
-  "screen.agrigenesis.patchouli.locked_rules": "Conditions hidden"
+  "screen.agrigenesis.patchouli.locked_rules": "Conditions hidden",
+  "message.agrigenesis.experimental_analyzer.creative_required": "The experimental analyzer requires Creative mode.",
+  "message.agrigenesis.experimental_analyzer.disabled": "Experimental analyzer disabled: experimental.enableExperimentalAnalyzer",
+  "message.agrigenesis.experimental_analyzer.missing_inventory": "The experimental analyzer inventory is missing.",
+  "message.agrigenesis.experimental_analyzer.open_failed": "The experimental analyzer could not open its menu."
 }

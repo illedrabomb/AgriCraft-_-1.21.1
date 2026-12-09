@@ -262,5 +262,9 @@
   "screen.agrigenesis.patchouli.no_discoveries": "Keine Entdeckungen",
   "screen.agrigenesis.patchouli.no_crossings": "Keine Kreuzungen bekannt",
   "screen.agrigenesis.patchouli.no_rules": "Keine Rezeptdaten",
-  "screen.agrigenesis.patchouli.locked_rules": "Bedingungen verborgen"
+  "screen.agrigenesis.patchouli.locked_rules": "Bedingungen verborgen",
+  "message.agrigenesis.experimental_analyzer.creative_required": "Der experimentelle Analyzer benötigt den Kreativmodus.",
+  "message.agrigenesis.experimental_analyzer.disabled": "Experimenteller Analyzer deaktiviert: experimental.enableExperimentalAnalyzer",
+  "message.agrigenesis.experimental_analyzer.missing_inventory": "Das Inventar des experimentellen Analyzers fehlt.",
+  "message.agrigenesis.experimental_analyzer.open_failed": "Der experimentelle Analyzer konnte sein Menü nicht öffnen."
 }

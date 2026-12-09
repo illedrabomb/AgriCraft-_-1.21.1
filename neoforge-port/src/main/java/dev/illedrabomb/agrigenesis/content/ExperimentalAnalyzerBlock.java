@@ -75,21 +75,27 @@ public final class ExperimentalAnalyzerBlock extends BaseEntityBlock {
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                           Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof ExperimentalAnalyzerBlockEntity analyzer))
-            return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof ExperimentalAnalyzerBlockEntity analyzer)) {
+            if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.agrigenesis.experimental_analyzer.missing_inventory"), true);
+            return InteractionResult.FAIL;
+        }
         if (!player.getAbilities().instabuild) {
-            if (!level.isClientSide) player.displayClientMessage(Component.literal("Experimental analyzer: Creative mode required."), true);
+            if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.agrigenesis.experimental_analyzer.creative_required"), true);
             return InteractionResult.FAIL;
         }
         if (!level.isClientSide) {
             if (!CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()) {
-                player.displayClientMessage(Component.literal("Experimental analyzer disabled: experimental.enableExperimentalAnalyzer"), true);
+                player.displayClientMessage(Component.translatable("message.agrigenesis.experimental_analyzer.disabled"), true);
                 return InteractionResult.FAIL;
             }
             analyzer.reconcileBooks();
-            player.openMenu(new SimpleMenuProvider((id, inventory, viewer) ->
+            var opened = player.openMenu(new SimpleMenuProvider((id, inventory, viewer) ->
                     new ExperimentalAnalyzerMenu(id, inventory, analyzer),
                     Component.translatable("container.agrigenesis.experimental_analyzer")));
+            if (opened.isEmpty()) {
+                player.displayClientMessage(Component.translatable("message.agrigenesis.experimental_analyzer.open_failed"), true);
+                return InteractionResult.FAIL;
+            }
         }
         return InteractionResult.SUCCESS;
     }
