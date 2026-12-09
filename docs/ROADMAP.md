@@ -113,3 +113,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Farmer's Guide: sechs weitere DE/EN-Einträge zu Crop Sticks, Standort, Analyse, Kreuzung, Journal und HUD; drei Rezeptseiten mit im Repository vorhandenen Rezept-IDs. Keine Fortschrittsautomatik. Ressourcenformat, Item-IDs und Inhalte im Spiel prüfen; kein Build/Test.
 
 - Farmer's Guide: DE/EN Kapitel gezielte Züchtung und Fehlerbehebung (Wachstum, Kreuzung, fehlende Genwerte) ergänzt. Praktische Vergleichsaufgabe ohne garantierten Zuchterfolg. Spezielle Beete erst nach Mechanikprüfung dokumentieren. Kein Build/Test.
+
+- Farmer's Guide: sechs zusätzliche praktische Aufgaben DE/EN für die vorhandenen Einführungskapitel; manuelle Selbstkontrolle, keine automatischen Questtrigger. Aufgaben und Ressourcen im Spiel prüfen. Kein Build/Test.

@@ -7,6 +7,10 @@
       "type": "patchouli:spotlight",
       "item": "minecraft:wheat_seeds",
       "text": "Check the species-specific soil, light and environmental requirements. Some plants require special surroundings. Use the plant information in JEI if installed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Task: Compare the site requirements of two plants. Check whether your plot meets both."
     }
   ]
 }

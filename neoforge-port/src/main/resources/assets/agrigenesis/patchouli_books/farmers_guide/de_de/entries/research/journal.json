@@ -11,6 +11,10 @@
     {
       "type": "patchouli:crafting",
       "recipe": "agrigenesis:seed_journal"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aufgabe: Lege ein Forschungsjournal und einen passenden Seed in den Analyzer. Prüfe anschließend die Entdeckungen im Journal."
     }
   ]
 }

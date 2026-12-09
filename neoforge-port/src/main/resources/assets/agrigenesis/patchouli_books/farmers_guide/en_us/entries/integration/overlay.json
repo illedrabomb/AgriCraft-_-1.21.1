@@ -7,6 +7,10 @@
       "type": "patchouli:spotlight",
       "item": "minecraft:wheat_seeds",
       "text": "Look at planted crop sticks to see plant identity and growth. Jade and WTHIT are optional alternatives to the built-in overlay. Genetic values are shown only after analysis."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Task: Compare the display of an analyzed and an unanalyzed plant. Use the native HUD or an installed optional integration."
     }
   ]
 }

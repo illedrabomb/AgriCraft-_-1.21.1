@@ -7,6 +7,10 @@
       "type": "patchouli:spotlight",
       "item": "minecraft:wheat_seeds",
       "text": "Prüfe die artspezifischen Anforderungen an Boden, Licht und Umgebung. Manche Pflanzen benötigen besondere Standorte. Nutze die Pflanzeninformationen in JEI, falls installiert."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aufgabe: Vergleiche die Standortanforderungen zweier Pflanzen. Prüfe, ob dein Beet beide erfüllt."
     }
   ]
 }

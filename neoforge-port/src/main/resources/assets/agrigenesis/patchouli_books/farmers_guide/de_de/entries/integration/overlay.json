@@ -7,6 +7,10 @@
       "type": "patchouli:spotlight",
       "item": "minecraft:wheat_seeds",
       "text": "Schaue auf bepflanzte Crop Sticks, um Pflanzenart und Wachstum zu sehen. Jade und WTHIT sind optionale Ergänzungen zur eingebauten Anzeige. Genwerte werden erst nach der Analyse angezeigt."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aufgabe: Vergleiche die Anzeige einer analysierten und einer nicht analysierten Pflanze. Nutze das native HUD oder eine installierte optionale Integration."
     }
   ]
 }

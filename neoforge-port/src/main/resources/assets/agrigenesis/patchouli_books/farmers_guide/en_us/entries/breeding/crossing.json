@@ -7,6 +7,10 @@
       "type": "patchouli:spotlight",
       "item": "minecraft:wheat_seeds",
       "text": "Prepare empty double crop sticks near suitable parent plants. Check the growing conditions and observe the resulting plant. Analyze newly obtained seeds separately."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Task: Place two suitable parent plants with a free target space between them. Place double crop sticks there and observe breeding."
     }
   ]
 }

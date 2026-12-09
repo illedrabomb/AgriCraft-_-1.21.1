@@ -11,6 +11,10 @@
     {
       "type": "patchouli:crafting",
       "recipe": "agrigenesis:seed_analyzer"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aufgabe: Analysiere einen Seed und vergleiche seine Anzeige vor und nach der Analyse."
     }
   ]
 }

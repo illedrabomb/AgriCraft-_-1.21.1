@@ -7,6 +7,10 @@
       "type": "patchouli:spotlight",
       "item": "minecraft:wheat_seeds",
       "text": "Bereite leere doppelte Crop Sticks in der Nähe geeigneter Elternpflanzen vor. Prüfe die Standortbedingungen und beobachte die entstehende Pflanze. Analysiere neu gewonnenes Saatgut separat."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aufgabe: Platziere zwei geeignete Elternpflanzen mit einem freien Zielplatz dazwischen. Setze dort doppelte Crop Sticks und beobachte die Kreuzung."
     }
   ]
 }

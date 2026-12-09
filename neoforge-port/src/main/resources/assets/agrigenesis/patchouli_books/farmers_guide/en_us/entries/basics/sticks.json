@@ -11,6 +11,10 @@
     {
       "type": "patchouli:crafting",
       "recipe": "agrigenesis:crop_sticks"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Task: Craft crop sticks and plant a seed in one of them."
     }
   ]
 }
