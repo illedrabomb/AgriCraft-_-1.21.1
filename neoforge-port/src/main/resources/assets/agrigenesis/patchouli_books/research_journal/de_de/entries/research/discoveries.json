@@ -1,0 +1,13 @@
+{
+  "name": "Pflanzenforschung",
+  "category": "agrigenesis:research",
+  "icon": "agrigenesis:seed_analyzer",
+  "pages": [
+    {
+      "type": "agrigenesis:plant_view"
+    },
+    {
+      "type": "agrigenesis:crossing_view"
+    }
+  ]
+}

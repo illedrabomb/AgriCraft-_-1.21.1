@@ -82,3 +82,5 @@ Client bridge isolates Patchouli API calls; compileOnly API coordinate added (ar
 - Native crossing cards now keep independent navigation keyed by canonical parents, selectable child icons, selected child name and highlight, bounded visible card hit targets. Full condition detail view and hover tooltips remain pending; native template not bound. No builds/tests.
 
 - Native crossing details: Patchouli IComponentRenderContext tooltip API verified against release-1.21.1-93, localized known species hover labels and full variant conditions tooltip, localized empty/locked/missing states. Long tooltip fit and mouse coordinates need in-game verification. Native template remains unbound; no builds/tests.
+
+- Native resource-pack templates plant_view/crossing_view and research/discoveries entry added for de_de/en_us, following Patchouli release-1.21.1-93 comprehensive_test_book custom component example. Two consecutive pages, x/y=0 provisional. Native bridge still disabled pending API lifecycle and layout review. No build or runtime tests.
