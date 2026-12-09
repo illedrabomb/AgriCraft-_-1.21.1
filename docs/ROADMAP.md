@@ -117,3 +117,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Farmer's Guide: sechs zusätzliche praktische Aufgaben DE/EN für die vorhandenen Einführungskapitel; manuelle Selbstkontrolle, keine automatischen Questtrigger. Aufgaben und Ressourcen im Spiel prüfen. Kein Build/Test.
 
 - Farmer's Guide: DE/EN schematische A–X–B-Anordnung als Textseite ergänzt. Eigene Bilddatei und Prüfung der tatsächlichen Kreuzungsregeln weiterhin offen; kein Build/Test.
+
+- Farmer's Guide: eigene PNG-Skizze des Kreuzungsbeets und zweisprachige Patchouli-Bildseite hinzugefügt. Darstellung und Bildskalierung im Spiel offen.
