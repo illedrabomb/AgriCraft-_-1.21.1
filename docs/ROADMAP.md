@@ -64,3 +64,6 @@ Quellen: TODO.md und README.md auf master, [Schnelleinstieg](AI_START_HERE.md).
 
 ## Pflege
 Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue Nutzerwünsche hier mit ID, Quelle, Zielversion und Status ergänzen; Fachdokumente behalten Details. Erledigt nur mit Nachweis markieren, historische Wünsche nicht ungeprüft als Bugs behandeln. Keine Builds/Tests ohne Freigabe. Unterversionen und Reihenfolge innerhalb 1.1.x noch nicht festgelegt; Prioritäten gemäß Nutzerentscheidung oben. Weitere frühere Chats waren nur als begrenzte Zusammenfassungen verfügbar; Vollständigkeit nicht garantiert. Vorschläge ohne Nutzerfreigabe ausdrücklich kennzeichnen.
+
+## Entwicklungsfortschritt
+- R28 begonnen: isolierte Vier-Buch-Slot-Traversierung und drei nicht ausgeführte JUnit-Fälle. Noch keine Spielintegration. [Technischer Plan](EXPERIMENTAL_BOOK_DEVELOPMENT.md).
