@@ -78,3 +78,5 @@ Client bridge isolates Patchouli API calls; compileOnly API coordinate added (ar
 - Shared per-opening species selection now drives both native components; crossing rows filter by selected parent or child and reset offset when species changes. Selection clears with snapshot. Grouped visual cards and additional conditions remain pending; native template and runtime validation still open.
 
 - Native crossing prototype now displays two parent groups with up to three child icons each, cycles children, recipe variants and wrapped condition lines; conditions only for discovered parents and child. Shared paging counters affect both cards; per-card controls, clear labels and full simultaneous conditions remain open. Template not bound, native opening disabled, no tests/builds.
+
+- Native crossing cards now keep independent navigation keyed by canonical parents, selectable child icons, selected child name and highlight, bounded visible card hit targets. Full condition detail view and hover tooltips remain pending; native template not bound. No builds/tests.
