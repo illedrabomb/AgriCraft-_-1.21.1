@@ -30,6 +30,13 @@ class CropHarvestBoundTest {
     }
 
     @Test
+    void growthGenesMakeAnObservableDifferenceWithoutChangingTheCeiling() {
+        var crop = plant(1, 1, 1);
+        assertEquals(0.496D, CropGrowth.chance(crop, Genome.basic("minecraft:wheat_plant")), 1.0e-9);
+        assertEquals(1.0D, CropGrowth.chance(crop, new Genome("minecraft:wheat_plant", 10, 1, 1)), 1.0e-9);
+    }
+
+    @Test
     void normalHarvestStillUsesExpectedGainRolls() {
         var drops = CropHarvest.products(plant(1, 1, 1),
                 Genome.basic("minecraft:wheat_plant"), RandomSource.create(123L));

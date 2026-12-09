@@ -19,6 +19,7 @@ public final class VanillaResearchBookScreen extends Screen {
     private final List<String> discoveries;
     private final Set<String> unlocked;
     private final List<ResearchBookData.MutationHint> mutations;
+    private Runnable embeddedClose;
     private int page, leftScroll, rightScroll, leftMax, rightMax;
     private int left, top, half, bottom;
     private int draggingBar;
@@ -39,6 +40,12 @@ public final class VanillaResearchBookScreen extends Screen {
     public static void open(ItemStack book) {
         Minecraft.getInstance().setScreen(new VanillaResearchBookScreen(book.copy()));
     }
+    public static VanillaResearchBookScreen embedded(ItemStack book, Runnable close) {
+        var screen = new VanillaResearchBookScreen(book.copy());
+        screen.embeddedClose = java.util.Objects.requireNonNull(close);
+        return screen;
+    }
+    @Override public void onClose() { if (embeddedClose != null) embeddedClose.run(); else super.onClose(); }
     private int pages() { return Math.max(1, discoveries.size()); }
     private void changePage(int delta) {
         page = Math.max(0, Math.min(pages() - 1, page + delta));
@@ -47,6 +54,7 @@ public final class VanillaResearchBookScreen extends Screen {
         detailHits.clear();
     }
     @Override protected void init() {
+        if (embeddedClose != null) addRenderableWidget(Button.builder(Component.translatable("screen.agrigenesis.journal.return_analyzer"), b -> onClose()).bounds(width / 2 - 54, height - 23, 108, 20).build());
         half = Math.min(190, (width - 16) / 2);
         left = width / 2 - half;
         top = Math.max(4, (height - 330) / 2);

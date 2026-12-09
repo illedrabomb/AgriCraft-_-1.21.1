@@ -10,7 +10,9 @@ public final class CropGrowth {
 
     public static double chance(PlantDefinition plant, Genome genome) {
         int growth = genome.growth();
-        return Math.max(0D, Math.min(1D, plant.growthChance() + growth * plant.growthBonus()));
+        double baseChance = Math.max(0D, Math.min(1D, plant.growthChance() + growth * plant.growthBonus()));
+        // Keep the configured Growth 10 ceiling while making lower genes distinguishable.
+        return baseChance * (0.6D + 0.4D * growth / 10D);
     }
 
     /**
