@@ -16,7 +16,7 @@ class PlantConditionsWireTest {
     void emptyCatalogueUsesCompleteVersionedFrame() {
         var empty = new PlantConditionsView(List.of());
         byte[] bytes = PlantConditionsWire.encode(empty);
-        assertArrayEquals(new byte[] {0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0}, bytes);
+        assertArrayEquals(new byte[] {0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0}, bytes);
         assertEquals(empty, PlantConditionsWire.decode(bytes));
     }
 
@@ -45,7 +45,9 @@ class PlantConditionsWireTest {
         assertThrows(IllegalArgumentException.class,
                 () -> PlantConditionsWire.decode(new byte[PlantConditionsWire.MAX_BYTES + 1]));
         assertThrows(IllegalArgumentException.class,
-                () -> PlantConditionsWire.decode(new byte[] {0, 0, 0, 2, 0, 0, 0, 0}));
+                () -> PlantConditionsWire.decode(new byte[] {0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0}));
+        assertThrows(IllegalArgumentException.class,
+                () -> PlantConditionsWire.decode(new byte[] {0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0}));
         assertThrows(IllegalArgumentException.class,
                 () -> PlantConditionsWire.decode(new byte[] {0, 0, 0, 1, 0, 0, 2, 1}));
     }
