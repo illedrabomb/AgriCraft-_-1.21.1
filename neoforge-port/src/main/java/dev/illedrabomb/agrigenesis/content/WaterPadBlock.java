@@ -47,6 +47,7 @@ public final class WaterPadBlock extends Block {
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
         super.onPlace(state, level, pos, oldState, moved);
         if (filled && level instanceof ServerLevel server) {
+            WaterPadWaterTickets.ensure(server, pos);
             WaterPadIrrigation.hydrateFarmland(server, pos);
             server.scheduleTick(pos, this, 20);
         }
@@ -54,6 +55,7 @@ public final class WaterPadBlock extends Block {
 
     @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
         if (!filled) return;
+        WaterPadWaterTickets.ensure(level, pos);
         WaterPadIrrigation.hydrateFarmland(level, pos);
         level.scheduleTick(pos, this, 20);
     }
@@ -64,6 +66,12 @@ public final class WaterPadBlock extends Block {
             WaterPadIrrigation.hydrateFarmland(level, pos);
             level.scheduleTick(pos, this, 20);
         }
+    }
+
+    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        if (filled && !replacement.is(this) && level instanceof ServerLevel server)
+            WaterPadWaterTickets.remove(server, pos);
+        super.onRemove(state, level, pos, replacement, moved);
     }
 
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return OUTLINE; }

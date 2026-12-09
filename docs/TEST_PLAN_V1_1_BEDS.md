@@ -34,3 +34,5 @@ BED-24 ist explorativ; keine Performancegrenze vereinbart. BED-25 optional mit b
 - BED-03/15 zusätzlich über leere einfache und gekreuzte Crop Sticks prüfen: Shift + beide Hände leer entfernt Stroh, ohne obere Stäbe zu entfernen; normaler Klick behält bestehende Stabinteraktion. Tatsächliches Vanilla-Secondary-Use-Routing mit Shift muss im Spiel bestätigt werden.
 
 F03: Normalen Vanilla-Acker mit MOISTURE=0, 1–6 und 7 jeweils mit und ohne Sticks messen; erwartet DRY, DAMP, WET. Neben vollem Pad effektiv WET. Säure/Nährstoffe unverändert. Direkte Eimerbehandlung auf trockenem Acker über Sticks hydratisiert den Block. Noch nicht ausgeführt.
+
+F03 follow-up: BED-07/22/23/24 additionally test diagonals at positive and negative chunk boundaries, two overlapping filled pads (remove one, then both), reload of an existing pad without waiting for random ticks, and sustained MOISTURE=7 with elevated randomTickSpeed. Restore original gamerule afterward. No test execution.
