@@ -164,3 +164,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 
 ## Aktueller konsolidierter Stand
 Siehe [1.1-Entwicklungsstand und Restarbeiten](V1_1_READINESS.md). Historische Einträge oben sind chronologische Nachweise, nicht aktuelle offene Aufgaben. 65 manuelle Testfälle vorbereitet, keine ausgeführt. Nutzerpriorisierung unverändert.
+
+- WTHIT: Saatgut-Icon neben Pflanzenname/Stufe implementiert; gemeinsame Disclosure-Regeln unverändert. [HUD-Testplan](TEST_PLAN_V1_1_HUD.md), keine Laufzeitprüfung. Wiki/CurseForge erst nach Bestätigung aktualisieren.
