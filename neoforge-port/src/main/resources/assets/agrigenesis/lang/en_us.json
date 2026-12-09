@@ -244,5 +244,8 @@
   "screen.agrigenesis.research.conditions_unavailable": "Conditions unavailable",
   "screen.agrigenesis.research.harvest_preview": "Harvest icon (preview)",
   "screen.agrigenesis.research.harvest": "Harvest products (base values)",
-  "screen.agrigenesis.research.stages": "Growth stages: %s"
+  "screen.agrigenesis.research.stages": "Growth stages: %s",
+  "screen.agrigenesis.research.more": "[+] All conditions",
+  "screen.agrigenesis.research.less": "[-] Show less",
+  "screen.agrigenesis.research.humidity_unspecified": "Humidity: unspecified"
 }

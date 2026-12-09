@@ -244,5 +244,8 @@
   "screen.agrigenesis.research.conditions_unavailable": "Bedingungen nicht verfügbar",
   "screen.agrigenesis.research.harvest_preview": "Erntebild (Vorschau)",
   "screen.agrigenesis.research.harvest": "Ernteprodukte (Basiswerte)",
-  "screen.agrigenesis.research.stages": "Wachstumsstadien: %s"
+  "screen.agrigenesis.research.stages": "Wachstumsstadien: %s",
+  "screen.agrigenesis.research.more": "[+] Alle Bedingungen",
+  "screen.agrigenesis.research.less": "[-] Weniger anzeigen",
+  "screen.agrigenesis.research.humidity_unspecified": "Feuchtigkeit: nicht festgelegt"
 }

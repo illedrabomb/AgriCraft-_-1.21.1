@@ -42,3 +42,6 @@ Kanonisches Elternpaar, deduplizierte freigeschaltete Kinder, Auswahl über Elte
 
 ## Elftes Teilpaket – Bedienung
 Beide Scrollleisten per Klick und Ziehen bedienbar, Mausrad bleibt erhalten. Tooltips für Hauptpflanze, Ernteprodukt und Rezeptbeteiligte, unbekannte Eltern nur Fragezeichen. Tooltip erst nach Scissor und Widgets. Offene manuelle Prüfungen: Scrollgrenzen, Drag außerhalb der Seite, Loslassen, Seitenwechsel, GUI-Skalierung, abgeschnittene Karten und unbekannte Arten. Kein Build oder Test. Regelvarianten und Kartenverdichtung bleiben offen.
+
+## Zwölftes Teilpaket – kompakte Karten
+Standardansicht zeigt Boden, Licht und Feuchtigkeit (nicht festgelegt falls keine explizite Regel), Zuckerrohr-Wasserregel zusätzlich. Pro Ergebnis anklickbarer Detailbereich mit vollständigen Pflanzen- und bisher sichtbaren Mutationsbedingungen. Zustand beim Pflanzenwechsel zurückgesetzt. Keine Schriftverkleinerung. Mutationsspezifische Feuchtigkeit/Sonderregeln erst im Detailbereich; getrennte Regelvarianten und klare Kennzeichnung der Herkunft bleiben offen. Ziel 2–3 Karten bei üblicher GUI-Größe nicht visuell bestätigt. Nachtests: Öffnen/Schließen, Scrollgrenzen, lange Übersetzungen, fehlender Snapshot, unbekannte Eltern. Kein Build/Test.

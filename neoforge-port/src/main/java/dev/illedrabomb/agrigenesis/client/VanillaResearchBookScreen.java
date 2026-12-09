@@ -23,6 +23,10 @@ public final class VanillaResearchBookScreen extends Screen {
     private int left, top, half, bottom;
     private int draggingBar;
     private Component hoverText;
+    private List<Component> hoverDetails;
+    private final Set<String> expanded = new java.util.HashSet<>();
+    private final List<DetailHit> detailHits = new ArrayList<>();
+    private record DetailHit(String key, int x, int y, int w, int h) {}
     private static final int PAPER = 0xffead9ad, INK = 0xff403020;
 
     private VanillaResearchBookScreen(ItemStack book) {
@@ -38,6 +42,8 @@ public final class VanillaResearchBookScreen extends Screen {
     private void changePage(int delta) {
         page = Math.max(0, Math.min(pages() - 1, page + delta));
         leftScroll = rightScroll = draggingBar = 0;
+        expanded.clear();
+        detailHits.clear();
     }
     @Override protected void init() {
         half = Math.min(190, (width - 16) / 2);
@@ -106,6 +112,14 @@ public final class VanillaResearchBookScreen extends Screen {
             else if (rightMax > 0 && x >= end - 10 && x < end - 2) draggingBar = 2;
             if (draggingBar != 0) { dragBar(y); return true; }
         }
+        if (button == 0 && y >= top + 22 && y < bottom - 6) {
+            for (var hit : detailHits) {
+                if (x >= hit.x() && x < hit.x() + hit.w() && y >= hit.y() && y < hit.y() + hit.h()) {
+                    if (!expanded.add(hit.key())) expanded.remove(hit.key());
+                    return true;
+                }
+            }
+        }
         return super.mouseClicked(x, y, button);
     }
     @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
@@ -132,8 +146,29 @@ public final class VanillaResearchBookScreen extends Screen {
         }
         return super.mouseScrolled(x, y, dx, dy);
     }
+    private List<Component> compactConditions(PlantConditionsView view, String child) {
+        if (view == null) return conditions(null, child);
+        var entry = view.plants().stream().filter(p -> p.plantId().equals(child)).findFirst().orElse(null);
+        if (entry == null) return conditions(null, child);
+        var rules = entry.requirements();
+        var full = PlantConditionsText.lines(entry);
+        List<Component> lines = new ArrayList<>();
+        lines.add(full.get(1));
+        lines.add(full.get(2));
+        rules.soilChemistry().humidity().ifPresentOrElse(h -> lines.add(Component.translatable(
+                "jei.agrigenesis.conditions.humidity", h.category(), h.comparison().name(), h.toleranceFactor())),
+                () -> lines.add(Component.translatable("screen.agrigenesis.research.humidity_unspecified")));
+        if (entry.siteRule() == PlantConditionsView.SiteRule.SUGAR_CANE_ADJACENT_WATER)
+            lines.add(Component.translatable("jei.agrigenesis.conditions.sugar_cane"));
+        return lines;
+    }
+    private String detailKey(ResearchCrossingGroups.Group group, String child) {
+        return group.parents().a() + "|" + group.parents().b() + "|" + child;
+    }
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         hoverText = null;
+        hoverDetails = null;
+        detailHits.clear();
         renderBackground(g, mouseX, mouseY, partialTick);
         int mid = left + half, end = mid + half, start = top + 22;
         g.fill(left, top, end, bottom, 0xff654b32);
@@ -201,13 +236,20 @@ public final class VanillaResearchBookScreen extends Screen {
                 List<List<FormattedCharSequence>> outcomes = new ArrayList<>();
                 int cardHeight = 28;
                 for (String child : group.children()) {
-                    List<Component> lines = new ArrayList<>(conditions(view, child));
+                    List<Component> lines = new ArrayList<>(compactConditions(view, child));
+                    String key = detailKey(group, child);
+                    if (expanded.contains(key)) {
+                        lines.clear();
+                        lines.addAll(conditions(view, child));
                     if (view != null && unlocked.contains(group.parents().a()) && unlocked.contains(group.parents().b())) {
                         for (var m : view.mutations()) {
                             if (m.childPlantId().equals(child) && ResearchCrossingGroups.Parents.of(m.parentA(), m.parentB()).equals(group.parents()))
                                 lines.addAll(PlantConditionsText.extraLines(m));
                         }
                     }
+                    }
+                    lines.add(Component.translatable(expanded.contains(key)
+                            ? "screen.agrigenesis.research.less" : "screen.agrigenesis.research.more"));
                     var wrapped = wrap(lines, half - 28);
                     outcomes.add(wrapped);
                     cardHeight += 24 + wrapped.size() * 11;
@@ -239,6 +281,8 @@ public final class VanillaResearchBookScreen extends Screen {
                         g.drawString(font, font.plainSubstrByWidth(CropSpeciesNames.label(child).getString(), half - 44), mid + 32, cy + 7, INK, false);
                         hover(mouseX, mouseY, mid + 12, cy + 3, half - 24, 17, speciesTooltip(child));
                         textLines(g, outcomes.get(k), mid + 12, cy + 22);
+                        int toggleY = cy + 22 + (outcomes.get(k).size() - 1) * 11;
+                        detailHits.add(new DetailHit(detailKey(group, child), mid + 12, toggleY, half - 24, 11));
                         cy += 24 + outcomes.get(k).size() * 11;
                     }
                 }

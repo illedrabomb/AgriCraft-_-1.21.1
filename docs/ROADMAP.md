@@ -87,3 +87,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R04: Elternpaar-Gruppierung mit separaten freigeschalteten Ergebnissen und Bedingungen umgesetzt; getrennte Regelvarianten desselben Kindes und Sichttest offen.
 
 - R03/R04: klick-/ziehbare Scrollleisten und Namens-Tooltips im neuen Vanilla-Buch/Fallback implementiert; Sicht- und Eingabetests offen.
+
+- R04: kompakte Ergebnisbedingungen mit anklickbarer Vollansicht; getrennte Mutationsregelvarianten und Sichtprüfung der Kartendichte offen.
