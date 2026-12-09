@@ -199,11 +199,11 @@ public final class VanillaResearchBookScreen extends Screen {
     private String detailKey(ResearchCrossingGroups.Group group, String child) {
         return group.parents().a() + "|" + group.parents().b() + "|" + child;
     }
-    @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+    @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         hoverText = null;
         hoverDetails = null;
         detailHits.clear();
-        renderBackground(g, mouseX, mouseY, partialTick);
+        super.renderBackground(g, mouseX, mouseY, partialTick);
         int mid = left + half, end = mid + half, start = top + 22;
         drawBook(g, mid, end);
         centeredFit(g, Component.translatable("screen.agrigenesis.research.crossing"), mid + half / 2, top + 8, half-24);
@@ -361,6 +361,8 @@ public final class VanillaResearchBookScreen extends Screen {
             textLines(g, wrap(List.of(Component.translatable("screen.agrigenesis.research.empty_help")), half-28), mid+14, start+12);
         }
         g.drawCenteredString(font, (page + 1) + "/" + pages(), mid, bottom + 9, 0xffffffff);
+    }
+    @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
         if (hoverDetails != null) g.renderComponentTooltip(font, hoverDetails, mouseX, mouseY);
         else if (hoverText != null) g.renderTooltip(font, hoverText, mouseX, mouseY);

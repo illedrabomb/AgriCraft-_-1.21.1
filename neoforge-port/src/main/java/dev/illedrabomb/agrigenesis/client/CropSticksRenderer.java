@@ -87,8 +87,10 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
         // fallback tint, rather than leaving gray/white pixels uncolored.
         int tint = vanillaTint(layers.get(0), genome.plantId(), stage,
                 totalStages, crop);
+        // Scale the pumpkin foliage 15% around its center; fruit size is unchanged.
+        float foliageInset = genome.plantId().equals("minecraft:pumpkin_plant") ? 0.143F : 0.08F;
         drawLayer(layers.get(0), visual.geometry(), poses, buffers,
-                0.08F, 0.92F, 0.02F, height, packedLight, packedOverlay, tint);
+                foliageInset, 1.0F - foliageInset, 0.02F, height, packedLight, packedOverlay, tint);
 
         // Physical melon/pumpkin blocks are rendered by Minecraft itself.
         // Do not draw the old virtual fruit overlay on the stem.

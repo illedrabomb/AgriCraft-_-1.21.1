@@ -1,6 +1,7 @@
 {
   "plant": "minecraft:pumpkin_plant",
   "geometry": "gourd",
+  "height_scale": 0.85,
   "stages": [
     "minecraft:block/pumpkin_stem",
     "minecraft:block/pumpkin_stem",
