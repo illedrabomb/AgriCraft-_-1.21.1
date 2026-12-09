@@ -84,7 +84,7 @@ public final class SeedAnalyzerBlock extends BaseEntityBlock {
 
         // Original-style journal insertion. Sneak with the journal in hand,
         // even when the seed slot is occupied; never confuse it for a seed.
-        if (player.isShiftKeyDown() && held.is(CropItems.SEED_JOURNAL.get())
+        if (player.isShiftKeyDown() && ExperimentalBookAccess.accepts(held)
                 && analyzer.displayJournal().isEmpty()) {
             if (!level.isClientSide) {
                 analyzer.setItem(1, held.copyWithCount(1));
@@ -118,7 +118,7 @@ public final class SeedAnalyzerBlock extends BaseEntityBlock {
      * cause a false positive that hides the analyzer's inventory interaction.
      */
     private static boolean canPredictDirectSeed(ItemStack held) {
-        if (held.isEmpty()) return false;
+        if (held.isEmpty() || ExperimentalBookAccess.accepts(held)) return false;
         return SeedAnalyzerInteractionRules.predictsSeed(
                 BuiltInRegistries.ITEM.getKey(held.getItem()).toString(),
                 held.is(CropItems.GENETIC_SEED.get()),

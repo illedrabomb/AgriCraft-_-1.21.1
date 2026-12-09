@@ -77,9 +77,15 @@ public final class ExperimentalAnalyzerBlock extends BaseEntityBlock {
                                                           Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof ExperimentalAnalyzerBlockEntity analyzer))
             return InteractionResult.PASS;
-        if (!player.getAbilities().instabuild) return InteractionResult.FAIL;
+        if (!player.getAbilities().instabuild) {
+            if (!level.isClientSide) player.displayClientMessage(Component.literal("Experimental analyzer: Creative mode required."), true);
+            return InteractionResult.FAIL;
+        }
         if (!level.isClientSide) {
-            if (!CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()) return InteractionResult.FAIL;
+            if (!CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()) {
+                player.displayClientMessage(Component.literal("Experimental analyzer disabled: experimental.enableExperimentalAnalyzer"), true);
+                return InteractionResult.FAIL;
+            }
             analyzer.reconcileBooks();
             player.openMenu(new SimpleMenuProvider((id, inventory, viewer) ->
                     new ExperimentalAnalyzerMenu(id, inventory, analyzer),

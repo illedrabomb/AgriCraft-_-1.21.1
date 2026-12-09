@@ -100,7 +100,7 @@ public final class SeedAnalyzerBlockEntity extends SeedInventoryBlockEntity {
     public void reconcileJournalMutations() {
         if (!(level instanceof ServerLevel)) return;
         ItemStack journal = getItem(1);
-        if (!journal.is(CropItems.SEED_JOURNAL.get())) return;
+        if (!ExperimentalBookAccess.accepts(journal)) return;
         if (updateJournalFromStoredSeed(journal)) setChanged();
     }
 
@@ -118,9 +118,9 @@ public final class SeedAnalyzerBlockEntity extends SeedInventoryBlockEntity {
         // registered unmodified ordinary seeds or valid genetic seeds.
         // A customized ordinary stack would otherwise enter the slot while
         // analyzeSeed() refuses to touch its unknown external components.
-        if (slot == 1) return stack.is(CropItems.SEED_JOURNAL.get());
+        if (slot == 1) return ExperimentalBookAccess.accepts(stack);
         return slot == 0 && !stack.isEmpty()
-                && !stack.is(CropItems.SEED_JOURNAL.get())
+                && !ExperimentalBookAccess.accepts(stack)
                 && (level == null || level.isClientSide
                         || CropItems.isGeneticSeedStack(stack)
                         || CropGeneticsSeedRecognition.isUnmodifiedRegisteredSeed(stack));
@@ -131,21 +131,14 @@ public final class SeedAnalyzerBlockEntity extends SeedInventoryBlockEntity {
         if (level == null || level.isClientSide) return;
         if (slot == 0 && !stack.isEmpty()) CropItems.analyzeSeed(stack);
         ItemStack journal = getItem(1);
-        if (journal.is(CropItems.SEED_JOURNAL.get())) {
+        if (ExperimentalBookAccess.accepts(journal)) {
             if (updateJournalFromStoredSeed(journal)) setChanged();
         }
     }
 
     /** Same idempotent discovery and mutation reconciliation on insert/load. */
     private boolean updateJournalFromStoredSeed(ItemStack journal) {
-        ItemStack seed = getItem(0);
-        boolean changed = false;
-        if (CropItems.isAnalyzed(seed) && CropItems.hasGenome(seed)) {
-            changed = SeedJournalItem.recordDiscovery(journal,
-                    seed.get(CropComponents.GENOME.get()).plantId());
-        }
-        changed |= SeedJournalItem.refreshKnownMutations(
-                journal, CropGeneticsMod.plants().snapshot().mutations());
-        return changed;
+        return ExperimentalBookAccess.reconcile(journal, getItem(0),
+                CropGeneticsMod.plants().snapshot().mutations());
     }
 }
