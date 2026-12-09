@@ -1,7 +1,6 @@
 package dev.illedrabomb.agrigenesis.content;
 
 import com.mojang.serialization.MapCodec;
-import dev.illedrabomb.agrigenesis.config.CropBalanceConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
@@ -79,15 +78,7 @@ public final class ExperimentalAnalyzerBlock extends BaseEntityBlock {
             if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.agrigenesis.experimental_analyzer.missing_inventory"), true);
             return InteractionResult.FAIL;
         }
-        if (!player.getAbilities().instabuild) {
-            if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.agrigenesis.experimental_analyzer.creative_required"), true);
-            return InteractionResult.FAIL;
-        }
         if (!level.isClientSide) {
-            if (!CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()) {
-                player.displayClientMessage(Component.translatable("message.agrigenesis.experimental_analyzer.disabled"), true);
-                return InteractionResult.FAIL;
-            }
             analyzer.reconcileBooks();
             var opened = player.openMenu(new SimpleMenuProvider((id, inventory, viewer) ->
                     new ExperimentalAnalyzerMenu(id, inventory, analyzer),

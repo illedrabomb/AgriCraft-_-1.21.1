@@ -55,8 +55,7 @@ public final class CropBalanceConfig {
         b.pop();
         b.push("experimental");
         ENABLE_EXPERIMENTAL_ANALYZER = b.comment(
-                "Development only: allow creative players to open the experimental analyzer.",
-                "Set default to false before release.")
+                "Legacy setting retained for configuration compatibility; the experimental analyzer is always enabled.")
                 .define("enableExperimentalAnalyzer", true);
         b.pop();
         SPEC = b.build();

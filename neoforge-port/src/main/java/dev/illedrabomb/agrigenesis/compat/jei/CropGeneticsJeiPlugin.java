@@ -51,6 +51,9 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
+        runtime.getIngredientManager().removeIngredientsAtRuntime(
+                mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                List.of(CropItems.EXPERIMENTAL_ANALYZER.get().getDefaultInstance()));
         LiveSeedIngredientsJei.available(runtime);
         LivePlantConditionsJei.available(runtime);
         LiveMutationsJei.available(runtime);

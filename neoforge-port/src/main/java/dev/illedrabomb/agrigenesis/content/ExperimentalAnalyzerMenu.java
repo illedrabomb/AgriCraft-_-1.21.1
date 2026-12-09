@@ -1,6 +1,5 @@
 package dev.illedrabomb.agrigenesis.content;
 
-import dev.illedrabomb.agrigenesis.config.CropBalanceConfig;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -46,9 +45,7 @@ public final class ExperimentalAnalyzerMenu extends AbstractContainerMenu {
     }
 
     @Override public boolean stillValid(Player player) {
-        return player == owner && player.getAbilities().instabuild
-                && (player.level().isClientSide || (CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()
-                        && inputs.stillValid(player)));
+        return player == owner && (player.level().isClientSide || inputs.stillValid(player));
     }
 
     @Override public ItemStack quickMoveStack(Player player, int index) {
