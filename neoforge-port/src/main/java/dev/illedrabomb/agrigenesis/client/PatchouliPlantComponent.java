@@ -11,7 +11,7 @@ import vazkii.patchouli.api.*;
 
 /** Prototype native component: only discovered species are selectable. */
 public final class PatchouliPlantComponent implements ICustomComponent {
-    private transient int x, y, selected, offset, stageOffset;
+    private transient int x, y, selected, offset, stageOffset, harvestOffset;
     @Override public void onVariablesAvailable(UnaryOperator<IVariable> lookup, HolderLookup.Provider registries) {}
     @Override public void build(int componentX, int componentY, int pageNum) {
         x = componentX; y = componentY; selected = 0; offset = 0; stageOffset = 0;
@@ -36,6 +36,13 @@ public final class PatchouliPlantComponent implements ICustomComponent {
             ResearchPlantPictures.draw(g,id,i+stageOffset,stages,x+36+(i%2)*18,y+24+(i/2)*16,14);
         }
         if (stages>4) g.drawString(font, "+", x+94,y+36,0x403020,false);
+        if (plant.isPresent() && !plant.get().harvestProducts().isEmpty()) {
+            var products = plant.get().harvestProducts();
+            harvestOffset = Math.floorMod(harvestOffset, products.size());
+            var product = products.get(harvestOffset);
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(product.itemId()))
+                    .ifPresent(item -> g.renderItem(new net.minecraft.world.item.ItemStack(item), x+76,y+24));
+        }
         var lines = new java.util.ArrayList<Component>();
         plant.ifPresent(p -> {
             lines.addAll(PlantConditionsText.lines(p));
@@ -52,8 +59,9 @@ public final class PatchouliPlantComponent implements ICustomComponent {
         if (button != 0 || mx < x || mx >= x+110) return false;
         if (my >= y && my < y+10 && !species().isEmpty()) {
             selected = Math.floorMod(selected+(mx<x+25?-1:1), species().size());
-            offset=0; stageOffset=0; return true;
+            offset=0; stageOffset=0; harvestOffset=0; return true;
         }
+        if (my >= y+24 && my < y+40 && mx >= x+76 && mx < x+90) { harvestOffset++; return true; }
         if (my >= y+24 && my < y+56 && mx >= x+90) {
             stageOffset += 4;
             int count = ClientPlantConditions.current().flatMap(c -> c.plants().stream()
