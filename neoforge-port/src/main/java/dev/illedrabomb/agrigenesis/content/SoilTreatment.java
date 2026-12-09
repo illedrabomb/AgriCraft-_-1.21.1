@@ -33,6 +33,13 @@ public final class SoilTreatment {
         if (effective.isEmpty()) return false;
         SoilChemistryAccess.Sample current = SoilMoistureRules.normalize(soil,
                 level.getBlockState(soilPos.above()).is(CropBlocks.CROP_STICKS.get()), effective.get());
+        // Vanilla farmland humidity follows its actual block state, not an override.
+        if (treatment == Treatment.WATER && soil.is(net.minecraft.world.level.block.Blocks.FARMLAND)) {
+            var moisture = net.minecraft.world.level.block.FarmBlock.MOISTURE;
+            if (soil.getValue(moisture) == 7) return false;
+            return level.setBlock(soilPos, soil.setValue(moisture, 7), 2)
+                    && level.getBlockState(soilPos).equals(soil.setValue(moisture, 7));
+        }
         SoilChemistryAccess.Sample updated;
         if (treatment == Treatment.WATER) {
             SoilChemistryRule.Humidity[] levels = SoilChemistryRule.Humidity.values();

@@ -5,13 +5,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 class SoilMoistureRulesTest {
     private SoilChemistryAccess.Sample sample(Humidity h){return new SoilChemistryAccess.Sample(h,Acidity.NEUTRAL,Nutrients.LOW);}
-    @Test void placingSticksOnOldWateryOrFloodedFarmlandResetsOnlyHumidity(){
-        for(var h:new Humidity[]{Humidity.WATERY,Humidity.FLOODED}){
-            var old=sample(h);var next=SoilMoistureRules.normalize(Blocks.FARMLAND.defaultBlockState(),true,old);
-            assertEquals(sample(Humidity.WET),next);
-            assertEquals(old,SoilMoistureRules.normalize(Blocks.FARMLAND.defaultBlockState(),false,old));
+    @Test void farmlandTracksVanillaMoistureWithOrWithoutSticks(){
+        var property=net.minecraft.world.level.block.FarmBlock.MOISTURE;
+        for(int moisture=0;moisture<=7;moisture++){
+            var expected=moisture==0?Humidity.DRY:moisture==7?Humidity.WET:Humidity.DAMP;
+            var soil=Blocks.FARMLAND.defaultBlockState().setValue(property,moisture);
+            for(var h:Humidity.values())
+                for(boolean sticks:new boolean[]{false,true})
+                    assertEquals(sample(expected),SoilMoistureRules.normalize(soil,sticks,sample(h)));
         }
-        assertEquals(sample(Humidity.DRY),SoilMoistureRules.normalize(Blocks.FARMLAND.defaultBlockState(),true,sample(Humidity.DRY)));
     }
     @Test void waterAndRainCannotMakeAnEmptyBasinWateryOrAFullBasinDry(){
         for(var h:Humidity.values()){

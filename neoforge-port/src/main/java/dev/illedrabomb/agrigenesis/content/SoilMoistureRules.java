@@ -14,7 +14,10 @@ public final class SoilMoistureRules {
                                                        SoilChemistryAccess.Sample sample) {
         Humidity humidity = sample.humidity();
         if (WaterPadBlock.isPad(soil)) humidity = WaterPadBlock.isFilled(soil) ? Humidity.WATERY : WaterPadBlock.isStraw(soil) ? Humidity.DAMP : Humidity.DRY;
-        else if (cropSticks && (soil.is(Blocks.FARMLAND) || soil.is(Blocks.DIRT) || soil.is(Blocks.GRASS_BLOCK)
+        else if (soil.is(Blocks.FARMLAND)) {
+            int moisture = soil.getValue(net.minecraft.world.level.block.FarmBlock.MOISTURE);
+            humidity = moisture == 0 ? Humidity.DRY : moisture == 7 ? Humidity.WET : Humidity.DAMP;
+        } else if (cropSticks && (soil.is(Blocks.DIRT) || soil.is(Blocks.GRASS_BLOCK)
                 || soil.is(Blocks.COARSE_DIRT) || soil.is(Blocks.ROOTED_DIRT) || soil.is(Blocks.DIRT_PATH)) && humidity.ordinal() > Humidity.WET.ordinal())
             humidity = Humidity.WET;
         return humidity == sample.humidity() ? sample

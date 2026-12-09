@@ -17,7 +17,7 @@ Status: vorbereitet, nicht ausgeführt. Entwicklungsbranch. Testwelt mit Creativ
 | BED-12 | Säure und Nährstoffe vor/nach Stroh- und Wasserwechsel vergleichen | Unverändert |
 | BED-13 | Welt speichern und neu laden | Beettyp und Bodenwerte erhalten |
 | BED-14 | Weizen ohne Shift auf reife Pflanze über Beet anwenden | Normale Ernte, kein Strohwechsel |
-| BED-15 | Shift+Weizen auf leere Crop Sticks über trockenem Beet | Strohfüllung, genau ein Weizen verbraucht |
+| BED-15 | Normaler Rechtsklick mit Weizen auf leere Crop Sticks über trockenem Beet | Strohfüllung, genau ein Weizen verbraucht |
 | BED-16 | Stroh einlegen/entfernen unter belegten Crop Sticks versuchen; Wasserwechsel separat mit passendem und unpassendem deklariertem Pflanzboden prüfen | Strohwechsel gesperrt; Wasserwechsel nur bei passendem deklariertem Boden erlaubt. Kein Materialtausch bei Ablehnung |
 | BED-17 | Strohbeet abbauen, Drops zählen | Eine Erde, ein Weizen |
 | BED-18 | Creative befüllen und entfernen | Kein Materialverbrauch oder Rückgabe |
@@ -32,3 +32,5 @@ Status: vorbereitet, nicht ausgeführt. Entwicklungsbranch. Testwelt mit Creativ
 BED-24 ist explorativ; keine Performancegrenze vereinbart. BED-25 optional mit bestehendem Add-on. Fehlerpfade der Persistenz zusätzlich per Unit-Test prüfen; keine künstliche Beschädigung produktiver Welten. Creative/Survival-Wechsel, Schutzmods und Rückabwicklung bleiben separate Reviewpunkte.
 
 - BED-03/15 zusätzlich über leere einfache und gekreuzte Crop Sticks prüfen: Shift + beide Hände leer entfernt Stroh, ohne obere Stäbe zu entfernen; normaler Klick behält bestehende Stabinteraktion. Tatsächliches Vanilla-Secondary-Use-Routing mit Shift muss im Spiel bestätigt werden.
+
+F03: Normalen Vanilla-Acker mit MOISTURE=0, 1–6 und 7 jeweils mit und ohne Sticks messen; erwartet DRY, DAMP, WET. Neben vollem Pad effektiv WET. Säure/Nährstoffe unverändert. Direkte Eimerbehandlung auf trockenem Acker über Sticks hydratisiert den Block. Noch nicht ausgeführt.
