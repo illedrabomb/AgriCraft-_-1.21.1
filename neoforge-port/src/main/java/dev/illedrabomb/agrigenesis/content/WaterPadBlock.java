@@ -111,8 +111,17 @@ public final class WaterPadBlock extends Block {
                         ItemStack wheat = new ItemStack(Items.WHEAT);
                         if (!player.getInventory().add(wheat)) player.drop(wheat,false);
                     }
-                });
+                }, () -> restorePad(server,pos,state,target,before.get(),saved));
         return ItemInteractionResult.SUCCESS;
+    }
+
+    private static boolean restorePad(ServerLevel server, BlockPos pos, BlockState original,
+                                      BlockState target, SoilChemistryAccess.Sample before,
+                                      SoilOverrideSavedData saved) {
+        if (!server.getBlockState(pos).equals(target)) return false;
+        return server.setBlock(pos,original,3)
+                && server.getBlockState(pos).equals(original)
+                && saved.put(pos,original,before);
     }
 
     /** Also used when the player targets the Crop Sticks above the basin. */
@@ -156,7 +165,8 @@ public final class WaterPadBlock extends Block {
                 () -> server.getBlockState(pos).equals(state) && server.setBlock(pos,target,3),
                 () -> server.getBlockState(pos).equals(target),
                 () -> saved.put(pos,target,WaterPadRules.afterTransfer(before.get(),targetProfile.get())),
-                () -> player.setItemInHand(hand,ItemUtils.createFilledResult(stack,player,result)));
+                () -> player.setItemInHand(hand,ItemUtils.createFilledResult(stack,player,result)),
+                () -> restorePad(server,pos,state,target,before.get(),saved));
         if (!transferred) return ItemInteractionResult.SUCCESS;
         server.playSound(null,pos,action == WaterPadRules.Action.FILL ? SoundEvents.BUCKET_EMPTY : SoundEvents.BUCKET_FILL,
                 SoundSource.BLOCKS,1.0F,1.0F);

@@ -60,6 +60,14 @@ class WaterPadRulesTest {
         assertEquals(List.of("replace","verify","persist","pay"),calls);
         assertThrows(IllegalStateException.class,()->WaterPadRules.commitTransfer(()->true,()->true,()->false,()->fail("No payment on persistence failure")));
     }
+    @Test void rejectedPersistenceRollsBackWithoutPayment() {
+        var calls = new ArrayList<String>();
+        assertFalse(WaterPadRules.commitTransfer(()->true,()->true,()->false,
+                ()->fail("No material exchange"),()->{calls.add("rollback");return true;}));
+        assertEquals(List.of("rollback"),calls);
+        assertThrows(IllegalStateException.class,()->WaterPadRules.commitTransfer(
+                ()->true,()->true,()->false,()->fail("No material exchange"),()->false));
+    }
     @Test void alreadyFullOrEmptyClickCannotChangeAnyHeldStack() {
         var stack=new ItemStack(Items.WATER_BUCKET);
         assertTrue(WaterPadBlock.useBucket(stack,CropBlocks.FILLED_WATER_PAD.get().defaultBlockState(),null,

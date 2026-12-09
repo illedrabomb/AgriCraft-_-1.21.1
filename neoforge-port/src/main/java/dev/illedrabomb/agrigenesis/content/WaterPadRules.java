@@ -12,6 +12,22 @@ public final class WaterPadRules {
         return new SoilChemistryAccess.Sample(targetProfile.humidity(), before.acidity(), before.nutrients());
     }
 
+    /** Roll back a verified replacement if persistence rejects it. Never pay on failure. */
+    public static boolean commitTransfer(java.util.function.BooleanSupplier replace,
+                                         java.util.function.BooleanSupplier verify,
+                                         java.util.function.BooleanSupplier persist,
+                                         Runnable exchange,
+                                         java.util.function.BooleanSupplier rollback) {
+        if (!replace.getAsBoolean() || !verify.getAsBoolean()) return false;
+        if (!persist.getAsBoolean()) {
+            if (!rollback.getAsBoolean())
+                throw new IllegalStateException("Water pad rollback failed; manual review required");
+            return false;
+        }
+        exchange.run();
+        return true;
+    }
+
     public static boolean commitTransfer(java.util.function.BooleanSupplier replace,
                                          java.util.function.BooleanSupplier verify,
                                          java.util.function.BooleanSupplier persist,
