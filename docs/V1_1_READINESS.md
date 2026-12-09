@@ -1,0 +1,28 @@
+# 1.1 – Konsolidierter Entwicklungsstand
+Stand 09.12.2026; Basis 197988bb1fdbe6e41660cbff644e5b89ce228b36. Dokumentationsabgleich, kein neuer Build und kein Testlauf. Historische Fortschrittsnotizen sind keine aktuelle Statusliste.
+
+| Roadmap | Stand | Vor gemeinsamer Validierung |
+|---|---|---|
+| R01 P2 | Native Patchouli-Ansicht und Fallback implementiert | Optionale Integration und Ressourcen prüfen, spätere Renderfehler isolieren |
+| R02 P1 | Original bleibt parallel; neue Stack-Daten und Snapshots implementiert | Datenisolierung, Persistenz, Originalregression |
+| R03 P1 | Beide neuen Buchansichten implementiert | Patchouli-Layout, vollständige Ernte-/Stufeninformation, Eingabeprüfung |
+| R04 P2 | Gruppierte bekannte Kinder und Regelvarianten implementiert | Erklärung mehrerer Ergebnisse ergänzen; keine effektiven Chancen ohne Engine-Nachweis |
+| R06 P2 | Bewässerung durch volle Pads implementiert | Randbedingungen, Altwelten und Vanilla-Acker prüfen |
+| R07 P2 | Acht Nachbarn gleiche Höhe, sechs Vanilla-Böden, reversible Feuchte | Auswahl und Tickverhalten bestätigen; Wasser-/Strohtransaktionen statisch prüfen |
+| R09 P1 | Renderer-Versatz für drei Beettypen implementiert | Fruchtmodelle, Licht, Kollision und Sichtprüfung |
+| R10 P2 | Strohblock, Modell, Materialtausch und Loot implementiert | Interaktion durch Crop Sticks, Bodenwechsel und Rückabwicklung prüfen |
+| R27 P2 | Release-Aufgaben dokumentiert | Standardconfig false erst zur Freigabe, Version/Artefakte und öffentliche Dokumentation |
+| R28 unentschieden | Experimenteller Vier-Slot-Analyzer implementiert | Schnelltransfer, Persistenz, Config und parallele Nutzung prüfen |
+| Neuer HUD-Auftrag | Native Anzeige, Jade-Text/Icon und WTHIT-Text implementiert laut Fortschrittsnotizen | WTHIT-Icon/API prüfen; Disclosure-Regression, Wiki und CurseForge zur Veröffentlichung |
+| Questbuch unpriorisiert | Statisches zweisprachiges Lehrbuch mit Aufgaben und Bildern | Inhalt/Ressourcen prüfen; keine automatische Questprogression vereinbart |
+| R16 unentschieden | Keine neue Migration freigegeben | Nutzerentscheidung erforderlich |
+
+## Empfohlene Restreihenfolge (keine Änderung der Nutzerprioritäten)
+1. Beet-Transaktionspfade und Testplan BED-16 gegen tatsächlichen Code abgleichen; keine stillschweigende Änderung der Wassermechanik.
+2. WTHIT-Seed-Icon und optionalen API-Vertrag prüfen, HUD-Testfälle vervollständigen.
+3. Netzwerk-Wire-v3 und Analyzer-Schnelltransfer statisch prüfen, gezielte fehlende Unit-Testquellen ergänzen.
+4. Buch-Erklärungen, offene Darstellungsdetails und Ressourcen prüfen.
+5. Zusammengeführten Testtracker erstellen (65 bereits dokumentierte manuelle Fälle, zusätzliche gezielte Fälle nach Review; keine PASS-Behauptung).
+6. Erst nach Freigabe Build und Tests, anschließend Release-Check R27.
+
+R08 und alle als RAUS markierten eigenständigen Arbeitspakete bleiben zurückgestellt. Mindestvalidierung neuer Funktionen ist davon getrennt. R16/R28 sowie Questbuch-Priorität bleiben offen. Keine neuen Add-ons, kein Merge nach master. Dieser Abgleich beruht auf vorhandenen Entwicklungsdokumenten und ersetzt keine vollständige Codeprüfung.

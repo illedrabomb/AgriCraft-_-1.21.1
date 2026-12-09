@@ -161,3 +161,6 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Farmer's Guide: zwei eigene schematische PNG-Grafiken für Beetvarianten und Bewässerungsradius in DE/EN eingebunden. Darstellung im Spiel offen.
 
 - R01–R04/R28: gemeinsamer [Buch-Testkatalog](TEST_PLAN_V1_1_BOOKS.md) mit 40 Fällen vorbereitet; alle NOT RUN, keine Freigabe. Native Integration implementiert, Laufzeitvalidierung offen.
+
+## Aktueller konsolidierter Stand
+Siehe [1.1-Entwicklungsstand und Restarbeiten](V1_1_READINESS.md). Historische Einträge oben sind chronologische Nachweise, nicht aktuelle offene Aufgaben. 65 manuelle Testfälle vorbereitet, keine ausgeführt. Nutzerpriorisierung unverändert.
