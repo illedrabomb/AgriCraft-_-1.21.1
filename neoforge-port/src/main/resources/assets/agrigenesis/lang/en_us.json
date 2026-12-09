@@ -235,5 +235,10 @@
   "item.agrigenesis.vanilla_research_book": "Research Journal (Experimental)",
   "item.agrigenesis.patchouli_research_book": "Research Journal (Patchouli)",
   "message.agrigenesis.patchouli_missing": "Patchouli is not installed.",
-  "book.agrigenesis.patchouli_landing": "Experimental research journal. Discover plants with the analyzer."
+  "book.agrigenesis.patchouli_landing": "Experimental research journal. Discover plants with the analyzer.",
+  "screen.agrigenesis.research.plant": "Plant",
+  "screen.agrigenesis.research.crossing": "Crossings",
+  "screen.agrigenesis.research.empty": "No discoveries",
+  "screen.agrigenesis.research.discovered": "Discovered",
+  "screen.agrigenesis.research.no_crossing": "No recipes"
 }

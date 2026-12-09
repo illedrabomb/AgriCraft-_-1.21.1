@@ -75,3 +75,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R02/R03/R28: gemeinsame Forschungsdaten und Adapter sowie erstes neues Vanilla-Forschungsjournal implementiert; provisorische Artenliste, Patchouli und finales Layout offen.
 
 - R01: Patchouli-Item und zweisprachige Buchressourcen angelegt; native GUI und dynamischer Stack-Kontext noch offen. Keine Pflichtabhängigkeit.
+
+- R03/R04: Nutzerwunsch bildlastige Bücher; Vanilla-Prototyp als Doppelseite mit großen Item-Illustrationen und grafischen Kreuzungen, Patchouli-Grundlagen mit Spotlight-Seiten. Weitere Pflanzenbilder, Wachstumsstadien, Anbausymbole und Multi-Outcome-Grafik offen.

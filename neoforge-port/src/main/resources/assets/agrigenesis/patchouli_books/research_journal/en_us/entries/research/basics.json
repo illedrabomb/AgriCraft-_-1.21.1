@@ -6,6 +6,16 @@
     {
       "type": "patchouli:text",
       "text": "Insert this journal and a seed into the experimental analyzer. Discoveries belong to the individual journal."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:experimental_analyzer",
+      "text": "Four book slots for parallel research."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:patchouli_research_book",
+      "text": "Each book stores its own discoveries."
     }
   ]
 }

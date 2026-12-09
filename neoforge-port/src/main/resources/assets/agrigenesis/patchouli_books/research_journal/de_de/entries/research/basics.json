@@ -6,6 +6,16 @@
     {
       "type": "patchouli:text",
       "text": "Lege dieses Journal und Saatgut in den experimentellen Analyzer. Entdeckungen gehören zum jeweiligen Buch."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:experimental_analyzer",
+      "text": "Vier Buchplätze für parallele Forschung."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:patchouli_research_book",
+      "text": "Jedes Buch speichert seine eigenen Entdeckungen."
     }
   ]
 }
