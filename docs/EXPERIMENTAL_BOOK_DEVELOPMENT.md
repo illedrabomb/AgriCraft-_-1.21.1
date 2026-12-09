@@ -51,3 +51,13 @@ Pro freigeschaltetem Ergebnis werden passende öffentliche Mutationsdefinitionen
 
 ## Vierzehntes Teilpaket – Detailtooltips
 Wachstumsbilder zeigen Pflanzenname und Stufennummer/Gesamtzahl; Ernteprodukte Name, deklarierte Basismenge, Chance und Hinweis auf abweichende tatsächliche Ernte. Mehrzeilige Tooltips nach Scissor, pro Frame zurückgesetzt. Keine Genetikberechnung oder zusätzliche Drops behauptet. GUI-API, lange Übersetzungen und Hover-Grenzen noch zu testen. Kein Build/Test.
+
+## Native Patchouli-Anbindung – Integrationsvertrag
+- Optionaler Client-Adapter, keine Patchouli-Klassen in gemeinsam geladenen Item-/Registry-Klassen.
+- Native Buch-ID agrigenesis:research_journal; API-Version für NeoForge 1.21.1 vor Dependency-Änderung verifizieren.
+- Öffnung aus konkretem ItemStack; Forschungssnapshot ausschließlich aus diesem Stack, keine globalen Advancements als Ersatz.
+- Kontext beim Schließen, Weltwechsel und Öffnen eines anderen Buchs verwerfen; kein Übertrag zwischen zwei Büchern.
+- Statische Patchouli-Einträge dürfen keine unbekannten Mutationen verraten. Dynamische Seiten müssen dieselbe Disclosure-Logik wie das Vanilla-Buch nutzen.
+- Ohne Patchouli weiterhin bestehendes Vanilla-Buch nutzbar; kein Pflichtdependency.
+- Abnahmetests: zwei unterschiedlich erforschte Bücher, beide Hände, erneutes Öffnen, Logout, dedizierter Server ohne Patchouli, paralleler Analyzer.
+- Status: Integrationsvertrag dokumentiert, native API und dynamische Seitendarstellung noch nicht implementiert. Kein Build/Test.
