@@ -36,3 +36,5 @@ BED-24 ist explorativ; keine Performancegrenze vereinbart. BED-25 optional mit b
 F03: Normalen Vanilla-Acker mit MOISTURE=0, 1–6 und 7 jeweils mit und ohne Sticks messen; erwartet DRY, DAMP, WET. Neben vollem Pad effektiv WET. Säure/Nährstoffe unverändert. Direkte Eimerbehandlung auf trockenem Acker über Sticks hydratisiert den Block. Noch nicht ausgeführt.
 
 F03 follow-up: BED-07/22/23/24 additionally test diagonals at positive and negative chunk boundaries, two overlapping filled pads (remove one, then both), reload of an existing pad without waiting for random ticks, and sustained MOISTURE=7 with elevated randomTickSpeed. Restore original gamerule afterward. No test execution.
+
+F04: BED-25 optional Pam HC2: compare mature strawberry on straw bed and ordinary mature field crops from the same camera height; check early stages and texture/mesh clipping. Record screenshot and installed add-on version. Confirm no change to growth/harvest behavior.

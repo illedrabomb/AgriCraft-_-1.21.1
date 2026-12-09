@@ -32,8 +32,11 @@ public final class PlantVisuals extends SimpleJsonResourceReloadListener {
 
     public enum Geometry { CROSS, PLUS, HASH, GOURD }
 
-    public record Visual(Geometry geometry, List<List<ResourceLocation>> stages) {
+    public record Visual(Geometry geometry, List<List<ResourceLocation>> stages, float heightScale) {
+        public Visual(Geometry geometry, List<List<ResourceLocation>> stages) { this(geometry, stages, 1.0F); }
         public Visual {
+            if (!Float.isFinite(heightScale) || heightScale < 0.25F || heightScale > 2.0F)
+                throw new IllegalArgumentException("Expected height_scale between 0.25 and 2.0");
             if (stages == null || stages.isEmpty() || stages.size() > 64
                     || stages.stream().anyMatch(layers -> layers == null
                             || layers.isEmpty() || layers.size() > 2)) {
@@ -146,7 +149,8 @@ public final class PlantVisuals extends SimpleJsonResourceReloadListener {
                             plantId, source.getKey());
                     return;
                 }
-                if (next.putIfAbsent(plantId, new Visual(geometry, stages)) != null) {
+                float heightScale = json.has("height_scale") ? json.get("height_scale").getAsFloat() : 1.0F;
+                if (next.putIfAbsent(plantId, new Visual(geometry, stages, heightScale)) != null) {
                     next.remove(plantId);
                     missing.remove(plantId);
                     ambiguous.add(plantId);

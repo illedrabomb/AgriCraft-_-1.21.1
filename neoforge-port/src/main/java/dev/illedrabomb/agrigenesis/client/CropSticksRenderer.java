@@ -47,8 +47,9 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
         if (isGourd && crop.getBlockState().getValue(CropSticksBlock.FRUIT)
                 && crop.fruitDirection() == null && crop.fruitToken() == null) {
             poses.pushPose();
-            poses.translate(0.13D, 0.05D, 0.13D);
-            poses.scale(0.74F, 0.74F, 0.74F);
+            // 85% of a vanilla block, centered on the crop tile.
+            poses.translate(0.075D, 0.05D, 0.075D);
+            poses.scale(0.85F, 0.85F, 0.85F);
             Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
                     genome.plantId().equals("minecraft:melon_plant")
                             ? Blocks.MELON.defaultBlockState()
@@ -76,6 +77,7 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
         float height = visual.geometry() == PlantVisuals.Geometry.HASH
                 ? 0.28F + 0.50F * growth
                 : Math.max(0.15F, (stage + 1.0F) / totalStages);
+        height = 0.02F + (height - 0.02F) * visual.heightScale();
 
         // The BER renders atlas sprites directly. Unlike vanilla block
         // models, they do not receive tintindex colors automatically.

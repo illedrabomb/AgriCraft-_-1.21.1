@@ -10,5 +10,6 @@
     "pamhc2crops:block/strawberry_stage_1",
     "pamhc2crops:block/strawberry_stage_1",
     "pamhc2crops:block/strawberry_stage_3"
-  ]
+  ],
+  "height_scale": 1.5
 }
