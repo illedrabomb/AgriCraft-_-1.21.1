@@ -4,7 +4,7 @@ plugins {
 }
 
 group = rootProject.mod_group_id
-version = rootProject.mod_version
+version = '1.1.0-beta.3'
 base { archivesName = 'agrigenesis_wateringcans' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -33,7 +33,7 @@ def addonMetadata = tasks.register('generateModMetadata', ProcessResources) {
     def values = [
         mod_id: 'agrigenesis_wateringcans',
         mod_name: "AgriGenesis - Watering Cans Compatibility",
-        mod_version: rootProject.mod_version,
+        mod_version: project.version,
         mod_license: rootProject.mod_license,
         neo_version: rootProject.neo_version,
         minecraft_version_range: rootProject.minecraft_version_range,
