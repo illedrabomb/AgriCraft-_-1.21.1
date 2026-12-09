@@ -71,3 +71,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R28: portables Kreativ-Item, separates Menü/GUI und Entwicklungsconfig ergänzt; bisher nur bestehende Journale akzeptiert. Build und Spielprüfung offen.
 
 - R28: auf Nutzerwunsch portables Werkzeug durch platzierbaren Block mit persistentem Inventar ersetzt; Build/Spielprüfung offen.
+
+- R02/R03/R28: gemeinsame Forschungsdaten und Adapter sowie erstes neues Vanilla-Forschungsjournal implementiert; provisorische Artenliste, Patchouli und finales Layout offen.

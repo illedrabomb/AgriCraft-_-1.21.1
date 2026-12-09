@@ -18,3 +18,6 @@ Portables Kreativ-Item, eigenes Menü und einfache GUI, vier Buchslots, serverse
 
 ## Drittes Teilpaket – Korrektur nach Nutzerwunsch
 Portables Item ersetzt durch platzierbaren Block mit eigenem BlockEntity-Typ und persistenter Speicherung über SeedInventoryBlockEntity. Kein Leeren beim Schließen; Drops beim Entfernen auch bei deaktivierter Config. Vorläufig bestehendes Blockmodell, keine eigene Inhaltsanimation, kein Direkt-Einlegen oder Chest-Anschluss. Kreativmodus und Config für GUI erforderlich. Testfälle: Neustart, Chunk-Unload, Abbau, zwei Spieler, Config aus, Distanz. Kein Build ausgeführt.
+
+## Viertes Teilpaket
+Gemeinsame ResearchBookData/ResearchBookItem und ExperimentalBookAccess als Adapter für Altjournal und neue Bücher. Neues Vanilla-Forschungsjournal registriert, Kreativtab, provisorische paginierte Artenliste; Mutationseinträge gespeichert, noch nicht dargestellt. Original unverändert. Patchouli-Anbindung noch offen; keine Abhängigkeit hinzugefügt. Kein Rezept, kein Build. Prüfen: getrennte Forschungsstände, vier gemischte Bücher, Fremditems, Öffnen und Seitenwechsel, dedizierter Server. Finales Layout soll bestehendes Journal als Designreferenz nutzen.

@@ -15,9 +15,9 @@ public final class ExperimentalAnalyzerBlockEntity extends SeedInventoryBlockEnt
 
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot < 0 || slot >= getContainerSize() || stack.isEmpty()) return false;
-        if (slot != 0) return stack.is(CropItems.SEED_JOURNAL.get());
-        return CropItems.isGeneticSeedStack(stack)
-                || CropGeneticsSeedRecognition.isUnmodifiedRegisteredSeed(stack);
+        if (slot != 0) return ExperimentalBookAccess.accepts(stack);
+        return !ExperimentalBookAccess.accepts(stack) && (CropItems.isGeneticSeedStack(stack)
+                || CropGeneticsSeedRecognition.isUnmodifiedRegisteredSeed(stack));
     }
 
     @Override public void setItem(int slot, ItemStack stack) {
@@ -31,14 +31,7 @@ public final class ExperimentalAnalyzerBlockEntity extends SeedInventoryBlockEnt
     void reconcileBooks() {
         if (level == null || level.isClientSide || !CropBalanceConfig.ENABLE_EXPERIMENTAL_ANALYZER.get()) return;
         ItemStack seed = getItem(0);
-        if (ExperimentalBookBatch.reconcile(index -> {
-            ItemStack book = getItem(index);
-            if (!book.is(CropItems.SEED_JOURNAL.get())) return false;
-            boolean changed = false;
-            if (CropItems.isAnalyzed(seed) && CropItems.hasGenome(seed))
-                changed = SeedJournalItem.recordDiscovery(book, seed.get(CropComponents.GENOME.get()).plantId());
-            changed |= SeedJournalItem.refreshKnownMutations(book, CropGeneticsMod.plants().snapshot().mutations());
-            return changed;
-        })) setChanged();
+        if (ExperimentalBookBatch.reconcile(index -> ExperimentalBookAccess.reconcile(
+                getItem(index), seed, CropGeneticsMod.plants().snapshot().mutations()))) setChanged();
     }
 }

@@ -27,6 +27,9 @@ public final class CropItems {
     public static final DeferredItem<SeedJournalItem> SEED_JOURNAL =
             ITEMS.registerItem("seed_journal", SeedJournalItem::new);
 
+    public static final DeferredItem<VanillaResearchBookItem> VANILLA_RESEARCH_BOOK =
+            ITEMS.registerItem("vanilla_research_book", VanillaResearchBookItem::new);
+
     public static final DeferredItem<BlockItem> EXPERIMENTAL_ANALYZER =
             ITEMS.registerSimpleBlockItem("experimental_analyzer", CropBlocks.EXPERIMENTAL_ANALYZER);
 

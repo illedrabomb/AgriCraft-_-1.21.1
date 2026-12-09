@@ -231,5 +231,6 @@
   "screen.agrigenesis.journal.chapter.3": "Anzeige",
   "screen.agrigenesis.journal.chapter.4": "Boden",
   "block.agrigenesis.experimental_analyzer": "Experimenteller Analyzer",
-  "container.agrigenesis.experimental_analyzer": "Experimenteller Analyzer"
+  "container.agrigenesis.experimental_analyzer": "Experimenteller Analyzer",
+  "item.agrigenesis.vanilla_research_book": "Forschungsjournal (Experimentell)"
 }

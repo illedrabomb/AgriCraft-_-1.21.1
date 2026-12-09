@@ -28,8 +28,8 @@ public final class ExperimentalAnalyzerMenu extends AbstractContainerMenu {
             addSlot(new Slot(inputs, i, i == 0 ? 80 : 44 + (i - 1) * 24, i == 0 ? 24 : 52) {
                 @Override public boolean mayPlace(ItemStack stack) {
                     if (!stillValid(owner) || stack.isEmpty()) return false;
-                    if (index != 0) return stack.is(CropItems.SEED_JOURNAL.get());
-                    if (stack.is(CropItems.SEED_JOURNAL.get())) return false;
+                    if (index != 0) return ExperimentalBookAccess.accepts(stack);
+                    if (ExperimentalBookAccess.accepts(stack)) return false;
                     return owner.level().isClientSide || CropItems.isGeneticSeedStack(stack)
                             || CropGeneticsSeedRecognition.isUnmodifiedRegisteredSeed(stack);
                 }
