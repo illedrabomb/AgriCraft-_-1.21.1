@@ -250,5 +250,9 @@
   "screen.agrigenesis.research.humidity_unspecified": "Feuchtigkeit: nicht festgelegt",
   "screen.agrigenesis.research.breeding_variants": "Kreuzungsvarianten: %s",
   "screen.agrigenesis.research.variant": "Variante %s",
-  "screen.agrigenesis.research.breeding_unavailable": "Kreuzungsdetails nicht verfügbar"
+  "screen.agrigenesis.research.breeding_unavailable": "Kreuzungsdetails nicht verfügbar",
+  "screen.agrigenesis.research.stage_detail": "Wachstumsstadium %s von %s",
+  "screen.agrigenesis.research.base_amount": "Basismenge: %s–%s",
+  "screen.agrigenesis.research.base_chance": "Deklarierte Drop-Chance: %s",
+  "screen.agrigenesis.research.base_note": "Tatsächliche Ernte kann abweichen."
 }

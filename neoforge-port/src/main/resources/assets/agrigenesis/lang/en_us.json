@@ -250,5 +250,9 @@
   "screen.agrigenesis.research.humidity_unspecified": "Humidity: unspecified",
   "screen.agrigenesis.research.breeding_variants": "Breeding variants: %s",
   "screen.agrigenesis.research.variant": "Variant %s",
-  "screen.agrigenesis.research.breeding_unavailable": "Breeding details unavailable"
+  "screen.agrigenesis.research.breeding_unavailable": "Breeding details unavailable",
+  "screen.agrigenesis.research.stage_detail": "Growth stage %s of %s",
+  "screen.agrigenesis.research.base_amount": "Base amount: %s–%s",
+  "screen.agrigenesis.research.base_chance": "Declared drop chance: %s",
+  "screen.agrigenesis.research.base_note": "Actual harvest may differ."
 }

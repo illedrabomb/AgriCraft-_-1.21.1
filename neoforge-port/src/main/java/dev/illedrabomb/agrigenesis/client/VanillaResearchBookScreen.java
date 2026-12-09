@@ -132,7 +132,13 @@ public final class VanillaResearchBookScreen extends Screen {
     }
     private void hover(int mx, int my, int x, int y, int w, int h, Component text) {
         if (my >= top + 22 && my < bottom - 6 && mx >= x && mx < x + w && my >= y && my < y + h)
-            hoverText = text;
+            { hoverText = text; hoverDetails = null; }
+    }
+    private void hoverInfo(int mx, int my, int x, int y, int w, int h, List<Component> lines) {
+        if (my >= top + 22 && my < bottom - 6 && mx >= x && mx < x + w && my >= y && my < y + h) {
+            hoverDetails = List.copyOf(lines);
+            hoverText = null;
+        }
     }
     private Component speciesTooltip(String species) {
         return unlocked.contains(species) ? CropSpeciesNames.label(species) : Component.literal("?");
@@ -203,6 +209,9 @@ public final class VanillaResearchBookScreen extends Screen {
                 int sy = ly + 55 + (i / columns) * 31;
                 ResearchPlantPictures.draw(g, species, i, total, sx, sy, 20);
                 g.drawCenteredString(font, Integer.toString(i + 1), sx + 10, sy + 21, INK);
+                hoverInfo(mouseX, mouseY, sx, sy, 20, 30, List.of(
+                        speciesTooltip(species),
+                        Component.translatable("screen.agrigenesis.research.stage_detail", i + 1, stageCount)));
             }
             textLines(g, plantLines, left + 9, ly + 57 + stageHeight);
             int harvestY = ly + 60 + stageHeight + plantLines.size() * 11;
@@ -222,7 +231,12 @@ public final class VanillaResearchBookScreen extends Screen {
                     g.drawString(font, product.minimum() + "–" + product.maximum() + " | " +
                             String.format(java.util.Locale.ROOT, "%.1f%%", product.chance() * 100),
                             left + 29, py + 11, INK, false);
-                    hover(mouseX, mouseY, left + 9, py, half - 22, 23, Component.literal(name));
+                    hoverInfo(mouseX, mouseY, left + 9, py, half - 22, 23, List.of(
+                            Component.literal(name),
+                            Component.translatable("screen.agrigenesis.research.base_amount", product.minimum(), product.maximum()),
+                            Component.translatable("screen.agrigenesis.research.base_chance",
+                                    String.format(java.util.Locale.ROOT, "%.1f%%", product.chance() * 100)),
+                            Component.translatable("screen.agrigenesis.research.base_note")));
                     py += 36;
                 }
             }
@@ -320,7 +334,8 @@ public final class VanillaResearchBookScreen extends Screen {
         }
         g.drawCenteredString(font, (page + 1) + "/" + pages(), mid, bottom + 9, 0xffffffff);
         super.render(g, mouseX, mouseY, partialTick);
-        if (hoverText != null) g.renderTooltip(font, hoverText, mouseX, mouseY);
+        if (hoverDetails != null) g.renderComponentTooltip(font, hoverDetails, mouseX, mouseY);
+        else if (hoverText != null) g.renderTooltip(font, hoverText, mouseX, mouseY);
     }
     @Override public boolean isPauseScreen() { return false; }
 }

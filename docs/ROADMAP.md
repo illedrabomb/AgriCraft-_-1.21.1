@@ -91,3 +91,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R04: kompakte Ergebnisbedingungen mit anklickbarer Vollansicht; getrennte Mutationsregelvarianten und Sichtprüfung der Kartendichte offen.
 
 - R04: getrennte Darstellung der vom Server gelieferten Mutationsregelvarianten, mutationsspezifische Feuchte/Fluid-Regeln auch kompakt. Registry-/Sichtprüfung offen.
+
+- R03: mehrzeilige Wachstums- und Erntetooltips mit Basiswerten implementiert; Sichtprüfung offen.

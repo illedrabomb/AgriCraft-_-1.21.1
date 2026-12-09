@@ -48,3 +48,6 @@ Standardansicht zeigt Boden, Licht und Feuchtigkeit (nicht festgelegt falls kein
 
 ## Dreizehntes Teilpaket – getrennte Regelvarianten
 Pro freigeschaltetem Ergebnis werden passende öffentliche Mutationsdefinitionen anhand des ungeordneten Elternpaars separat nummeriert. Kompaktansicht zeigt Anzahl sowie explizite mutationsspezifische Feuchte/Fluid-Regeln je betroffener Variante; Detailansicht alle Bedingungen je Variante. Unbekannte Eltern oder fehlende Regeln: keine Detailauflösung. Keine effektive Mutationswahrscheinlichkeit behauptet; keine Änderung an der Breeding-Engine. Karten können bei vielen Varianten länger werden. Registry muss mehrere Varianten tatsächlich liefern; keine Änderung an Registry-Schlüsseln in diesem Paket. Kein Build/Test.
+
+## Vierzehntes Teilpaket – Detailtooltips
+Wachstumsbilder zeigen Pflanzenname und Stufennummer/Gesamtzahl; Ernteprodukte Name, deklarierte Basismenge, Chance und Hinweis auf abweichende tatsächliche Ernte. Mehrzeilige Tooltips nach Scissor, pro Frame zurückgesetzt. Keine Genetikberechnung oder zusätzliche Drops behauptet. GUI-API, lange Übersetzungen und Hover-Grenzen noch zu testen. Kein Build/Test.
