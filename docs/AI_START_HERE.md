@@ -1,5 +1,7 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Aktuelle 1.1-Entwicklung:** [Roadmap](ROADMAP.md) und [experimentelle Bücher](EXPERIMENTAL_BOOK_DEVELOPMENT.md). Bestätigtes Doppelseitenlayout, scrollbare Karten und Serverbedingungen im Quellstand; vollständige Erntedaten/Wachstumsbilder und native Patchouli-Anbindung offen. Keine 1.1-Builds oder Tests freigegeben.
+
 **1.1-Todo:** Gefüllte Wasserbeete sollen benachbarten Boden im Umkreis von
 einem Block bewässern. [Aufgabe und offene Details](TODO_V1_1_WATER_BED.md).
 

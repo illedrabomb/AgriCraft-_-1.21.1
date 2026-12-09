@@ -240,5 +240,7 @@
   "screen.agrigenesis.research.crossing": "Crossings",
   "screen.agrigenesis.research.empty": "No discoveries",
   "screen.agrigenesis.research.discovered": "Discovered",
-  "screen.agrigenesis.research.no_crossing": "No recipes"
+  "screen.agrigenesis.research.no_crossing": "No recipes",
+  "screen.agrigenesis.research.conditions_unavailable": "Conditions unavailable",
+  "screen.agrigenesis.research.harvest_preview": "Harvest icon (preview)"
 }

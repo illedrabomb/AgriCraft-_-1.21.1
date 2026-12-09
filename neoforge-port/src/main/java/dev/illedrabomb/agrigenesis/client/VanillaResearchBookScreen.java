@@ -2,23 +2,25 @@ package dev.illedrabomb.agrigenesis.client;
 
 import dev.illedrabomb.agrigenesis.content.CropSpeciesNames;
 import dev.illedrabomb.agrigenesis.content.ResearchBookData;
+import dev.illedrabomb.agrigenesis.data.PlantConditionsView;
+import dev.illedrabomb.agrigenesis.compat.jei.PlantConditionsText;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-/** Illustrated two-page research atlas, using registered item artwork. */
 public final class VanillaResearchBookScreen extends Screen {
     private final List<String> discoveries;
     private final Set<String> unlocked;
     private final List<ResearchBookData.MutationHint> mutations;
-    private int page;
-    private int recipePage;
-    private Button previousRecipe, nextRecipe;
+    private int page, leftScroll, rightScroll, leftMax, rightMax;
+    private int left, top, half, bottom;
     private static final int PAPER = 0xffead9ad, INK = 0xff403020;
 
     private VanillaResearchBookScreen(ItemStack book) {
@@ -27,34 +29,24 @@ public final class VanillaResearchBookScreen extends Screen {
         unlocked = Set.copyOf(discoveries);
         mutations = ResearchBookData.knownMutations(book);
     }
-
     public static void open(ItemStack book) {
         Minecraft.getInstance().setScreen(new VanillaResearchBookScreen(book.copy()));
     }
-
     private int pages() { return Math.max(1, discoveries.size()); }
-    private List<ResearchBookData.MutationHint> recipes() {
-        if (discoveries.isEmpty()) return List.of();
-        String child = discoveries.get(page);
-        return mutations.stream().filter(m -> child.equals(m.child())).toList();
-    }
-
     private void changePage(int delta) {
         page = Math.max(0, Math.min(pages() - 1, page + delta));
-        recipePage = 0;
+        leftScroll = rightScroll = 0;
     }
-
     @Override protected void init() {
+        half = Math.min(190, (width - 16) / 2);
+        left = width / 2 - half;
+        top = Math.max(4, (height - 330) / 2);
+        bottom = Math.min(height - 30, top + 300);
         addRenderableWidget(Button.builder(Component.literal("<"), b -> changePage(-1))
-                .bounds(width / 2 - 102, height / 2 + 68, 24, 20).build());
+                .bounds(left + 8, bottom + 3, 24, 20).build());
         addRenderableWidget(Button.builder(Component.literal(">"), b -> changePage(1))
-                .bounds(width / 2 + 78, height / 2 + 68, 24, 20).build());
-        previousRecipe = addRenderableWidget(Button.builder(Component.literal("<"), b -> recipePage = Math.max(0, recipePage - 1))
-                .bounds(width / 2 + 10, height / 2 + 35, 20, 20).build());
-        nextRecipe = addRenderableWidget(Button.builder(Component.literal(">"), b -> recipePage = Math.min(Math.max(0, recipes().size() - 1), recipePage + 1))
-                .bounds(width / 2 + 82, height / 2 + 35, 20, 20).build());
+                .bounds(left + half * 2 - 32, bottom + 3, 24, 20).build());
     }
-
     private void picture(GuiGraphics g, String species, int center, int y, int scale) {
         if (!unlocked.contains(species)) {
             g.drawCenteredString(font, "?", center, y + 8, INK);
@@ -66,46 +58,112 @@ public final class VanillaResearchBookScreen extends Screen {
         g.renderItem(ResearchBookIcons.produce(species), 0, 0);
         g.pose().popPose();
     }
-
-    private void label(GuiGraphics g, Component text, int center, int y, int maxWidth) {
-        g.drawCenteredString(font, font.plainSubstrByWidth(text.getString(), maxWidth), center, y, INK);
+    private List<Component> conditions(PlantConditionsView view, String species) {
+        if (view != null && unlocked.contains(species)) {
+            for (var entry : view.plants())
+                if (entry.plantId().equals(species)) {
+                    var lines = PlantConditionsText.lines(entry);
+                    return lines.subList(1, lines.size());
+                }
+        }
+        return List.of(Component.translatable("screen.agrigenesis.research.conditions_unavailable"));
     }
-
+    private List<FormattedCharSequence> wrap(List<Component> lines, int w) {
+        List<FormattedCharSequence> result = new ArrayList<>();
+        for (var line : lines) result.addAll(font.split(line, Math.max(1, w)));
+        return result;
+    }
+    private void textLines(GuiGraphics g, List<FormattedCharSequence> lines, int x, int y) {
+        for (var line : lines) {
+            g.drawString(font, line, x, y, INK, false);
+            y += 11;
+        }
+    }
+    private void scrollbar(GuiGraphics g, int x, int y, int end, int offset, int max) {
+        if (max <= 0) return;
+        int h = Math.max(1, end - y);
+        int thumb = Math.min(h, Math.max(8, h * h / (h + max)));
+        int pos = y + (h - thumb) * offset / max;
+        g.fill(x, y, x + 3, end, 0xffc7af81);
+        g.fill(x, pos, x + 3, pos + thumb, 0xff8d7046);
+    }
+    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (x >= left && x < left + 2 * half && y >= top && y < bottom) {
+            int delta = (int)Math.round(-dy * 24);
+            if (x < left + half) leftScroll = Math.max(0, Math.min(leftMax, leftScroll + delta));
+            else rightScroll = Math.max(0, Math.min(rightMax, rightScroll + delta));
+            return true;
+        }
+        return super.mouseScrolled(x, y, dx, dy);
+    }
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g, mouseX, mouseY, partialTick);
-        int cx = width / 2, y = height / 2 - 88;
-        g.fill(cx - 114, y, cx + 114, y + 180, 0xff654b32);
-        g.fill(cx - 109, y + 5, cx - 2, y + 175, PAPER);
-        g.fill(cx + 2, y + 5, cx + 109, y + 175, PAPER);
-        g.fill(cx - 2, y + 5, cx + 2, y + 175, 0xffa58b60);
-        label(g, Component.translatable("screen.agrigenesis.research.plant"), cx - 55, y + 13, 98);
-        label(g, Component.translatable("screen.agrigenesis.research.crossing"), cx + 55, y + 13, 98);
-        List<ResearchBookData.MutationHint> recipes = recipes();
-        previousRecipe.visible = nextRecipe.visible = recipes.size() > 1;
-        previousRecipe.active = recipePage > 0;
-        nextRecipe.active = recipePage + 1 < recipes.size();
-        if (discoveries.isEmpty()) {
-            label(g, Component.translatable("screen.agrigenesis.research.empty"), cx - 55, y + 65, 98);
-        } else {
+        int mid = left + half, end = mid + half, start = top + 22;
+        g.fill(left, top, end, bottom, 0xff654b32);
+        g.fill(left + 4, top + 4, mid - 2, bottom - 4, PAPER);
+        g.fill(mid + 2, top + 4, end - 4, bottom - 4, PAPER);
+        g.drawCenteredString(font, Component.translatable("screen.agrigenesis.research.crossing"), mid + half / 2, top + 8, INK);
+        if (!discoveries.isEmpty()) {
             String species = discoveries.get(page);
-            picture(g, species, cx - 55, y + 34, 3);
-            label(g, CropSpeciesNames.label(species), cx - 55, y + 92, 98);
-            label(g, Component.translatable("screen.agrigenesis.research.discovered"), cx - 55, y + 110, 98);
-            if (!recipes.isEmpty()) {
-                var recipe = recipes.get(recipePage);
-                picture(g, recipe.parentA(), cx + 30, y + 38, 2);
-                picture(g, recipe.parentB(), cx + 80, y + 38, 2);
-                g.drawCenteredString(font, "+", cx + 55, y + 48, INK);
-                g.drawCenteredString(font, "v", cx + 55, y + 77, INK);
-                picture(g, recipe.child(), cx + 55, y + 89, 2);
-                g.drawCenteredString(font, (recipePage + 1) + "/" + recipes.size(), cx + 55, y + 129, INK);
-            } else {
-                label(g, Component.translatable("screen.agrigenesis.research.no_crossing"), cx + 55, y + 65, 98);
+            var view = ClientPlantConditions.current().orElse(null);
+            g.drawCenteredString(font, font.plainSubstrByWidth(CropSpeciesNames.label(species).getString(), half - 16), left + half / 2, top + 8, INK);
+            var plantLines = wrap(conditions(view, species), half - 22);
+            int leftHeight = 104 + plantLines.size() * 11;
+            leftMax = Math.max(0, leftHeight - (bottom - 6 - start));
+            leftScroll = Math.min(leftScroll, leftMax);
+            g.enableScissor(left + 5, start, mid - 6, bottom - 6);
+            int ly = start - leftScroll;
+            picture(g, species, left + half / 2, ly + 4, 3);
+            textLines(g, plantLines, left + 9, ly + 57);
+            int harvestY = ly + 60 + plantLines.size() * 11;
+            g.drawString(font, Component.translatable("screen.agrigenesis.research.harvest_preview"), left + 9, harvestY, INK, false);
+            g.renderItem(ResearchBookIcons.produce(species), left + 10, harvestY + 13);
+            g.disableScissor();
+            scrollbar(g, mid - 7, start, bottom - 6, leftScroll, leftMax);
+
+            var recipes = mutations.stream().filter(m -> species.equals(m.child()) || species.equals(m.parentA()) || species.equals(m.parentB())).toList();
+            List<List<FormattedCharSequence>> details = new ArrayList<>();
+            int total = 0;
+            for (var recipe : recipes) {
+                List<Component> lines = new ArrayList<>(conditions(view, recipe.child()));
+                if (view != null && unlocked.contains(recipe.child()) && unlocked.contains(recipe.parentA()) && unlocked.contains(recipe.parentB())) {
+                    for (var m : view.mutations()) {
+                        if (m.childPlantId().equals(recipe.child()) &&
+                            ((m.parentA().equals(recipe.parentA()) && m.parentB().equals(recipe.parentB())) ||
+                             (m.parentB().equals(recipe.parentA()) && m.parentA().equals(recipe.parentB()))))
+                            lines.addAll(PlantConditionsText.extraLines(m));
+                    }
+                }
+                var wrapped = wrap(lines, half - 24);
+                details.add(wrapped);
+                total += 43 + wrapped.size() * 11;
             }
+            rightMax = Math.max(0, total - (bottom - 6 - start));
+            rightScroll = Math.min(rightScroll, rightMax);
+            g.enableScissor(mid + 5, start, end - 7, bottom - 6);
+            int ry = start - rightScroll;
+            for (int i = 0; i < recipes.size(); i++) {
+                var recipe = recipes.get(i);
+                int h = 43 + details.get(i).size() * 11;
+                if (ry + h > start && ry < bottom - 6) {
+                    g.fill(mid + 7, ry, end - 9, ry + h - 3, 0xffe0c99d);
+                    picture(g, recipe.parentA(), mid + half / 6, ry + 4, 1);
+                    picture(g, recipe.parentB(), mid + half / 2, ry + 4, 1);
+                    picture(g, recipe.child(), mid + half * 5 / 6, ry + 4, 1);
+                    g.drawCenteredString(font, "+", mid + half / 3, ry + 8, INK);
+                    g.drawCenteredString(font, ">", mid + half * 2 / 3, ry + 8, INK);
+                    textLines(g, details.get(i), mid + 10, ry + 27);
+                }
+                ry += h;
+            }
+            if (recipes.isEmpty()) g.drawCenteredString(font, Component.translatable("screen.agrigenesis.research.no_crossing"), mid + half / 2, start + 10, INK);
+            g.disableScissor();
+            scrollbar(g, end - 7, start, bottom - 6, rightScroll, rightMax);
+        } else {
+            g.drawCenteredString(font, Component.translatable("screen.agrigenesis.research.empty"), left + half / 2, start + 10, INK);
         }
-        g.drawCenteredString(font, (page + 1) + "/" + pages(), cx - 55, y + 158, INK);
+        g.drawCenteredString(font, (page + 1) + "/" + pages(), mid, bottom + 9, 0xffffffff);
         super.render(g, mouseX, mouseY, partialTick);
     }
-
     @Override public boolean isPauseScreen() { return false; }
 }

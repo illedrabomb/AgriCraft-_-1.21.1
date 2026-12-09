@@ -77,3 +77,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R01: Patchouli-Item und zweisprachige Buchressourcen angelegt; native GUI und dynamischer Stack-Kontext noch offen. Keine Pflichtabhängigkeit.
 
 - R03/R04: Nutzerwunsch bildlastige Bücher; Vanilla-Prototyp als Doppelseite mit großen Item-Illustrationen und grafischen Kreuzungen, Patchouli-Grundlagen mit Spotlight-Seiten. Weitere Pflanzenbilder, Wachstumsstadien, Anbausymbole und Multi-Outcome-Grafik offen.
+
+- R03/R04: bestätigtes Ziel-Layout: klassische Doppelseite, links Pflanzenbild/Wachstumsstadien/alle Eigenschaften/alle Ernteprodukte mit Itembildern, rechts alle freigeschalteten Kreuzungen mit Bedingungen, mindestens 2–3 vollständige Karten bei üblicher GUI-Größe, Scrollen statt Verkleinern. Für beide neuen Bücher; Original unverändert. Erste responsive Scrollansicht und Server-Bedingungen umgesetzt, Ziel noch nicht vollständig erreicht.
