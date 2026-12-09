@@ -99,3 +99,11 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - Crop-Stick-HUD: Saatgut-Icon aus serverseitig synchronisiertem Artenkatalog, generischer Genetic Seed als Fallback. Kein OriginalSeed-NBT übertragen; Icon repräsentiert Art, nicht historische Herkunft. Jade/WTHIT Item-Elemente noch API-seitig zu prüfen. Kein Build/Test.
 
 - Release-Dokumentation 1.1: Jade und WTHIT (WAILA) ausdrücklich im öffentlichen Wiki und in der CurseForge-Modbeschreibung als optionale Integrationen aufführen. Pflanzenname, Wachstumsstadium, Analysestatus und Growth/Gain/Strength nur bei analysierten Pflanzen dokumentieren. Saatgut-Icons erst nach Implementierung und Prüfung der jeweiligen Integration bewerben. Vor Veröffentlichung Spieltests abschließen; öffentliche Texte erst mit bestätigtem Funktionsumfang aktualisieren.
+
+## Neues Vorhaben – Patchouli-Einstiegsbuch (1.1.x)
+- Eigenständiges optionales Lehr-/Questbuch neben beiden neuen Forschungsbüchern und dem unveränderten Originaljournal. Priorität noch festzulegen.
+- Kapitel: Crop Sticks und Saatgut, Standortbedingungen, Analyzer und Genetik, Kreuzungen, gezielte Züchtung, Forschungsbücher, besondere Beete und Pflanzenbedingungen.
+- Bebilderte Anleitungen, echte Rezeptseiten und kleine praktische Aufgaben; DE/EN. Inhalte anhand tatsächlicher Mechaniken prüfen.
+- Zunächst statischer Leitfaden; optionale automatische Fortschrittserkennung über Advancements separat prüfen. Keine Questbelohnungen oder Pflichtprogression ohne Freigabe.
+- Kein Forschungsdatenträger, kein Analyzer-Buchslot erforderlich; keine unbekannten Mutationsrezepte offenlegen. Patchouli bleibt optional.
+- Status: Konzept; native Patchouli-API und Implementierung offen. Kein Build/Test.
