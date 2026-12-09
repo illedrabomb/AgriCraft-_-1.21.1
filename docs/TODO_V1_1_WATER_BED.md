@@ -26,3 +26,5 @@ Wasserbeet in 1.0 bewässert benachbarten Acker nicht automatisch.
 - R06/R07 Teil 1: reversible AgriGenesis-Feuchtigkeitswirkung mindestens WET für sechs explizite Vanilla-Bodentypen, acht Nachbarn auf gleicher Höhe, nur gefüllte Pads, keine Chunkloads oder gespeicherten Overrides. Vanilla-Farmland-MOISTURE-Anbindung noch offen. Radius/Diagonalen und Bodenauswahl vor Release bestätigen; kein Build/Test.
 
 - R06/R07 Teil 2: gefüllte Water Pads setzen benachbarten Vanilla-Acker bei Platzierung und alle 20 Ticks auf MOISTURE=7; RandomTick startet ältere Pads ohne geplanten Tick. Keine Flüssigkeit, keine Erdumwandlung, keine Chunkloads. Nach Entleerung normale Vanilla-Trocknung. Zwischenzeitliche Vanilla-Trocknung, hohe randomTickSpeed, Altwelten und Performance prüfen. Kein Build/Test.
+
+- R10 Vorbereitung: separates Strohfüllungsmodell (8–12/16 Höhe, Vanilla-Heutexturen) hinzugefügt, noch nicht an Blockstate gebunden. Vorschlag: DAMP wie leeres Beet, keine Bewässerung, Pflanzenbasis auf 12/16. Materialverbrauch, Rückgewinnung und Bedienung noch festlegen. Keine Add-on-Änderung, kein Build/Test.
