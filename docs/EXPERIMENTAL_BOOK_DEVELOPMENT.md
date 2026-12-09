@@ -80,3 +80,5 @@ Client bridge isolates Patchouli API calls; compileOnly API coordinate added (ar
 - Native crossing prototype now displays two parent groups with up to three child icons each, cycles children, recipe variants and wrapped condition lines; conditions only for discovered parents and child. Shared paging counters affect both cards; per-card controls, clear labels and full simultaneous conditions remain open. Template not bound, native opening disabled, no tests/builds.
 
 - Native crossing cards now keep independent navigation keyed by canonical parents, selectable child icons, selected child name and highlight, bounded visible card hit targets. Full condition detail view and hover tooltips remain pending; native template not bound. No builds/tests.
+
+- Native crossing details: Patchouli IComponentRenderContext tooltip API verified against release-1.21.1-93, localized known species hover labels and full variant conditions tooltip, localized empty/locked/missing states. Long tooltip fit and mouse coordinates need in-game verification. Native template remains unbound; no builds/tests.

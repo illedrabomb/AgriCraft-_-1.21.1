@@ -257,5 +257,10 @@
   "screen.agrigenesis.research.base_note": "Actual harvest may differ.",
   "book.agrigenesis.farmers_guide": "AgriGenesis – Farmer's Guide",
   "book.agrigenesis.farmers_guide.landing": "Learn the basics of AgriGenesis.",
-  "block.agrigenesis.straw_pad": "Straw Bed"
+  "block.agrigenesis.straw_pad": "Straw Bed",
+  "screen.agrigenesis.patchouli.no_context": "No research context",
+  "screen.agrigenesis.patchouli.no_discoveries": "No discoveries",
+  "screen.agrigenesis.patchouli.no_crossings": "No known crossings",
+  "screen.agrigenesis.patchouli.no_rules": "No recipe data",
+  "screen.agrigenesis.patchouli.locked_rules": "Conditions hidden"
 }
