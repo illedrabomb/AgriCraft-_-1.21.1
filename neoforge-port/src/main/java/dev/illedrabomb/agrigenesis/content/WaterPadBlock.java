@@ -92,11 +92,9 @@ public final class WaterPadBlock extends Block {
             return ItemInteractionResult.SUCCESS;
         var target = (insert ? CropBlocks.STRAW_PAD.get() : CropBlocks.WATER_PAD.get()).defaultBlockState();
         if (server.getBlockEntity(pos.above()) instanceof CropSticksBlockEntity crop && crop.genome() != null) {
-            var plant = CropGeneticsMod.plants().plants().get(crop.genome().plantId());
-            if (plant == null || !CropConditions.matchesDeclaredSoil(target,plant.requirements())) {
-                player.displayClientMessage(Component.translatable("message.agrigenesis.water_pad.occupied"),true);
-                return ItemInteractionResult.SUCCESS;
-            }
+            // Until full prospective chemistry validation exists, require an empty crop position for straw changes.
+            player.displayClientMessage(Component.translatable("message.agrigenesis.water_pad.occupied"),true);
+            return ItemInteractionResult.SUCCESS;
         }
         var before = SoilChemistryAccess.sample(server,pos);
         var profile = CropGeneticsMod.soilProfiles().sample(target);

@@ -346,8 +346,12 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
             SoilProbeItem.inspect(level, pos, player);
             return ItemInteractionResult.SUCCESS;
         }
-        var padResult = WaterPadBlock.useBucket(stack,level.getBlockState(pos.below()),level,pos.below(),player,hand);
-        if (padResult.consumesAction()) return padResult;
+        // Wheat is an ordinary harvest item unless the player explicitly
+        // requests substrate care through the sticks.
+        if (!stack.is(Items.WHEAT) || player.isShiftKeyDown()) {
+            var padResult = WaterPadBlock.useBucket(stack,level.getBlockState(pos.below()),level,pos.below(),player,hand);
+            if (padResult.consumesAction()) return padResult;
+        }
 
         // Optional, player-driven soil care. Only soil with an explicitly
         // configured datapack profile or existing saved override is treatable.
