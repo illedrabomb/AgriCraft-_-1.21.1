@@ -155,40 +155,52 @@ public final class VanillaResearchBookScreen extends Screen {
             g.disableScissor();
             scrollbar(g, mid - 7, start, bottom - 6, leftScroll, leftMax);
 
-            var recipes = mutations.stream().filter(m -> species.equals(m.child()) || species.equals(m.parentA()) || species.equals(m.parentB())).toList();
-            List<List<FormattedCharSequence>> details = new ArrayList<>();
-            int total = 0;
-            for (var recipe : recipes) {
-                List<Component> lines = new ArrayList<>(conditions(view, recipe.child()));
-                if (view != null && unlocked.contains(recipe.child()) && unlocked.contains(recipe.parentA()) && unlocked.contains(recipe.parentB())) {
-                    for (var m : view.mutations()) {
-                        if (m.childPlantId().equals(recipe.child()) &&
-                            ((m.parentA().equals(recipe.parentA()) && m.parentB().equals(recipe.parentB())) ||
-                             (m.parentB().equals(recipe.parentA()) && m.parentA().equals(recipe.parentB()))))
-                            lines.addAll(PlantConditionsText.extraLines(m));
+            var recipes = ResearchCrossingGroups.forSpecies(species, mutations, unlocked);
+            List<List<List<FormattedCharSequence>>> details = new ArrayList<>();
+            int recipeHeight = 0;
+            for (var group : recipes) {
+                List<List<FormattedCharSequence>> outcomes = new ArrayList<>();
+                int cardHeight = 28;
+                for (String child : group.children()) {
+                    List<Component> lines = new ArrayList<>(conditions(view, child));
+                    if (view != null && unlocked.contains(group.parents().a()) && unlocked.contains(group.parents().b())) {
+                        for (var m : view.mutations()) {
+                            if (m.childPlantId().equals(child) && ResearchCrossingGroups.Parents.of(m.parentA(), m.parentB()).equals(group.parents()))
+                                lines.addAll(PlantConditionsText.extraLines(m));
+                        }
                     }
+                    var wrapped = wrap(lines, half - 28);
+                    outcomes.add(wrapped);
+                    cardHeight += 24 + wrapped.size() * 11;
                 }
-                var wrapped = wrap(lines, half - 24);
-                details.add(wrapped);
-                total += 43 + wrapped.size() * 11;
+                details.add(outcomes);
+                recipeHeight += cardHeight + 4;
             }
-            rightMax = Math.max(0, total - (bottom - 6 - start));
+            rightMax = Math.max(0, recipeHeight - (bottom - 6 - start));
             rightScroll = Math.min(rightScroll, rightMax);
             g.enableScissor(mid + 5, start, end - 7, bottom - 6);
             int ry = start - rightScroll;
             for (int i = 0; i < recipes.size(); i++) {
-                var recipe = recipes.get(i);
-                int h = 43 + details.get(i).size() * 11;
+                var group = recipes.get(i);
+                var outcomes = details.get(i);
+                int h = 28;
+                for (var lines : outcomes) h += 24 + lines.size() * 11;
                 if (ry + h > start && ry < bottom - 6) {
-                    g.fill(mid + 7, ry, end - 9, ry + h - 3, 0xffe0c99d);
-                    picture(g, recipe.parentA(), mid + half / 6, ry + 4, 1);
-                    picture(g, recipe.parentB(), mid + half / 2, ry + 4, 1);
-                    picture(g, recipe.child(), mid + half * 5 / 6, ry + 4, 1);
-                    g.drawCenteredString(font, "+", mid + half / 3, ry + 8, INK);
-                    g.drawCenteredString(font, ">", mid + half * 2 / 3, ry + 8, INK);
-                    textLines(g, details.get(i), mid + 10, ry + 27);
+                    g.fill(mid + 7, ry, end - 9, ry + h, 0xffe0c99d);
+                    picture(g, group.parents().a(), mid + half / 4, ry + 4, 1);
+                    picture(g, group.parents().b(), mid + half * 3 / 4, ry + 4, 1);
+                    g.drawCenteredString(font, "+", mid + half / 2, ry + 8, INK);
+                    int cy = ry + 25;
+                    for (int k = 0; k < group.children().size(); k++) {
+                        String child = group.children().get(k);
+                        g.fill(mid + 10, cy, end - 12, cy + 1, 0xffbda578);
+                        picture(g, child, mid + 20, cy + 3, 1);
+                        g.drawString(font, font.plainSubstrByWidth(CropSpeciesNames.label(child).getString(), half - 44), mid + 32, cy + 7, INK, false);
+                        textLines(g, outcomes.get(k), mid + 12, cy + 22);
+                        cy += 24 + outcomes.get(k).size() * 11;
+                    }
                 }
-                ry += h;
+                ry += h + 4;
             }
             if (recipes.isEmpty()) g.drawCenteredString(font, Component.translatable("screen.agrigenesis.research.no_crossing"), mid + half / 2, start + 10, INK);
             g.disableScissor();

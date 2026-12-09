@@ -83,3 +83,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R03: deklarierte Ernteprodukte und Stufen aus Server-Snapshot (Wire v3), GUI mit Produktbildern und Basiswerten. Effektive Ernte inkl. Sonderpfade, Wachstumsbilder und Netzwerkprüfung offen.
 
 - R03: reife Pflanzenillustration und nummerierte Wachstumsbilder aus Crop-Sticks-Atlastexturen im Vanilla-Buch/Fallback. 3D-Geometrie, Tints und Frucht-Sonderdarstellung noch offen.
+
+- R04: Elternpaar-Gruppierung mit separaten freigeschalteten Ergebnissen und Bedingungen umgesetzt; getrennte Regelvarianten desselben Kindes und Sichttest offen.
