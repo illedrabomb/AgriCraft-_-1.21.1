@@ -46,8 +46,12 @@ public final class SoilChemistryAccess {
         Provider active = provider;
         if (active == null) return Optional.empty();
         Optional<Sample> result = active.sample(level, soilPos);
-        return result == null ? Optional.empty() : result.map(value -> SoilMoistureRules.normalize(
-                level.getBlockState(soilPos), level.getBlockState(soilPos.above()).is(CropBlocks.CROP_STICKS.get()), value));
+        return result == null ? Optional.empty() : result.map(value -> {
+            var soil = level.getBlockState(soilPos);
+            var normalized = SoilMoistureRules.normalize(soil,
+                    level.getBlockState(soilPos.above()).is(CropBlocks.CROP_STICKS.get()), value);
+            return WaterPadIrrigation.apply(level, soilPos, soil, normalized);
+        });
     }
 
     public static boolean matches(ServerLevel level, BlockPos soilPos,
