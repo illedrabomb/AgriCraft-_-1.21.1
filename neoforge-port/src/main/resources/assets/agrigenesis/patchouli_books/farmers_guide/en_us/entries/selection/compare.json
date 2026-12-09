@@ -1,0 +1,16 @@
+{
+  "name": "Choosing parents",
+  "category": "agrigenesis:selection",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Analyze several seeds and compare Growth, Gain and Strength. Growth relates to growth, Gain to yield and Strength to robustness. Choose parents according to your breeding goal."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Task: Analyze two seeds of the same species. Breed another generation and compare its stats. Improvement is not guaranteed."
+    }
+  ]
+}

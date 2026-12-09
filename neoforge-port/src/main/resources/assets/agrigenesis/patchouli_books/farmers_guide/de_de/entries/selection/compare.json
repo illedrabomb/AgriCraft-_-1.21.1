@@ -1,0 +1,16 @@
+{
+  "name": "Eltern auswählen",
+  "category": "agrigenesis:selection",
+  "icon": "minecraft:wheat_seeds",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat_seeds",
+      "text": "Analysiere mehrere Seeds und vergleiche Growth, Gain und Strength. Growth beschreibt das Wachstum, Gain den Ertrag und Strength die Robustheit. Wähle Eltern passend zu deinem Zuchtziel."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aufgabe: Analysiere zwei Seeds derselben Art. Züchte eine weitere Generation und vergleiche deren Werte. Verbesserungen sind nicht garantiert."
+    }
+  ]
+}

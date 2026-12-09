@@ -1,0 +1,12 @@
+{
+  "name": "Crossing does not occur",
+  "category": "agrigenesis:help",
+  "icon": "agrigenesis:crop_sticks",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:crop_sticks",
+      "text": "Check that parents are sufficiently developed and the target crop sticks are empty and doubled. Check the desired crossing's requirements. Not every attempt produces a new species."
+    }
+  ]
+}

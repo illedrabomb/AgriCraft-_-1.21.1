@@ -1,0 +1,12 @@
+{
+  "name": "Missing genetic stats",
+  "category": "agrigenesis:help",
+  "icon": "agrigenesis:seed_analyzer",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:seed_analyzer",
+      "text": "Unanalyzed plants do not display genetic stats. Analyze the individual seed. A newly bred plant must be inspected again."
+    }
+  ]
+}

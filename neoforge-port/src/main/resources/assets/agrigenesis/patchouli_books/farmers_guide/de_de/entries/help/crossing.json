@@ -1,0 +1,12 @@
+{
+  "name": "Kreuzung bleibt aus",
+  "category": "agrigenesis:help",
+  "icon": "agrigenesis:crop_sticks",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:crop_sticks",
+      "text": "Prüfe, ob die Eltern ausreichend entwickelt sind und die Ziel-Crop-Sticks leer und doppelt sind. Kontrolliere die Bedingungen der gewünschten Kreuzung. Nicht jeder Versuch erzeugt eine neue Art."
+    }
+  ]
+}

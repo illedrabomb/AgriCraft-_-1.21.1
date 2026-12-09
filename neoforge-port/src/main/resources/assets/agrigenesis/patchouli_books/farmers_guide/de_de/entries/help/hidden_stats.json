@@ -1,0 +1,12 @@
+{
+  "name": "Genwerte fehlen",
+  "category": "agrigenesis:help",
+  "icon": "agrigenesis:seed_analyzer",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "agrigenesis:seed_analyzer",
+      "text": "Nicht analysierte Pflanzen zeigen keine Genwerte. Analysiere den jeweiligen Seed. Eine neue Kreuzung muss erneut untersucht werden."
+    }
+  ]
+}

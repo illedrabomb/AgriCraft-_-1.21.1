@@ -1,0 +1,12 @@
+{
+  "name": "Pflanze wächst nicht",
+  "category": "agrigenesis:help",
+  "icon": "minecraft:farmland",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:farmland",
+      "text": "Prüfe zuerst Boden und Licht. Beachte besondere Standortregeln sowie zusätzliche Umweltbedingungen. Die Anforderungen können durch Server-Datenpakete verändert werden."
+    }
+  ]
+}

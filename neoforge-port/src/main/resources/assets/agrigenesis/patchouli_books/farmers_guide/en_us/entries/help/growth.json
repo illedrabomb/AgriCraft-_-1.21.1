@@ -1,0 +1,12 @@
+{
+  "name": "Plant not growing",
+  "category": "agrigenesis:help",
+  "icon": "minecraft:farmland",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:farmland",
+      "text": "Check soil and light first. Consider special site rules and additional environmental conditions. Server datapacks can change requirements."
+    }
+  ]
+}
