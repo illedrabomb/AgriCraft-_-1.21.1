@@ -149,3 +149,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R10: Strohfüllung erhält Kollisionshöhe 12/16, Abbau gibt Erde und einen Weizen zurück (Explosionen mit Vanilla-survives_explosion), DE/EN Blockname ergänzt. Creative-Abbau und Interaktionspriorität noch prüfen; kein Build/Test.
 
 - Statische Review: Weizen durch Crop Sticks nur mit Shift als Füllmaterial behandeln. Beetwechsel bei belegten Crop Sticks vorläufig gesperrt, bis prospektive Feuchtigkeitsprüfung vorhanden ist. Kein Build/Test.
+
+- Review Materialtransaktion: bestehende Tests auf DRY und vier Bodentypen angepasst, neuer Stroh-Zyklus-Test für unveränderte Säure/Nährstoffe. commitTransfer zahlt erst nach Speicherung; Fehler nach Blockwechsel wirft weiterhin Exception, keine atomare Rollback-Garantie. Creative→Survival und reale Interaktionen offen. Tests nicht ausgeführt.

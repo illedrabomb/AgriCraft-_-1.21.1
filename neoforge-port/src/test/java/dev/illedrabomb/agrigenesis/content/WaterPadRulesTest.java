@@ -29,9 +29,20 @@ class WaterPadRulesTest {
         assertEquals(SoilChemistryRule.Humidity.WATERY,result.humidity());
         assertEquals(old.acidity(),result.acidity());
         assertEquals(old.nutrients(),result.nutrients());
-        var dry=new SoilChemistryAccess.Sample(SoilChemistryRule.Humidity.DAMP,wet.acidity(),wet.nutrients());
-        assertEquals(new SoilChemistryAccess.Sample(SoilChemistryRule.Humidity.DAMP,old.acidity(),old.nutrients()),
+        var dry=new SoilChemistryAccess.Sample(SoilChemistryRule.Humidity.DRY,wet.acidity(),wet.nutrients());
+        assertEquals(new SoilChemistryAccess.Sample(SoilChemistryRule.Humidity.DRY,old.acidity(),old.nutrients()),
                 WaterPadRules.afterTransfer(result,dry));
+    }
+    @Test void strawCyclePreservesChemistry() {
+        var dry = new SoilChemistryAccess.Sample(SoilChemistryRule.Humidity.DRY,
+                SoilChemistryRule.Acidity.NEUTRAL, SoilChemistryRule.Nutrients.LOW);
+        var damp = new SoilChemistryAccess.Sample(SoilChemistryRule.Humidity.DAMP,
+                SoilChemistryRule.Acidity.SLIGHTLY_ACIDIC, SoilChemistryRule.Nutrients.HIGH);
+        var filled = WaterPadRules.afterTransfer(dry,damp);
+        assertEquals(SoilChemistryRule.Humidity.DAMP,filled.humidity());
+        assertEquals(dry.acidity(),filled.acidity());
+        assertEquals(dry.nutrients(),filled.nutrients());
+        assertEquals(dry,WaterPadRules.afterTransfer(filled,dry));
     }
     @Test void cancelledOrMismatchedWorldChangeNeverPersistsOrPaysABucket() {
         var calls=new ArrayList<String>();
@@ -81,10 +92,11 @@ class WaterPadRulesTest {
         var loader=getClass().getClassLoader();
         try(var stream=loader.getResourceAsStream("data/agrigenesis/tags/block/farmland_soils.json")) {
             var json=JsonParser.parseReader(new InputStreamReader(stream,StandardCharsets.UTF_8)).getAsJsonObject();
-            assertEquals(3,json.getAsJsonArray("values").size());
+            assertEquals(4,json.getAsJsonArray("values").size());
             assertEquals("minecraft:farmland",json.getAsJsonArray("values").get(0).getAsString());
             assertEquals("agrigenesis:water_pad",json.getAsJsonArray("values").get(1).getAsString());
             assertEquals("agrigenesis:filled_water_pad",json.getAsJsonArray("values").get(2).getAsString());
+            assertEquals("agrigenesis:straw_pad",json.getAsJsonArray("values").get(3).getAsString());
         }
         for(String name:List.of("water_pad","filled_water_pad")) try(var stream=loader.getResourceAsStream("data/agrigenesis/loot_table/blocks/"+name+".json")) {
             var json=JsonParser.parseReader(new InputStreamReader(stream,StandardCharsets.UTF_8)).getAsJsonObject();
