@@ -93,3 +93,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R04: getrennte Darstellung der vom Server gelieferten Mutationsregelvarianten, mutationsspezifische Feuchte/Fluid-Regeln auch kompakt. Registry-/Sichtprüfung offen.
 
 - R03: mehrzeilige Wachstums- und Erntetooltips mit Basiswerten implementiert; Sichtprüfung offen.
+
+- Neuer 1.1-Auftrag: Jade, WTHIT und natives Crop-Stick-HUD zeigen Pflanzenname/Wachstum und nur bei analysiertem Seed Growth/Gain/Strength, sonst Nicht analysiert. Gemeinsame Präsentationslogik implementiert. Tests: leer, unanalysiert, analysiert, Handanalyzer, neu gekreuzt, Multiplayer, optionale Mods einzeln und zusammen. Kein Build/Test.

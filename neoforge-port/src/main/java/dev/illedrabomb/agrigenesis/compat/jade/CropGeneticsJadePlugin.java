@@ -41,12 +41,7 @@ public final class CropGeneticsJadePlugin implements IWailaPlugin {
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             if (!(accessor.getBlockEntity() instanceof CropSticksBlockEntity crop)) return;
-            Genome genome = crop.genome();
-            if (genome == null) return;
-            int total = crop.totalGrowthStages() > 0 ? crop.totalGrowthStages() : 8;
-            int stage = Math.max(0, Math.min(crop.growthStage(), total - 1));
-            tooltip.add(Component.translatable("overlay.agrigenesis.crop",
-                    CropSpeciesNames.label(genome.plantId()), stage, total - 1));
+            for (var line : dev.illedrabomb.agrigenesis.content.CropDisplayLines.lines(crop)) tooltip.add(line);
         }
 
         @Override

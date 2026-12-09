@@ -49,24 +49,18 @@ public final class CropInfoOverlay {
                 || !(minecraft.level.getBlockEntity(hit.getBlockPos()) instanceof CropSticksBlockEntity crop)) {
             return;
         }
-        Genome genome = crop.genome();
-        if (genome == null) return;
-
-        String id = genome.plantId();
-        Component label = CropSpeciesNames.label(id);
-        int total = crop.totalGrowthStages() > 0 ? crop.totalGrowthStages() : 8;
-        int stage = Math.max(0, Math.min(crop.growthStage(), total - 1));
-        // Report exact zero-based growth stages, matching /data diagnostics.
-        Component line = Component.translatable("overlay.agrigenesis.crop", label, stage, total - 1);
-        // Keep clear of the hotbar, hearts and hunger display. Long datapack
-        // species names must not draw past the GUI edge at small GUI scales.
+        var lines = dev.illedrabomb.agrigenesis.content.CropDisplayLines.lines(crop);
+        if (lines.isEmpty()) return;
         int maxWidth = Math.max(1, event.getGuiGraphics().guiWidth() - 16);
-        var visibleLines = minecraft.font.split(line, maxWidth);
-        if (visibleLines.isEmpty()) return;
-        int x = 8;
-        int y = Math.max(4, event.getGuiGraphics().guiHeight() - 72);
-        event.getGuiGraphics().drawString(
-                minecraft.font, visibleLines.get(0), x, y, 0xFFFFFF, true);
+        var visible = new java.util.ArrayList<net.minecraft.util.FormattedCharSequence>();
+        for (var line : lines) visible.addAll(minecraft.font.split(line, maxWidth));
+        int bottom = Math.max(4, event.getGuiGraphics().guiHeight() - 62);
+        int y = Math.max(4, bottom - visible.size() * 10);
+        for (var line : visible) {
+            if (y + 9 > bottom) break;
+            event.getGuiGraphics().drawString(minecraft.font, line, 8, y, 0xFFFFFF, true);
+            y += 10;
+        }
     }
 
 }
