@@ -21,7 +21,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
  * Keep the small native line visible beside them until an actual integration
  * explicitly replaces it, without accessing their internals.
  *
- * Never render the stored genome's individual gene values here.
+ * Render gene values only through the shared analysis disclosure policy.
  */
 @EventBusSubscriber(modid = CropGeneticsMod.MOD_ID, value = Dist.CLIENT)
 public final class CropInfoOverlay {
@@ -51,14 +51,17 @@ public final class CropInfoOverlay {
         }
         var lines = dev.illedrabomb.agrigenesis.content.CropDisplayLines.lines(crop);
         if (lines.isEmpty()) return;
-        int maxWidth = Math.max(1, event.getGuiGraphics().guiWidth() - 16);
+        var seedIcon = CropDisplaySeed.icon(crop);
+        int textX = seedIcon.isEmpty() ? 8 : 28;
+        int maxWidth = Math.max(1, event.getGuiGraphics().guiWidth() - textX - 8);
         var visible = new java.util.ArrayList<net.minecraft.util.FormattedCharSequence>();
         for (var line : lines) visible.addAll(minecraft.font.split(line, maxWidth));
         int bottom = Math.max(4, event.getGuiGraphics().guiHeight() - 62);
         int y = Math.max(4, bottom - visible.size() * 10);
+        if (!seedIcon.isEmpty() && y + 16 <= bottom) event.getGuiGraphics().renderItem(seedIcon, 8, y);
         for (var line : visible) {
             if (y + 9 > bottom) break;
-            event.getGuiGraphics().drawString(minecraft.font, line, 8, y, 0xFFFFFF, true);
+            event.getGuiGraphics().drawString(minecraft.font, line, textX, y, 0xFFFFFF, true);
             y += 10;
         }
     }

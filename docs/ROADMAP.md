@@ -95,3 +95,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R03: mehrzeilige Wachstums- und Erntetooltips mit Basiswerten implementiert; Sichtprüfung offen.
 
 - Neuer 1.1-Auftrag: Jade, WTHIT und natives Crop-Stick-HUD zeigen Pflanzenname/Wachstum und nur bei analysiertem Seed Growth/Gain/Strength, sonst Nicht analysiert. Gemeinsame Präsentationslogik implementiert. Tests: leer, unanalysiert, analysiert, Handanalyzer, neu gekreuzt, Multiplayer, optionale Mods einzeln und zusammen. Kein Build/Test.
+
+- Crop-Stick-HUD: Saatgut-Icon aus serverseitig synchronisiertem Artenkatalog, generischer Genetic Seed als Fallback. Kein OriginalSeed-NBT übertragen; Icon repräsentiert Art, nicht historische Herkunft. Jade/WTHIT Item-Elemente noch API-seitig zu prüfen. Kein Build/Test.
