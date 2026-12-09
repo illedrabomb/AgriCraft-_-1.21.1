@@ -31,9 +31,10 @@ public final class VanillaResearchBookScreen extends Screen {
 
     private VanillaResearchBookScreen(ItemStack book) {
         super(book.getHoverName());
-        discoveries = ResearchBookData.discovered(book);
+        var snapshot = dev.illedrabomb.agrigenesis.content.ResearchBookSnapshot.from(book);
+        discoveries = snapshot.discoveries();
         unlocked = Set.copyOf(discoveries);
-        mutations = ResearchBookData.knownMutations(book);
+        mutations = snapshot.mutations();
     }
     public static void open(ItemStack book) {
         Minecraft.getInstance().setScreen(new VanillaResearchBookScreen(book.copy()));
