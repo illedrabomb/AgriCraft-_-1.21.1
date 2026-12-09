@@ -256,5 +256,6 @@
   "screen.agrigenesis.research.base_chance": "Declared drop chance: %s",
   "screen.agrigenesis.research.base_note": "Actual harvest may differ.",
   "book.agrigenesis.farmers_guide": "AgriGenesis – Farmer's Guide",
-  "book.agrigenesis.farmers_guide.landing": "Learn the basics of AgriGenesis."
+  "book.agrigenesis.farmers_guide.landing": "Learn the basics of AgriGenesis.",
+  "block.agrigenesis.straw_pad": "Straw Bed"
 }

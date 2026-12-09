@@ -145,3 +145,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R10: Strohbeet als Block straw_pad registriert, Modell, DAMP-Profil, farmland_soils und Pflanzenversatz -0.25 ergänzt; Eimerinteraktion blockiert. Noch keine Survival-Bedienung, Loot, Kollisionsanpassung oder Übersetzung; kein Build/Test.
 
 - R10 Bedienung: 1 Weizen auf leeres Beet, Shift-Rechtsklick mit leerer Hand auf Strohbeet zur Rückgewinnung; Creative ohne Materialtausch. Vorhandene Bodenchemie und deklarierter Pflanzboden geprüft. Keine Prüfung sämtlicher Feuchtigkeitsanforderungen beim Wechsel; Loot, Crop-Stick-Interaktionspriorität, Kollisionsform und Tests offen.
+
+- R10: Strohfüllung erhält Kollisionshöhe 12/16, Abbau gibt Erde und einen Weizen zurück (Explosionen mit Vanilla-survives_explosion), DE/EN Blockname ergänzt. Creative-Abbau und Interaktionspriorität noch prüfen; kein Build/Test.

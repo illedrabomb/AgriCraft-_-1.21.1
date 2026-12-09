@@ -256,5 +256,6 @@
   "screen.agrigenesis.research.base_chance": "Deklarierte Drop-Chance: %s",
   "screen.agrigenesis.research.base_note": "Tatsächliche Ernte kann abweichen.",
   "book.agrigenesis.farmers_guide": "AgriGenesis – Handbuch der Pflanzenzüchtung",
-  "book.agrigenesis.farmers_guide.landing": "Lerne die Grundlagen von AgriGenesis."
+  "book.agrigenesis.farmers_guide.landing": "Lerne die Grundlagen von AgriGenesis.",
+  "block.agrigenesis.straw_pad": "Strohbeet"
 }

@@ -33,6 +33,7 @@ public final class WaterPadBlock extends Block {
     private static final VoxelShape COLLISION = Shapes.or(box(0,0,0,16,8,16),
             box(0,8,0,1,15,16),box(15,8,0,16,15,16),box(1,8,0,15,15,1),box(1,8,15,15,15,16));
     private static final MapCodec<WaterPadBlock> STRAW_CODEC = simpleCodec(p -> new WaterPadBlock(p, false, true));
+    private static final VoxelShape STRAW_COLLISION = Shapes.or(COLLISION, box(1,8,1,15,12,15));
     private final boolean filled;
     private final boolean straw;
     public WaterPadBlock(Properties properties, boolean filled) { this(properties, filled, false); }
@@ -66,7 +67,7 @@ public final class WaterPadBlock extends Block {
     }
 
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return OUTLINE; }
-    @Override protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return COLLISION; }
+    @Override protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return straw ? STRAW_COLLISION : COLLISION; }
     @Override public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) { return new ItemStack(Blocks.DIRT); }
 
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
