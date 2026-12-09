@@ -26,6 +26,7 @@ public final class CropCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(CropItems.CROP_STICKS.get());
                         output.accept(CropItems.SEED_ANALYZER.get());
+                        output.accept(CropItems.EXPERIMENTAL_ANALYZER.get());
                         output.accept(CropItems.SEED_CHEST.get());
                         output.accept(CropItems.SEED_JOURNAL.get());
                         output.accept(CropItems.SOIL_PROBE.get());

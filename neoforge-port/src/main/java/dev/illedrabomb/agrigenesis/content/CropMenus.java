@@ -23,6 +23,10 @@ public final class CropMenus {
             MENUS.register("seed_analyzer_chest", () ->
                     new MenuType<>(SeedAnalyzerCombinedMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<ExperimentalAnalyzerMenu>> EXPERIMENTAL_ANALYZER =
+            MENUS.register("experimental_analyzer", () ->
+                    new MenuType<>(ExperimentalAnalyzerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
     public static void register(IEventBus bus) {
         MENUS.register(bus);
     }

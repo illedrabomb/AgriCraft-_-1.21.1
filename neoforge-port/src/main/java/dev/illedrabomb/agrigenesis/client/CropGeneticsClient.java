@@ -74,6 +74,7 @@ public final class CropGeneticsClient {
 
     @SubscribeEvent
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(CropMenus.EXPERIMENTAL_ANALYZER.get(), ExperimentalAnalyzerScreen::new);
         event.<SeedAnalyzerStandaloneMenu, ClassicSeedAnalyzerScreen<SeedAnalyzerStandaloneMenu>>register(CropMenus.ANALYZER.get(),
                 (menu, inventory, title) -> new ClassicSeedAnalyzerScreen<>(menu, inventory, title, false));
         event.<SeedAnalyzerCombinedMenu, ClassicSeedAnalyzerScreen<SeedAnalyzerCombinedMenu>>register(CropMenus.ANALYZER_CHEST.get(),

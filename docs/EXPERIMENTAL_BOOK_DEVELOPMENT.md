@@ -12,3 +12,6 @@ Erstes Teilpaket: isolierte Slot-Traversierung ExperimentalBookBatch und drei JU
 - Vier Bücher, unterschiedliche Forschungsstände, leere Slots, fremde Items, wiederholte Analyse, letzter Slot, Shift-Klick, Schließen/Entnahme, Multiplayer, Neustart, Config aus, ohne Patchouli.
 - Altes Journal und Analyzer unverändert prüfen.
 - Vor Build/Test Nutzerfreigabe einholen; vor JAR-Auslieferung Versionsregel beachten.
+
+## Zweites Teilpaket
+Portables Kreativ-Item, eigenes Menü und einfache GUI, vier Buchslots, serverseitige Config (Entwicklungsdefault true), vorhandene Journal-Stacks als erste Testadapter. Kein Rezept. Inventar nur für Menüsession, Rückgabe beim Schließen; Shift-Klick bewusst deaktiviert. Item bleibt registriert und im Kreativtab sichtbar, auch wenn Config aus; Benutzung serverseitig gesperrt. Neue Buchtypen und Patchouli noch nicht implementiert. Statische Prüfung, kein Build. Prüfen: Slot-Sync bei Normal-/Kreativklick, Rückgabe bei Disconnect/Tod, Config aus während Sitzung, JEI, dedizierter Server, Modell und Übersetzungen.

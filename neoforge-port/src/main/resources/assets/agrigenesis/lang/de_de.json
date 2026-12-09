@@ -229,5 +229,7 @@
   "screen.agrigenesis.journal.chapter.1": "Gene",
   "screen.agrigenesis.journal.chapter.2": "Zucht",
   "screen.agrigenesis.journal.chapter.3": "Anzeige",
-  "screen.agrigenesis.journal.chapter.4": "Boden"
+  "screen.agrigenesis.journal.chapter.4": "Boden",
+  "item.agrigenesis.experimental_analyzer": "Experimenteller Analyzer",
+  "container.agrigenesis.experimental_analyzer": "Experimenteller Analyzer"
 }

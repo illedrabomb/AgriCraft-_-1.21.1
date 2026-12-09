@@ -14,6 +14,8 @@ public final class CropBalanceConfig {
     public static final ModConfigSpec.DoubleValue GOURD_FRUIT_CHANCE_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue HARVEST_DROP_MULTIPLIER;
 
+    public static final ModConfigSpec.BooleanValue ENABLE_EXPERIMENTAL_ANALYZER;
+
     private CropBalanceConfig() {}
 
     static {
@@ -50,6 +52,12 @@ public final class CropBalanceConfig {
                 "Each different product remains limited to one stack (at most 64).",
                 "0 disables produce drops; does not suppress seed recovery or Crop Sticks.")
                 .defineInRange("dropMultiplier", 1.0D, 0.0D, 64.0D);
+        b.pop();
+        b.push("experimental");
+        ENABLE_EXPERIMENTAL_ANALYZER = b.comment(
+                "Development only: allow creative players to open the experimental analyzer.",
+                "Set default to false before release.")
+                .define("enableExperimentalAnalyzer", true);
         b.pop();
         SPEC = b.build();
     }
