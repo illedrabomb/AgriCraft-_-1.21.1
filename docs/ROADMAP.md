@@ -89,3 +89,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R03/R04: klick-/ziehbare Scrollleisten und Namens-Tooltips im neuen Vanilla-Buch/Fallback implementiert; Sicht- und Eingabetests offen.
 
 - R04: kompakte Ergebnisbedingungen mit anklickbarer Vollansicht; getrennte Mutationsregelvarianten und Sichtprüfung der Kartendichte offen.
+
+- R04: getrennte Darstellung der vom Server gelieferten Mutationsregelvarianten, mutationsspezifische Feuchte/Fluid-Regeln auch kompakt. Registry-/Sichtprüfung offen.

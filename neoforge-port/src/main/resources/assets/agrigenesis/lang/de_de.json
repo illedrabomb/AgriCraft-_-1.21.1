@@ -247,5 +247,8 @@
   "screen.agrigenesis.research.stages": "Wachstumsstadien: %s",
   "screen.agrigenesis.research.more": "[+] Alle Bedingungen",
   "screen.agrigenesis.research.less": "[-] Weniger anzeigen",
-  "screen.agrigenesis.research.humidity_unspecified": "Feuchtigkeit: nicht festgelegt"
+  "screen.agrigenesis.research.humidity_unspecified": "Feuchtigkeit: nicht festgelegt",
+  "screen.agrigenesis.research.breeding_variants": "Kreuzungsvarianten: %s",
+  "screen.agrigenesis.research.variant": "Variante %s",
+  "screen.agrigenesis.research.breeding_unavailable": "Kreuzungsdetails nicht verfügbar"
 }

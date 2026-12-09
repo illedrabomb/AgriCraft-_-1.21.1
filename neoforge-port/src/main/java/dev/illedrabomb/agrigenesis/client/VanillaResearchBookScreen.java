@@ -238,15 +238,39 @@ public final class VanillaResearchBookScreen extends Screen {
                 for (String child : group.children()) {
                     List<Component> lines = new ArrayList<>(compactConditions(view, child));
                     String key = detailKey(group, child);
-                    if (expanded.contains(key)) {
+                    boolean showAll = expanded.contains(key);
+                    if (showAll) {
                         lines.clear();
                         lines.addAll(conditions(view, child));
-                    if (view != null && unlocked.contains(group.parents().a()) && unlocked.contains(group.parents().b())) {
-                        for (var m : view.mutations()) {
-                            if (m.childPlantId().equals(child) && ResearchCrossingGroups.Parents.of(m.parentA(), m.parentB()).equals(group.parents()))
-                                lines.addAll(PlantConditionsText.extraLines(m));
-                        }
                     }
+                    if (view != null && unlocked.contains(group.parents().a()) && unlocked.contains(group.parents().b())) {
+                        var variants = view.mutations().stream()
+                                .filter(m -> m.childPlantId().equals(child) && m.matchesParents(group.parents().a(), group.parents().b()))
+                                .toList();
+                        if (!variants.isEmpty()) {
+                            lines.add(Component.translatable("screen.agrigenesis.research.breeding_variants", variants.size()));
+                            int number = 0;
+                            for (var variant : variants) {
+                                number++;
+                                if (showAll) {
+                                    lines.add(Component.translatable("screen.agrigenesis.research.variant", number));
+                                    lines.addAll(PlantConditionsText.extraLines(variant));
+                                } else {
+                                    var humidity = variant.soilChemistry().humidity();
+                                    var fluid = variant.environment().fluidId();
+                                    if (humidity.isPresent() || fluid.isPresent()) {
+                                        lines.add(Component.translatable("screen.agrigenesis.research.variant", number));
+                                        humidity.ifPresent(h -> lines.add(Component.translatable(
+                                                "jei.agrigenesis.conditions.humidity", h.category(), h.comparison().name(), h.toleranceFactor())));
+                                        fluid.ifPresent(id -> lines.add(Component.translatable("jei.agrigenesis.conditions.fluid", id)));
+                                    }
+                                }
+                            }
+                        } else {
+                            lines.add(Component.translatable("screen.agrigenesis.research.breeding_unavailable"));
+                        }
+                    } else {
+                        lines.add(Component.translatable("screen.agrigenesis.research.breeding_unavailable"));
                     }
                     lines.add(Component.translatable(expanded.contains(key)
                             ? "screen.agrigenesis.research.less" : "screen.agrigenesis.research.more"));

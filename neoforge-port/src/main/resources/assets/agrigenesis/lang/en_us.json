@@ -247,5 +247,8 @@
   "screen.agrigenesis.research.stages": "Growth stages: %s",
   "screen.agrigenesis.research.more": "[+] All conditions",
   "screen.agrigenesis.research.less": "[-] Show less",
-  "screen.agrigenesis.research.humidity_unspecified": "Humidity: unspecified"
+  "screen.agrigenesis.research.humidity_unspecified": "Humidity: unspecified",
+  "screen.agrigenesis.research.breeding_variants": "Breeding variants: %s",
+  "screen.agrigenesis.research.variant": "Variant %s",
+  "screen.agrigenesis.research.breeding_unavailable": "Breeding details unavailable"
 }
