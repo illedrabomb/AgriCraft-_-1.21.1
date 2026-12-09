@@ -9,17 +9,17 @@ Stand: 2026-12-09. Ziel: Minecraft 1.21.1 / NeoForge. Nutzer meldet 1.0 veröffe
 - Raus (nicht für 1.1, im Backlog behalten): R05, R08, R11–R15, R17–R26.
 - R08 ist als separates Arbeitspaket zurückgestellt. Die für R06/R07 erforderliche Mindestvalidierung bleibt eine offene Freigabefrage; keine Tests ohne Nutzerfreigabe und keine ungetestete Funktion als geprüft kennzeichnen.
 - Keine neue Add-on-Entwicklung für 1.1 eingeplant. R16 ist nicht freigegeben, bis entschieden.
-- Bestehendes Journal bleibt unverändert; neues Buch nur parallel. Diese Nutzerpräzisierung hat Vorrang vor älteren Migrationsideen im Buch-TODO.
+- Bestehendes Journal bleibt unverändert; zwei neue Bücher parallel (Patchouli und eigenes Vanilla-Buch), insgesamt drei Buchvarianten. Diese Nutzerpräzisierung hat Vorrang vor älteren Migrationsideen im Buch-TODO.
 - Die folgenden fachlichen Abschnitte bleiben als Quellen- und Aufgabenstruktur erhalten; die expliziten Prioritätsmarkierungen haben Vorrang.
 
 ## Buch, Wasserbeete, Genetik und neue Add-ons
 ### Buch und Tutorials
-- [ ] R01 [P2] Patchouli als Option für ein zusätzliches Buch (alternativ eigene Implementierung): Kompatibilität, Gestaltung, Übersetzungen, Abhängigkeit und Paketgröße prüfen.
+- [ ] R01 [P2] Zusätzliches Patchouli-Buch parallel zum neuen eigenen Vanilla-Buch entwickeln: Kompatibilität, Gestaltung, Übersetzungen, Abhängigkeit und Paketgröße prüfen.
 - [ ] R02 [P1] Bestehendes Journal unverändert parallel erhalten; neues Buch separat entwickeln, Entdeckungen und verdeckte Rezepte ohne Informationsleck oder Datenverlust behandeln.
-- [ ] R03 [P1] Neues Buch parallel entwickeln: Patchouli oder eigenes Buch auf Grundlage des aktuellen Designs. Bedienung/Bilder vergleichen; keine Ablösung oder Migration des bestehenden Journals für 1.1.
+- [ ] R03 [P1] Zwei neue Bücher gleichzeitig entwickeln: Patchouli-Buch und eigenes Vanilla-Buch auf Grundlage des aktuellen Designs. Bedienung/Bilder vergleichen; keine Ablösung oder Migration des bestehenden Journals für 1.1.
 - [ ] R04 [P2] Mehrere mögliche Kinder pro Elternpaar erklären; Chancen nur korrekt unter Bedingungsfiltern und sequentieller Prüfung darstellen.
 - [ ] R05 [RAUS – später] Ponder-Unterstützung prüfen (Nutzer nennt „Pownder“; genaue Bezeichnung und Umfang bestätigen).
-- [ ] R28 [UNENTSCHIEDEN] Experimenteller Analyzer als per Config freischaltbares Kreativ-Item mit drei oder vier Buch-Slots für parallele Buchtests. Slotzahl, Config-Typ, genaue Analyse-/Synchronisationslogik und Priorität noch festlegen; regulären Analyzer unverändert lassen.
+- [ ] R28 [UNENTSCHIEDEN] Experimenteller Analyzer als per Config freischaltbares Kreativ-Item mit drei oder vier Buch-Slots für parallele Buchtests. Während der Entwicklung dauerhaft verfügbar (Entwicklungsprofil aktiviert); regulären Analyzer unverändert lassen. Slotzahl, Config-Typ, genaue Analyse-/Synchronisationslogik und Priorität noch festlegen.
 Quelle: Nutzerpräzisierung 09.12.; [Buch-TODO](TODO_V1_1_BOOK.md), Nutzerauftrag 09.12.
 
 ### Wasserbeete
@@ -59,7 +59,7 @@ Quellen: [Projektstatus](PROJECT_STATUS.md), [Add-on-Plan](ADDON_EXTRACTION_PLAN
 ## Infrastruktur und Release-Nachweise (separat)
 - [ ] R25 [RAUS – später] Ponytail: Lizenz prüfen, projektspezifisch installieren, AGENTS ergänzen, Codex-Erkennung testen/dokumentieren; keine globale Installation.
 - [ ] R26 [RAUS – später] Automatische Agenten-/Tracker-Anbindung (historischer README-Stand; aktuellen Stand prüfen).
-- [ ] R27 [P2] Asset-Herkunft, Release-Commit/Hashes und Spielprüfung nach Namespace-Wechsel abgleichen; keine bereits bestandenen Tests ohne Grund wiederholen.
+- [ ] R27 [P2] Release-Check: experimentellen Analyzer in ausgelieferter Standard-Config auf false setzen und deaktivierten Zustand prüfen. Asset-Herkunft, Release-Commit/Hashes und Spielprüfung nach Namespace-Wechsel abgleichen; keine bereits bestandenen Tests ohne Grund wiederholen.
 Quellen: TODO.md und README.md auf master, [Schnelleinstieg](AI_START_HERE.md).
 
 ## Pflege
