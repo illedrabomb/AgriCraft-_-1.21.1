@@ -37,6 +37,28 @@ public final class WaterPadBlock extends Block {
     @Override protected MapCodec<? extends Block> codec() { return filled ? FULL_CODEC : EMPTY_CODEC; }
     public static boolean isPad(BlockState state) { return state.getBlock() instanceof WaterPadBlock; }
     public static boolean isFilled(BlockState state) { return state.getBlock() instanceof WaterPadBlock pad && pad.filled; }
+    @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+        super.onPlace(state, level, pos, oldState, moved);
+        if (filled && level instanceof ServerLevel server) {
+            WaterPadIrrigation.hydrateFarmland(server, pos);
+            server.scheduleTick(pos, this, 20);
+        }
+    }
+
+    @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (!filled) return;
+        WaterPadIrrigation.hydrateFarmland(level, pos);
+        level.scheduleTick(pos, this, 20);
+    }
+
+    // Existing pads in older saves may not yet have a scheduled tick.
+    @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (filled) {
+            WaterPadIrrigation.hydrateFarmland(level, pos);
+            level.scheduleTick(pos, this, 20);
+        }
+    }
+
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return OUTLINE; }
     @Override protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return COLLISION; }
     @Override public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) { return new ItemStack(Blocks.DIRT); }

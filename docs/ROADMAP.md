@@ -135,3 +135,5 @@ Diese Roadmap ist die zentrale Aufgabenübersicht. Codex und ChatGPT sollen neue
 - R09: Pflanzenrenderer auf leeren und gefüllten Water Pads um 8/16 Block abgesenkt, einschließlich internem Kürbis/Melonenfruchtmodell. Blockposition, Crop-Stick-Modell und Gameplay unverändert. Sichtbarkeit unter Wasser, Licht und Frustum-Culling im Spiel prüfen; kein Build/Test.
 
 - R06/R07 Teil 1: reversible AgriGenesis-Feuchtigkeitswirkung mindestens WET für sechs explizite Vanilla-Bodentypen, acht Nachbarn auf gleicher Höhe, nur gefüllte Pads, keine Chunkloads oder gespeicherten Overrides. Vanilla-Farmland-MOISTURE-Anbindung noch offen. Radius/Diagonalen und Bodenauswahl vor Release bestätigen; kein Build/Test.
+
+- R06/R07 Teil 2: gefüllte Water Pads setzen benachbarten Vanilla-Acker bei Platzierung und alle 20 Ticks auf MOISTURE=7; RandomTick startet ältere Pads ohne geplanten Tick. Keine Flüssigkeit, keine Erdumwandlung, keine Chunkloads. Nach Entleerung normale Vanilla-Trocknung. Zwischenzeitliche Vanilla-Trocknung, hohe randomTickSpeed, Altwelten und Performance prüfen. Kein Build/Test.
