@@ -1,0 +1,11 @@
+{
+  "name": "Research basics",
+  "category": "agrigenesis:research",
+  "icon": "agrigenesis:seed_analyzer",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Insert this journal and a seed into the experimental analyzer. Discoveries belong to the individual journal."
+    }
+  ]
+}

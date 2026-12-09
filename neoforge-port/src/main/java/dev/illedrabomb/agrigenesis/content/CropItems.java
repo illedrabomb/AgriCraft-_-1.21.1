@@ -27,6 +27,9 @@ public final class CropItems {
     public static final DeferredItem<SeedJournalItem> SEED_JOURNAL =
             ITEMS.registerItem("seed_journal", SeedJournalItem::new);
 
+    public static final DeferredItem<PatchouliResearchBookItem> PATCHOULI_RESEARCH_BOOK =
+            ITEMS.registerItem("patchouli_research_book", PatchouliResearchBookItem::new);
+
     public static final DeferredItem<VanillaResearchBookItem> VANILLA_RESEARCH_BOOK =
             ITEMS.registerItem("vanilla_research_book", VanillaResearchBookItem::new);
 

@@ -232,5 +232,8 @@
   "screen.agrigenesis.journal.chapter.4": "Soil",
   "block.agrigenesis.experimental_analyzer": "Experimental Analyzer",
   "container.agrigenesis.experimental_analyzer": "Experimental Analyzer",
-  "item.agrigenesis.vanilla_research_book": "Research Journal (Experimental)"
+  "item.agrigenesis.vanilla_research_book": "Research Journal (Experimental)",
+  "item.agrigenesis.patchouli_research_book": "Research Journal (Patchouli)",
+  "message.agrigenesis.patchouli_missing": "Patchouli is not installed.",
+  "book.agrigenesis.patchouli_landing": "Experimental research journal. Discover plants with the analyzer."
 }

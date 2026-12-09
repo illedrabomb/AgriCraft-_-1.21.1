@@ -1,0 +1,11 @@
+{
+  "name": "Grundlagen der Forschung",
+  "category": "agrigenesis:research",
+  "icon": "agrigenesis:seed_analyzer",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lege dieses Journal und Saatgut in den experimentellen Analyzer. Entdeckungen gehören zum jeweiligen Buch."
+    }
+  ]
+}
