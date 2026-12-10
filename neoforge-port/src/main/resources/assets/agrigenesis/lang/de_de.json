@@ -190,8 +190,8 @@
   "screen.agrigenesis.guide_4_1": "Saat in Nebenhand, Prüfer in Haupthand: Ist- und Sollwerte vergleichen. Das Lesen verbraucht nichts und erntet die Pflanze nicht. G kennzeichnet genetische Saat im Inventar.",
   "screen.agrigenesis.guide_4_2": "Feuchtigkeit steigt von sehr trocken über trocken, feucht und nass bis sehr nass und überflutet. Säure reicht von stark sauer über neutral bis stark basisch.",
   "screen.agrigenesis.guide_4_3": "Nährstoffe reichen von keinen bis sehr hoch. Jede Pflanze hat eigene Sollwerte. Robustheit kann Grenzen abschwächen, verändert aber den Boden nicht.",
-  "screen.agrigenesis.guide_4_4": "Wasserbeet: Erde hacken, dann auf freiem Acker schleichen + Schaufel. Wassereimer füllt, leerer Eimer entleert, auch durch Crop Sticks.",
-  "screen.agrigenesis.guide_4_5": "Volles Beet: sehr nass. Leeres Beet: feucht. Normaler Acker unter Crop Sticks wird höchstens nass. Wassereimer auf Crop Sticks erhöht bei geeignetem Boden die Feuchtigkeit, Knochenmehl erhöht die Nährstoffe, wenn die Pflanze dadurch nicht wächst. Säure lässt sich derzeit nicht gezielt behandeln; mit dem Bodenprüfer erneut messen.",
+  "screen.agrigenesis.guide_4_4": "Mit Schaufel und Schleichen auf freiem Acker ein trockenes Beet erzeugen. Ein Wassereimer füllt es mit Wasser; Weizen füllt ein leeres Beet mit Stroh.",
+  "screen.agrigenesis.guide_4_5": "Ein volles Wasserbeet bewässert die acht benachbarten Äcker. Ein leerer Eimer entfernt das Wasser; mit leeren Händen und Schleichen wird Stroh entfernt. Eine Pflanze kann ungeeignete Wechsel verhindern. Crop Sticks und passende Samen auf das Beet setzen.",
   "screen.agrigenesis.journal.progress": "Zuchten entdeckt: %s / %s",
   "screen.agrigenesis.journal.search": "Sichtbare Pflanzen suchen ...",
   "screen.agrigenesis.journal.no_match": "Keine sichtbaren Treffer.",
@@ -267,5 +267,7 @@
   "message.agrigenesis.experimental_analyzer.disabled": "Experimenteller Analyzer deaktiviert: experimental.enableExperimentalAnalyzer",
   "message.agrigenesis.experimental_analyzer.missing_inventory": "Das Inventar des experimentellen Analyzers fehlt.",
   "message.agrigenesis.experimental_analyzer.open_failed": "Der experimentelle Analyzer konnte sein Menü nicht öffnen.",
-  "screen.agrigenesis.research.empty_help": "Lege dieses Buch mit Saatgut in den Analyzer, um Pflanzen zu entdecken."
+  "screen.agrigenesis.research.empty_help": "Lege dieses Buch mit Saatgut in den Analyzer, um Pflanzen zu entdecken.",
+  "jei.agrigenesis.water_pad_help": "Mit Schaufel und Schleichen auf freiem Acker ein trockenes Beet erzeugen. Mit Wassereimer füllen oder mit Weizen Stroh einlegen. Wasser mit leerem Eimer entfernen; Stroh mit leeren Händen und Schleichen entnehmen. Ein volles Wasserbeet bewässert benachbarten Acker. Pflanzen müssen zum Beet passen; eine Pflanze kann einen ungeeigneten Wechsel verhindern.",
+  "screen.agrigenesis.research.children_count": "Kinder: %s"
 }

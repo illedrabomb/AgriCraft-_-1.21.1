@@ -16,9 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CropGrowthUtilMixin {
     @Inject(method = "isBoostableCrop(Lnet/minecraft/world/level/block/state/BlockState;)Z",
             at = @At("RETURN"), cancellable = true, remap = false, require = 1)
-    private static void agrigenesis$allowPlantedSticks(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+    private static void agrigenesis$allowCropAndCrossingSticks(BlockState state, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ() && state.getBlock() instanceof CropSticksBlock
-                && state.getValue(CropSticksBlock.PLANTED) && state.isRandomlyTicking()) {
+                && WateringGrowthThrottle.eligible(state.getValue(CropSticksBlock.PLANTED),
+                        state.getValue(CropSticksBlock.CROSS)) && state.isRandomlyTicking()) {
             cir.setReturnValue(true);
         }
     }

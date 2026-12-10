@@ -139,7 +139,7 @@
   "screen.agrigenesis.journal.select_help": "Select a discovered plant: all offspring recipes are counted; unknown combinations appear as plant + ??? → ???.",
   "screen.agrigenesis.journal.recipe_setup": "Place mature parents in single sticks directly beside empty double sticks. Wait for random offspring. Analyze its seed. A new species starts with no more than 4 per gene.",
   "screen.agrigenesis.journal.site_note": "Site requirements still apply.",
-  "screen.agrigenesis.journal.offspring_count": "Offspring recipes: %s",
+  "screen.agrigenesis.journal.offspring_count": "Children: %s",
   "screen.agrigenesis.journal.offspring_pending": "Offspring recipes: …",
   "screen.agrigenesis.journal.hidden_species": "???",
   "screen.agrigenesis.journal.return_plant": "Back to plant",
@@ -190,8 +190,8 @@
   "screen.agrigenesis.guide_4_1": "Hold a seed in the offhand and the probe in the main hand to compare requirements. Reading consumes nothing and never harvests the crop. G marks genetic seeds in inventory.",
   "screen.agrigenesis.guide_4_2": "Humidity increases from arid, dry, damp and wet to watery and flooded. Acidity ranges from highly acidic through neutral to highly alkaline.",
   "screen.agrigenesis.guide_4_3": "Nutrients range from none to very high. Each plant has its own preferred values. Strength may soften the displayed limits; it does not change the soil.",
-  "screen.agrigenesis.guide_4_4": "For a water bed: till dirt, then sneak + shovel on clear farmland. A water bucket fills it; an empty bucket drains it, even through Crop Sticks.",
-  "screen.agrigenesis.guide_4_5": "Filled bed: watery. Empty bed: damp. Ordinary farmland under Crop Sticks is at most wet. A water bucket on Crop Sticks raises humidity on suitable soil; bone meal raises nutrients if the plant does not grow from it. Acidity has no targeted treatment yet; check again with the Soil Probe.",
+  "screen.agrigenesis.guide_4_4": "Use a shovel while sneaking on clear farmland to make a dry bed. Fill it with a water bucket, or add wheat to an empty bed for straw.",
+  "screen.agrigenesis.guide_4_5": "A filled water bed waters the eight neighboring farmland blocks. Use an empty bucket to drain it; sneak with empty hands to remove straw. A plant can prevent an unsuitable change. Use Crop Sticks and a seed suited to the bed.",
   "screen.agrigenesis.journal.progress": "Breeding recipes discovered: %s / %s",
   "screen.agrigenesis.journal.search": "Search visible plants ...",
   "screen.agrigenesis.journal.no_match": "No visible matches.",
@@ -267,5 +267,7 @@
   "message.agrigenesis.experimental_analyzer.disabled": "Experimental analyzer disabled: experimental.enableExperimentalAnalyzer",
   "message.agrigenesis.experimental_analyzer.missing_inventory": "The experimental analyzer inventory is missing.",
   "message.agrigenesis.experimental_analyzer.open_failed": "The experimental analyzer could not open its menu.",
-  "screen.agrigenesis.research.empty_help": "Place this book and seeds in the analyzer to discover plants."
+  "screen.agrigenesis.research.empty_help": "Place this book and seeds in the analyzer to discover plants.",
+  "jei.agrigenesis.water_pad_help": "Sneak and use a shovel on clear farmland to make a dry bed. Fill it with a water bucket or add wheat for straw. Drain water with an empty bucket; sneak with empty hands to remove straw. A filled water bed waters adjacent farmland. Crop Sticks need a plant suited to the bed; a plant may prevent an unsuitable change.",
+  "screen.agrigenesis.research.children_count": "Children: %s"
 }

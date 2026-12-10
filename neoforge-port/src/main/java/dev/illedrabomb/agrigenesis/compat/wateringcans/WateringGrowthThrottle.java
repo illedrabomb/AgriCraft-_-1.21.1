@@ -4,6 +4,11 @@ package dev.illedrabomb.agrigenesis.compat.wateringcans;
 public final class WateringGrowthThrottle {
     private WateringGrowthThrottle() {}
 
+    /** Empty single sticks are excluded; crossing sticks use the normal breeding tick. */
+    public static boolean eligible(boolean planted, boolean crossing) {
+        return planted || crossing;
+    }
+
     public static boolean allow(int randomValue) {
         return randomValue == 0;
     }

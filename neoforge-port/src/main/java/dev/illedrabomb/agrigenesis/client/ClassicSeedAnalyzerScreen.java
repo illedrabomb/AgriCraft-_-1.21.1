@@ -3,6 +3,9 @@ package dev.illedrabomb.agrigenesis.client;
 import dev.illedrabomb.agrigenesis.CropGeneticsMod;
 import dev.illedrabomb.agrigenesis.content.CropComponents;
 import dev.illedrabomb.agrigenesis.content.CropItems;
+import dev.illedrabomb.agrigenesis.content.SeedJournalItem;
+import dev.illedrabomb.agrigenesis.content.ResearchBookItem;
+import net.minecraft.client.gui.screens.Screen;
 import dev.illedrabomb.agrigenesis.content.CropSpeciesNames;
 import dev.illedrabomb.agrigenesis.genetics.Genome;
 import net.minecraft.client.gui.GuiGraphics;
@@ -27,7 +30,7 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
     private final boolean withChest;
     private Button readBook;
     private AnalyzerLayout analyzerLayout;
-    private SeedJournalScreen journal;
+    private Screen journal;
     private boolean journalPointerEvent;
     private boolean swallowJournalRelease;
 
@@ -56,7 +59,8 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
     }
 
     private boolean canReadJournal() {
-        return menu.getCarried().isEmpty() && menu.slots.get(1).getItem().is(CropItems.SEED_JOURNAL.get());
+        var item = menu.slots.get(1).getItem().getItem();
+        return menu.getCarried().isEmpty() && (item instanceof SeedJournalItem || item instanceof ResearchBookItem);
     }
 
     private void openJournal() {
@@ -64,7 +68,10 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
         // Keep this exact container screen selected. Replacing it would call
         // AbstractContainerScreen.removed() and disturb the owning menu.
         hoveredSlot = null;
-        journal = SeedJournalScreen.embedded(menu.slots.get(1).getItem(), this::closeJournal);
+        var stack = menu.slots.get(1).getItem();
+        journal = stack.getItem() instanceof SeedJournalItem
+                ? SeedJournalScreen.embedded(stack, this::closeJournal)
+                : VanillaResearchBookScreen.embedded(stack, this::closeJournal);
         journal.init(minecraft, width, height);
     }
 
@@ -81,9 +88,9 @@ public final class ClassicSeedAnalyzerScreen<T extends AbstractContainerMenu>
         super.containerTick();
         readBook.active = canReadJournal();
         if (journal != null) {
-            if (!menu.slots.get(1).getItem().is(CropItems.SEED_JOURNAL.get())) closeJournal();
+            if (!canReadJournal()) closeJournal();
             else {
-                journal.updateJournal(menu.slots.get(1).getItem());
+                if (journal instanceof SeedJournalScreen seedBook) seedBook.updateJournal(menu.slots.get(1).getItem());
                 journal.tick();
             }
         }

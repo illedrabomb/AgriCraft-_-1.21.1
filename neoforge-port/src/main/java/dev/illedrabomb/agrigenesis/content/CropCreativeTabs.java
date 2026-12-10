@@ -29,7 +29,9 @@ public final class CropCreativeTabs {
                         output.accept(CropItems.EXPERIMENTAL_ANALYZER.get());
                         output.accept(CropItems.SEED_CHEST.get());
                         output.accept(CropItems.SEED_JOURNAL.get());
-                        // The two experimental research journals are deferred to 1.2.
+                        output.accept(CropItems.VANILLA_RESEARCH_BOOK.get());
+                        if (net.neoforged.fml.ModList.get().isLoaded("patchouli"))
+                            output.accept(CropItems.PATCHOULI_RESEARCH_BOOK.get());
                         output.accept(CropItems.SOIL_PROBE.get());
                         output.accept(CropItems.WATER_PAD.get());
                         SeedBrowserCatalog.seeds().forEach(output::accept);

@@ -206,10 +206,13 @@ public final class VanillaResearchBookScreen extends Screen {
         super.renderBackground(g, mouseX, mouseY, partialTick);
         int mid = left + half, end = mid + half, start = top + 22;
         drawBook(g, mid, end);
-        centeredFit(g, Component.translatable("screen.agrigenesis.research.crossing"), mid + half / 2, top + 8, half-24);
+        if (discoveries.isEmpty()) centeredFit(g, Component.translatable("screen.agrigenesis.research.crossing"), mid + half / 2, top + 8, half-24);
         if (!discoveries.isEmpty()) {
             String species = discoveries.get(page);
             var view = ClientPlantConditions.current().orElse(null);
+            String count = view == null ? "?" : Integer.toString(JournalRecipeView.forParent(species, discoveries, view).size());
+            centeredFit(g, Component.translatable("screen.agrigenesis.research.children_count", count),
+                    mid + half / 2, top + 8, half - 24);
             g.drawCenteredString(font, font.plainSubstrByWidth(CropSpeciesNames.label(species).getString(), half - 16), left + half / 2, top + 8, INK);
             var info = new ArrayList<>(conditions(view, species));
             if (view != null) view.plants().stream().filter(p -> p.plantId().equals(species)).findFirst()

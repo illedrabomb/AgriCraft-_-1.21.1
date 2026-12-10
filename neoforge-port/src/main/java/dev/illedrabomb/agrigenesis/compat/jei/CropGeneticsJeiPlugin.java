@@ -53,9 +53,12 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
     public void onRuntimeAvailable(IJeiRuntime runtime) {
         runtime.getIngredientManager().removeIngredientsAtRuntime(
                 mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
-                List.of(CropItems.EXPERIMENTAL_ANALYZER.get().getDefaultInstance(),
-                        CropItems.VANILLA_RESEARCH_BOOK.get().getDefaultInstance(),
-                        CropItems.PATCHOULI_RESEARCH_BOOK.get().getDefaultInstance()));
+                List.of(CropItems.EXPERIMENTAL_ANALYZER.get().getDefaultInstance()));
+        if (!net.neoforged.fml.ModList.get().isLoaded("patchouli")) {
+            runtime.getIngredientManager().removeIngredientsAtRuntime(
+                    mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                    List.of(CropItems.PATCHOULI_RESEARCH_BOOK.get().getDefaultInstance()));
+        }
         LiveSeedIngredientsJei.available(runtime);
         LivePlantConditionsJei.available(runtime);
         LiveMutationsJei.available(runtime);
@@ -136,6 +139,9 @@ public final class CropGeneticsJeiPlugin implements IModPlugin {
         // even when many genetic seeds are recovered in succession.
         registration.addItemStackInfo(recoveryEntryPoints,
                 Component.translatable("jei.agrigenesis.seed_recovery"));
+
+        registration.addItemStackInfo(List.of(CropItems.WATER_PAD.get().getDefaultInstance()),
+                Component.translatable("jei.agrigenesis.water_pad_help"));
 
         // An information page, not a fake crafting recipe: supported ordinary
         // seeds become genetic crops when planted on SINGLE crop sticks. The

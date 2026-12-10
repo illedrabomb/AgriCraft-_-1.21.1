@@ -75,6 +75,9 @@ public final class PatchouliCrossingComponent implements ICustomComponent {
             }
         }
         g.drawString(font,"- / +",x,y+114,0x403020,false);
+        var rules = ClientPlantConditions.current().orElse(null);
+        String count = rules == null ? "?" : Integer.toString(JournalRecipeView.forParent(id, snapshot.get().discoveries(), rules).size());
+        g.drawString(font, font.plainSubstrByWidth(Component.translatable("screen.agrigenesis.research.children_count", count).getString(), 68), x+42, y+114, 0x403020, false);
     }
     private static void drawSpecies(GuiGraphics g,IComponentRenderContext context,int mouseX,int mouseY,String id,Set<String> known,int x,int y){
         if(context.isAreaHovered(mouseX,mouseY,x,y,16,16)) context.setHoverTooltipComponents(List.of(known.contains(id)?CropSpeciesNames.label(id):Component.literal("?")));
