@@ -171,3 +171,15 @@ Siehe [1.1-Entwicklungsstand und Restarbeiten](V1_1_READINESS.md). Historische E
 - Nutzerauftrag 09.12.2026: NotTyzo Watering Cans beschleunigt Crop-Stick-Wachstum nicht. Allgemeinen Kompatibilitätspfad untersuchen; Singleplayer und Multiplayer prüfen. [Analyse und Testplan](TODO_V1_1_WATERING_CANS.md). Status: offen, genaue Fremdmod-Version und Aufruf nicht verifiziert; keine Implementierung oder Tests.
 
 - Gießkannen P2: Nutzer-JAR statisch bestätigt; optionales separates Add-on für intern 1.0.6 implementiert. Allgemeine Kompatibilität mit anderen Mods offen. [Details und CAN-Nachtests](TODO_V1_1_WATERING_CANS.md).
+
+## Version 1.2: Forschungsbücher
+
+- Die zwei neuen Forschungsbücher (Vanilla und Patchouli) sind für 1.1 aus Creative-Inventar und JEI ausgeblendet und für 1.2 vorgesehen. Bestehende Items und Daten bleiben registriert. Vor 1.2 Buchanzeige, Kreuzungsrezepte, unabhängige Entdeckungen und Verwendung im normalen Analyzer erneut prüfen. Das bisherige Saatgutjournal bleibt für 1.1 verfügbar.
+
+## Version 1.2: Beet erklären – Buch und JEI
+
+- Für das Forschungsbuch und die JEI-Infoseite dieselbe leicht verständliche Anleitung ergänzen, inklusive deutscher und englischer Texte. Die Anleitung soll im Spiel über das Beet erreichbar sein und weder ein erfundenes Rezept noch das Forschungsbuch für 1.1 voraussetzen.
+- Auf Acker mit einer Schaufel ein leeres Beet erzeugen. Das leere Beet ist trocken; mit einem Wassereimer wird es zum Wasserbeet, mit einem leeren Eimer wird es entleert. Ein volles Wasserbeet bewässert die acht direkt angrenzenden Ackerblöcke auf gleicher Höhe.
+- Alternativ Weizen in ein leeres Beet legen, um es mit Stroh zu füllen; mit leeren Händen und Shift wieder entfernen. Bei belegten Crop Sticks bleibt Stroh gesperrt. Ein Wasserwechsel unter einer Pflanze wird gesperrt, wenn die Pflanze auf dem neuen Boden nicht zulässig wäre.
+- Crop Sticks auf dem Beet platzieren und eine geeignete Pflanze einsetzen: trockenes, strohgefülltes und wassergefülltes Beet haben unterschiedliche Feuchtigkeit. Pflanzen mit eigenen Anforderungen prüfen diese; bei fehlender Feuchtigkeitsregel gelten auf Beeten feuchte Bedingungen als Standard. Standort, Licht und andere Regeln können ebenfalls wichtig sein.
+- Für 1.2 die tatsächlichen Interaktionen und Texte an der dann aktuellen Implementierung sowie im Spiel gegenprüfen; insbesondere Spezialpflanzen und die Platzierung von Crop Sticks auf allen drei Füllungen. Keine im Spiel bereits vorhandene Anleitung behaupten.
