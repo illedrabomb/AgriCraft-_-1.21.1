@@ -1,4 +1,4 @@
-package dev.illedrabomb.agrigenesis.wateringcans;
+package dev.illedrabomb.agrigenesis.compat.wateringcans;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;

@@ -29,6 +29,10 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
     @Override
     public void render(CropSticksBlockEntity crop, float partialTick, PoseStack poses,
                        MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        if (crop.getLevel() != null && dev.illedrabomb.agrigenesis.content.WaterPadBlock.isPad(
+                crop.getLevel().getBlockState(crop.getBlockPos().below()))) {
+            drawRecessedPosts(poses, buffers, packedLight, packedOverlay);
+        }
         Genome genome = crop.genome();
         if (genome == null || !crop.getBlockState().getValue(CropSticksBlock.PLANTED)) return;
         // Water pads have a basin floor at 8/16 of the supporting block.
@@ -38,8 +42,12 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
                         crop.getLevel().getBlockState(crop.getBlockPos().below()));
         poses.pushPose();
         try {
-        if (recessed) poses.translate(0.0D,
-                dev.illedrabomb.agrigenesis.content.WaterPadBlock.isStraw(crop.getLevel().getBlockState(crop.getBlockPos().below())) ? -0.25D : -0.5D, 0.0D);
+        if (recessed) {
+            var pad = crop.getLevel().getBlockState(crop.getBlockPos().below());
+            double offset = dev.illedrabomb.agrigenesis.content.WaterPadBlock.isStraw(pad) ? -0.25D
+                    : dev.illedrabomb.agrigenesis.content.WaterPadBlock.isFilled(pad) ? -0.1875D : -0.5D;
+            poses.translate(0.0D, offset, 0.0D);
+        }
         // New fruits grow inside the crop sticks. Render a compact vanilla fruit
         // block on the same tile, without replacing the plant or a neighbor.
         boolean isGourd = genome.plantId().equals("minecraft:melon_plant")
@@ -95,6 +103,27 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
         // Physical melon/pumpkin blocks are rendered by Minecraft itself.
         // Do not draw the old virtual fruit overlay on the stem.
         } finally { poses.popPose(); }
+    }
+
+    /** Extend the four block-model posts down to the basin floor without changing the upper model. */
+    private static void drawRecessedPosts(PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
+        var sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                .apply(ResourceLocation.fromNamespaceAndPath("agrigenesis", "block/crop_sticks_wood"));
+        var vertices = buffers.getBuffer(Sheets.cutoutBlockSheet());
+        var pose = poses.last();
+        for (float x : new float[] {3F / 16F, 12F / 16F}) {
+            for (float z : new float[] {3F / 16F, 12F / 16F}) {
+                float x2 = x + 1F / 16F, z2 = z + 1F / 16F;
+                plane(vertices, pose, sprite, x, -0.5F, z, x2, 0F, z, light, overlay, 0xFFFFFF);
+                plane(vertices, pose, sprite, x, -0.5F, z2, x2, 0F, z2, light, overlay, 0xFFFFFF);
+                plane(vertices, pose, sprite, x, -0.5F, z, x, 0F, z2, light, overlay, 0xFFFFFF);
+                plane(vertices, pose, sprite, x2, -0.5F, z, x2, 0F, z2, light, overlay, 0xFFFFFF);
+                plane(vertices, pose, sprite, x, 0.625F, z, x2, 1F, z, light, overlay, 0xFFFFFF);
+                plane(vertices, pose, sprite, x, 0.625F, z2, x2, 1F, z2, light, overlay, 0xFFFFFF);
+                plane(vertices, pose, sprite, x, 0.625F, z, x, 1F, z2, light, overlay, 0xFFFFFF);
+                plane(vertices, pose, sprite, x2, 0.625F, z, x2, 1F, z2, light, overlay, 0xFFFFFF);
+            }
+        }
     }
 
     private static int vanillaTint(ResourceLocation sprite, String plantId, int stage,

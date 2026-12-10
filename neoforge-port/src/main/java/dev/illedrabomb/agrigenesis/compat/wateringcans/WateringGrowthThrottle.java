@@ -1,4 +1,4 @@
-package dev.illedrabomb.agrigenesis.wateringcans;
+package dev.illedrabomb.agrigenesis.compat.wateringcans;
 
 /** Limits artificial watering ticks; the normal crop tick still applies genetics and conditions. */
 public final class WateringGrowthThrottle {

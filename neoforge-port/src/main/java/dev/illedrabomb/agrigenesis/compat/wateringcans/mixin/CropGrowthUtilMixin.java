@@ -1,7 +1,7 @@
-package dev.illedrabomb.agrigenesis.wateringcans.mixin;
+package dev.illedrabomb.agrigenesis.compat.wateringcans.mixin;
 
 import dev.illedrabomb.agrigenesis.content.CropSticksBlock;
-import dev.illedrabomb.agrigenesis.wateringcans.WateringGrowthThrottle;
+import dev.illedrabomb.agrigenesis.compat.wateringcans.WateringGrowthThrottle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;

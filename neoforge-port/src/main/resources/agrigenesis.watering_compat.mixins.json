@@ -1,8 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dev.illedrabomb.agrigenesis.wateringcans.mixin",
+  "package": "dev.illedrabomb.agrigenesis.compat.wateringcans.mixin",
   "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.illedrabomb.agrigenesis.compat.wateringcans.WateringCansMixinPlugin",
   "mixins": [
     "CropGrowthUtilMixin"
   ],
