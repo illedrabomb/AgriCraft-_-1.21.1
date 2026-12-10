@@ -85,6 +85,7 @@ final class CropPlantingFeedback {
                 default -> "environment";
             };
         }
+        if (!CropConditions.matchesBasinHumidity(level, pos, plant, genome)) return "chemistry";
         if (!CropConditions.matchesLocation(level, pos, requirements)) return "location";
         if (!CropConditions.matchesEnvironment(level, pos, requirements.environment())) return "environment";
         if (!CropConditions.matchesSeason(level, pos,

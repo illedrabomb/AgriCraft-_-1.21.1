@@ -166,6 +166,13 @@ public final class CropConditions {
         return SoilChemistryAccess.matches(server, pos.below(), rule, strength);
     }
 
+    /** Basins have real humidity even for plants without optional chemistry rules. */
+    public static boolean matchesBasinHumidity(LevelReader level, BlockPos pos, PlantDefinition plant, Genome genome) {
+        BlockState soil = level.getBlockState(pos.below());
+        return !WaterPadBlock.isPad(soil) || WaterPadRules.allowsHumidity(
+                WaterPadRules.basinHumidity(soil), plant.requirements().soilChemistry().humidity(), genome.strength());
+    }
+
     /**
      * 0.0 blocks growth; values above 1.0 may boost growth. A plant with Strength 1 has
      * no tolerance. Strength 10 reaches the configured maximum light deficit.
@@ -176,6 +183,7 @@ public final class CropConditions {
         PlantRequirements requirements = plant.requirements();
         int strength = genome.strength();
         if (!matchesPlantingSite(level, pos, plant)
+                || !matchesBasinHumidity(level, pos, plant, genome)
                 || !matchesLocation(level, pos, requirements)
                 || !matchesEnvironment(level, pos, requirements.environment())
                 || !matchesSeason(level, pos, requirements.seasonRule().allowedSeasons())

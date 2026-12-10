@@ -156,7 +156,9 @@ public final class WaterPadBlock extends Block {
                 : CropBlocks.WATER_PAD.get().defaultBlockState();
         if (server.getBlockEntity(pos.above()) instanceof CropSticksBlockEntity crop && crop.genome() != null) {
             var plant = CropGeneticsMod.plants().plants().get(crop.genome().plantId());
-            if (plant == null || !CropConditions.matchesDeclaredSoil(target,plant.requirements())) {
+            if (plant == null || !CropConditions.matchesDeclaredSoil(target,plant.requirements())
+                    || !WaterPadRules.allowsHumidity(WaterPadRules.basinHumidity(target),
+                            plant.requirements().soilChemistry().humidity(), crop.genome().strength())) {
                 player.displayClientMessage(Component.translatable("message.agrigenesis.water_pad.occupied"),true);
                 return ItemInteractionResult.SUCCESS;
             }

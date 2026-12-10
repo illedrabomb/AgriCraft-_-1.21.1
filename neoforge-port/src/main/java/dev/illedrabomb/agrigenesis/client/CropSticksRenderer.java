@@ -114,14 +114,10 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
         for (float x : new float[] {3F / 16F, 12F / 16F}) {
             for (float z : new float[] {3F / 16F, 12F / 16F}) {
                 float x2 = x + 1F / 16F, z2 = z + 1F / 16F;
-                plane(vertices, pose, sprite, x, -0.5F, z, x2, 0F, z, light, overlay, 0xFFFFFF);
-                plane(vertices, pose, sprite, x, -0.5F, z2, x2, 0F, z2, light, overlay, 0xFFFFFF);
-                plane(vertices, pose, sprite, x, -0.5F, z, x, 0F, z2, light, overlay, 0xFFFFFF);
-                plane(vertices, pose, sprite, x2, -0.5F, z, x2, 0F, z2, light, overlay, 0xFFFFFF);
-                plane(vertices, pose, sprite, x, 0.625F, z, x2, 1F, z, light, overlay, 0xFFFFFF);
-                plane(vertices, pose, sprite, x, 0.625F, z2, x2, 1F, z2, light, overlay, 0xFFFFFF);
-                plane(vertices, pose, sprite, x, 0.625F, z, x, 1F, z2, light, overlay, 0xFFFFFF);
-                plane(vertices, pose, sprite, x2, 0.625F, z, x2, 1F, z2, light, overlay, 0xFFFFFF);
+                postPlane(vertices, pose, sprite, x, -0.5F, z, x2, 0F, z, light, overlay, 0xFFFFFF);
+                postPlane(vertices, pose, sprite, x, -0.5F, z2, x2, 0F, z2, light, overlay, 0xFFFFFF);
+                postPlane(vertices, pose, sprite, x, -0.5F, z, x, 0F, z2, light, overlay, 0xFFFFFF);
+                postPlane(vertices, pose, sprite, x2, -0.5F, z, x2, 0F, z2, light, overlay, 0xFFFFFF);
             }
         }
     }
@@ -180,10 +176,21 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
         }
     }
 
+    private static void postPlane(VertexConsumer consumer, PoseStack.Pose pose, TextureAtlasSprite sprite,
+                                  float x0, float y0, float z0, float x1, float y1, float z1,
+                                  int light, int overlay, int tint) {
+        plane(consumer, pose, sprite, x0, y0, z0, x1, y1, z1, light, overlay, tint, 0.25F);
+    }
+
     private static void plane(VertexConsumer consumer, PoseStack.Pose pose,
                               TextureAtlasSprite sprite,
                               float x0, float y0, float z0, float x1, float y1, float z1,
                               int light, int overlay, int tint) {
+        plane(consumer, pose, sprite, x0, y0, z0, x1, y1, z1, light, overlay, tint, 1F);
+    }
+    private static void plane(VertexConsumer consumer, PoseStack.Pose pose, TextureAtlasSprite sprite,
+                              float x0, float y0, float z0, float x1, float y1, float z1,
+                              int light, int overlay, int tint, float uMax) {
         float dx = x1 - x0;
         float dz = z1 - z0;
         float inverseLength = 1.0F / (float) Math.sqrt(dx * dx + dz * dz);
@@ -192,13 +199,13 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
 
         vertex(consumer, pose, sprite, x0, y1, z0, 0, 0, light, overlay, nx, nz, tint);
         vertex(consumer, pose, sprite, x0, y0, z0, 0, 1, light, overlay, nx, nz, tint);
-        vertex(consumer, pose, sprite, x1, y0, z1, 1, 1, light, overlay, nx, nz, tint);
-        vertex(consumer, pose, sprite, x1, y1, z1, 1, 0, light, overlay, nx, nz, tint);
+        vertex(consumer, pose, sprite, x1, y0, z1, uMax, 1, light, overlay, nx, nz, tint);
+        vertex(consumer, pose, sprite, x1, y1, z1, uMax, 0, light, overlay, nx, nz, tint);
 
         vertex(consumer, pose, sprite, x1, y1, z1, 0, 0, light, overlay, -nx, -nz, tint);
         vertex(consumer, pose, sprite, x1, y0, z1, 0, 1, light, overlay, -nx, -nz, tint);
-        vertex(consumer, pose, sprite, x0, y0, z0, 1, 1, light, overlay, -nx, -nz, tint);
-        vertex(consumer, pose, sprite, x0, y1, z0, 1, 0, light, overlay, -nx, -nz, tint);
+        vertex(consumer, pose, sprite, x0, y0, z0, uMax, 1, light, overlay, -nx, -nz, tint);
+        vertex(consumer, pose, sprite, x0, y1, z0, uMax, 0, light, overlay, -nx, -nz, tint);
     }
 
     private static void vertex(VertexConsumer consumer, PoseStack.Pose pose,

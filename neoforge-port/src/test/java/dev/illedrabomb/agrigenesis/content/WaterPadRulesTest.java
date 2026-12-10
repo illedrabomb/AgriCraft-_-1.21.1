@@ -14,6 +14,21 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class WaterPadRulesTest {
+    @Test void basinHumidityRejectsOrdinaryPlantsOnDryOrWateryButAllowsSpecialists() {
+        var ordinary = java.util.Optional.<SoilChemistryRule.Condition>empty();
+        var dry = SoilChemistryRule.Humidity.DRY;
+        var damp = SoilChemistryRule.Humidity.DAMP;
+        var water = SoilChemistryRule.Humidity.WATERY;
+        assertFalse(WaterPadRules.allowsHumidity(dry, ordinary, 1));
+        assertTrue(WaterPadRules.allowsHumidity(damp, ordinary, 1));
+        assertFalse(WaterPadRules.allowsHumidity(water, ordinary, 1));
+        var rice = java.util.Optional.of(new SoilChemistryRule.Condition("watery", SoilChemistryRule.Comparison.EQUAL_OR_HIGHER, 0.15));
+        assertTrue(WaterPadRules.allowsHumidity(water, rice, 1));
+        assertFalse(WaterPadRules.allowsHumidity(dry, rice, 1));
+        var arid = java.util.Optional.of(new SoilChemistryRule.Condition("dry", SoilChemistryRule.Comparison.EQUAL));
+        assertTrue(WaterPadRules.allowsHumidity(dry, arid, 1));
+        assertFalse(WaterPadRules.allowsHumidity(water, arid, 1));
+    }
     @Test void oneBucketTransferHasOnlyOneValidDirectionForEachState() {
         assertEquals(WaterPadRules.Action.FILL,WaterPadRules.bucketAction(false,true,false));
         assertEquals(WaterPadRules.Action.DRAIN,WaterPadRules.bucketAction(true,false,true));
