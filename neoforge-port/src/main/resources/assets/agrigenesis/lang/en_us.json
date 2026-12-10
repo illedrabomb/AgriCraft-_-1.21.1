@@ -128,7 +128,7 @@
   "jei.agrigenesis.breeding.ready": "All active breeding recipes from this server are shown here, even without journal discoveries. Look up recipes or uses for a parent or result seed.",
   "jei.agrigenesis.breeding.setup": "Place two mature parents on opposite sides directly beside empty double crop sticks. Parents use single sticks, all at the same height.",
   "jei.agrigenesis.breeding.wait": "Stay nearby and wait. Offspring appears at random. Break and analyze the child seed; rebuild the empty double target when needed.",
-  "jei.agrigenesis.breeding.chance": "Chance for this species during species selection: %s %%. This does not guarantee offspring per second or click.",
+  "jei.agrigenesis.breeding.chance": "Rule chance: %s %% if this rule is eligible and reached. Eligible rules are checked in sequence, so this is not the overall chance of this child.",
   "jei.agrigenesis.breeding.cap": "If the child is a new third species, each gene starts at no more than 4. Lower values are allowed.",
   "jei.agrigenesis.breeding.site": "Each plant also needs its own suitable site; see its plant information. Additional breeding restrictions follow below.",
   "screen.agrigenesis.analyzer.read_book": "Book",

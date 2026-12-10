@@ -128,7 +128,7 @@
   "jei.agrigenesis.breeding.ready": "Hier stehen alle aktiven Zuchtrezepte dieses Servers, auch ohne Journal-Entdeckung. Suche bei einem Eltern- oder Ergebnissamen nach Rezepten oder Verwendungen.",
   "jei.agrigenesis.breeding.setup": "Zwei reife Eltern direkt gegenüber neben einen leeren doppelten Pflanzstab setzen. Eltern stehen in einfachen Stäben, alle auf gleicher Höhe.",
   "jei.agrigenesis.breeding.wait": "In der Nähe warten. Nachwuchs entsteht zufällig. Samen des Kindes abbauen und analysieren; bei Bedarf das Ziel neu doppelt aufbauen.",
-  "jei.agrigenesis.breeding.chance": "Chance auf diese Art bei der Artenauswahl: %s %%. Das ist keine Nachwuchsgarantie pro Sekunde oder Klick.",
+  "jei.agrigenesis.breeding.chance": "Regelchance: %s %%, wenn diese Regel gültig ist und geprüft wird. Gültige Regeln werden nacheinander geprüft; dies ist nicht die Gesamtchance für dieses Kind.",
   "jei.agrigenesis.breeding.cap": "Ist das Kind eine neue dritte Art, beginnt jeder Genwert bei höchstens 4. Schwächere Werte sind erlaubt.",
   "jei.agrigenesis.breeding.site": "Die Standortregeln aller Pflanzen gelten zusätzlich; siehe ihre Pflanzenhilfe. Weitere Zuchtbedingungen stehen unten.",
   "screen.agrigenesis.analyzer.read_book": "Buch",
