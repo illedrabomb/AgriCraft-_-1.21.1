@@ -297,6 +297,8 @@ public final class VanillaResearchBookScreen extends Screen {
                                 number++;
                                 if (showAll) {
                                     lines.add(Component.translatable("screen.agrigenesis.research.variant", number));
+                                    lines.add(Component.translatable("jei.agrigenesis.breeding.chance",
+                                            String.format(java.util.Locale.ROOT, "%.1f", variant.chance() * 100)));
                                     lines.addAll(PlantConditionsText.extraLines(variant));
                                 } else {
                                     var humidity = variant.soilChemistry().humidity();

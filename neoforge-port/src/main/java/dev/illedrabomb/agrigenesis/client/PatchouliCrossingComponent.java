@@ -61,7 +61,10 @@ public final class PatchouliCrossingComponent implements ICustomComponent {
                         ResearchCrossingGroups.Parents.of(m.parentA(),m.parentB()).equals(group.parents())).toList()).orElse(List.of());
                 if(!variants.isEmpty()){
                     var variant=variants.get(Math.floorMod(state.variant,variants.size()));
-                    var lines=dev.illedrabomb.agrigenesis.compat.jei.PlantConditionsText.extraLines(variant);
+                    var lines=new ArrayList<Component>();
+                    lines.add(Component.translatable("jei.agrigenesis.breeding.chance",
+                            String.format(java.util.Locale.ROOT, "%.1f", variant.chance() * 100)));
+                    lines.addAll(dev.illedrabomb.agrigenesis.compat.jei.PlantConditionsText.extraLines(variant));
                     var wrapped=lines.stream().flatMap(line->font.split(line,110).stream()).toList();
                     if(!wrapped.isEmpty()) g.drawString(font,wrapped.get(Math.floorMod(state.condition,wrapped.size())),x,yy+32,0x403020,false);
                     if(context.isAreaHovered(mouseX,mouseY,x,yy+32,110,10))
