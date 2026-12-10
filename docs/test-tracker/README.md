@@ -1,5 +1,9 @@
 # AgriCraft-Hauptmod – Testdateien für externe Tester
 
+## Umfang neuer Testdateien
+
+Nach Nutzerwunsch nur dann eine neue Testdatei erstellen, wenn mehr als fünf sinnvolle Testfälle nötig sind. Bei höchstens fünf Fällen die konkreten Schritte direkt im Chat nennen und vorhandene Ergebnisse beibehalten. Nicht künstlich Fälle aufteilen, um die Grenze zu überschreiten.
+
 ## Kurzer Freigabelauf für Version 1 (08.12.2026)
 
 **Kein neuer Import nötig:** Der Nutzer hat den zusammenhängenden Gesamttest auf 0.2.27-alpha am 08.12.2026 als erfolgreich gemeldet und dafür seinen bestehenden Testlauf verwendet. Es liegt dazu kein neuer ZIP-Export vor; die eigens erzeugten v1.21-/v1.22-Dateien sind überholte Planungsstände, keine noch auszuführenden Aufgaben. Der Export vom 06.12.2026 meldete bereits 150 Kürbisernten bei Gain 1/2/5/8/10 (`ER-12: pass`) und 30 Karottenernten bei Gain 1 (`YIELD-CARROT-01: pass`); [Auswertung und Grenzen](../test-results/manual-2026-12-06-v17-export2/README.md). Eine vollständige Karottenkurve für Gain 2/5/8/10 ist darin nicht belegt und wird für diese Freigabe nicht erneut gefordert. Frühere PASS aus v1.17, v1.19 und v1.20 bleiben gültig. Multiplayer ist nach Nutzerentscheidung ausgenommen.
