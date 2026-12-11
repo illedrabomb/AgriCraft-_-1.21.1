@@ -341,6 +341,21 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
+        // A rake removes the seed and plant, never the supporting crop sticks or produce.
+        if (stack.is(CropItems.SEED_RAKE.get())) {
+            if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+            if (!(level instanceof ServerLevel server) || !server.mayInteract(player, pos)
+                    || !player.mayUseItemAt(pos, hit.getDirection(), stack)) return ItemInteractionResult.SUCCESS;
+            ItemStack seed = crop.uprootSeed();
+            if (!seed.isEmpty()) {
+                if (!player.getInventory().add(seed) && !seed.isEmpty()) popResource(level, pos, seed);
+                if (!player.isCreative()) stack.hurtAndBreak(1, player,
+                        hand == InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND
+                                : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+
         // Inspect before the ordinary-item harvest path, even on mature crops.
         if (stack.is(CropItems.SOIL_PROBE.get())) {
             SoilProbeItem.inspect(level, pos, player);
@@ -555,6 +570,19 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
 
     /** Shared authoritative payout path for empty hands and ordinary items. */
     private InteractionResult harvestCrop(Level level, BlockPos pos, CropSticksBlockEntity crop) {
+        return harvestCrop(level, pos, crop, stack -> popResource(level, pos, stack));
+    }
+
+    /** Integration entry point: retain crop state and deliver only the ordinary harvest products. */
+    public InteractionResult harvestForAutomation(ServerLevel level, BlockPos pos,
+                                                   java.util.function.Consumer<ItemStack> output) {
+        if (!level.hasChunkAt(pos) || !level.getBlockState(pos).is(this)
+                || !(level.getBlockEntity(pos) instanceof CropSticksBlockEntity crop)) return InteractionResult.PASS;
+        return harvestCrop(level, pos, crop, java.util.Objects.requireNonNull(output));
+    }
+
+    private InteractionResult harvestCrop(Level level, BlockPos pos, CropSticksBlockEntity crop,
+                                           java.util.function.Consumer<ItemStack> output) {
         Genome genome = crop.genome();
         if (genome == null) return InteractionResult.PASS;
         PlantDefinition plant = CropGeneticsMod.plants().plants().get(genome.plantId());
@@ -572,7 +600,7 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
             if (!level.isClientSide && crop.harvestInternalFruit(plant)) {
                 for (ItemStack drop : CropHarvest.products(plant, genome, level.getRandom(),
                         HarvestDropOverride.effective(level.getServer()))) {
-                    popResource(level, pos, drop);
+                    output.accept(drop);
                 }
             }
             return InteractionResult.SUCCESS;
@@ -582,7 +610,7 @@ public final class CropSticksBlock extends BaseEntityBlock implements Bonemealab
         if (!level.isClientSide && crop.finishHarvest(plant)) {
             for (ItemStack drop : CropHarvest.products(plant, genome, level.getRandom(),
                     HarvestDropOverride.effective(level.getServer()))) {
-                popResource(level, pos, drop);
+                output.accept(drop);
             }
         }
         return InteractionResult.SUCCESS;

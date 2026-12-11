@@ -33,6 +33,7 @@ public final class CropCreativeTabs {
                         if (net.neoforged.fml.ModList.get().isLoaded("patchouli"))
                             output.accept(CropItems.PATCHOULI_RESEARCH_BOOK.get());
                         output.accept(CropItems.SOIL_PROBE.get());
+                        output.accept(CropItems.SEED_RAKE.get());
                         output.accept(CropItems.WATER_PAD.get());
                         SeedBrowserCatalog.seeds().forEach(output::accept);
                     }).build());

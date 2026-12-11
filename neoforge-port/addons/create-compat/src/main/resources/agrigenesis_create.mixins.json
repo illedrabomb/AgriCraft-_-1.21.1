@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.illedrabomb.agrigenesis.createcompat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["HarvesterMixin"],
+  "injectors": {"defaultRequire": 1}
+}

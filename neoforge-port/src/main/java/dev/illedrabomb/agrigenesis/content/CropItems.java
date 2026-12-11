@@ -36,6 +36,9 @@ public final class CropItems {
     public static final DeferredItem<BlockItem> EXPERIMENTAL_ANALYZER =
             ITEMS.registerSimpleBlockItem("experimental_analyzer", CropBlocks.EXPERIMENTAL_ANALYZER);
 
+    public static final DeferredItem<Item> SEED_RAKE =
+            ITEMS.registerItem("seed_rake", props -> new Item(props.durability(128)));
+
     public static final DeferredItem<SoilProbeItem> SOIL_PROBE =
             ITEMS.registerItem("soil_probe", SoilProbeItem::new);
 

@@ -69,7 +69,7 @@
   "screen.agrigenesis.guide_0_0": "1 Crop Stick auf Ackerboden",
   "screen.agrigenesis.guide_0_1": "Passenden Samen einpflanzen",
   "screen.agrigenesis.guide_0_2": "Startwerte: 1/1/1",
-  "screen.agrigenesis.guide_0_3": "Sticks abbauen: Gen-Samen",
+  "screen.agrigenesis.guide_0_3": "Crop Sticks abbauen oder Samenharke verwenden, um den genetischen Samen zu erhalten. Die Harke lässt die Crop Sticks stehen.",
   "screen.agrigenesis.guide_0_4": "Analyzer zeigt Genwerte",
   "screen.agrigenesis.guide_0_5": "Journal sammelt Pflanzen",
   "screen.agrigenesis.guide_1_0": "Wachstum: wächst schneller",
@@ -269,5 +269,6 @@
   "message.agrigenesis.experimental_analyzer.open_failed": "Der experimentelle Analyzer konnte sein Menü nicht öffnen.",
   "screen.agrigenesis.research.empty_help": "Lege dieses Buch mit Saatgut in den Analyzer, um Pflanzen zu entdecken.",
   "jei.agrigenesis.water_pad_help": "Mit Schaufel und Schleichen auf freiem Acker ein trockenes Beet erzeugen. Mit Wassereimer füllen oder mit Weizen Stroh einlegen. Wasser mit leerem Eimer entfernen; Stroh mit leeren Händen und Schleichen entnehmen. Ein volles Wasserbeet bewässert benachbarten Acker. Pflanzen müssen zum Beet passen; eine Pflanze kann einen ungeeigneten Wechsel verhindern.",
-  "screen.agrigenesis.research.children_count": "Kinder: %s"
+  "screen.agrigenesis.research.children_count": "Kinder: %s",
+  "item.agrigenesis.seed_rake": "Samenharke"
 }

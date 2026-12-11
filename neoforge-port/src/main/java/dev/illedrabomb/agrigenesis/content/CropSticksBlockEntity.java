@@ -151,6 +151,31 @@ public final class CropSticksBlockEntity extends BlockEntity {
     public long fruitPlacementNoEligibleTarget() { return fruitPlacementNoEligibleTarget; }
     public long fruitPlacementEligibleFailed() { return fruitPlacementEligibleFailed; }
 
+    /** Remove exactly one genetic seed while leaving the crop-stick block in place. */
+    public ItemStack uprootSeed() {
+        if (!(level instanceof ServerLevel server) || genome == null || !getBlockState().getValue(CropSticksBlock.PLANTED))
+            return ItemStack.EMPTY;
+        ItemStack seed = seedDrop();
+        if (seed.isEmpty()) return ItemStack.EMPTY;
+        BlockState before = getBlockState();
+        BlockState empty = before.setValue(CropSticksBlock.PLANTED, false)
+                .setValue(CropSticksBlock.STAGE, 0).setValue(CropSticksBlock.FRUIT, false)
+                .setValue(CropSticksBlock.FACING, Direction.NORTH)
+                .setValue(CropSticksBlock.SPECIES, CropAppearance.GENERIC);
+        Direction oldDirection = fruitDirection;
+        UUID oldToken = fruitToken;
+        if (!server.setBlock(worldPosition, empty, 3) || !server.getBlockState(worldPosition).equals(empty)
+                || server.getBlockEntity(worldPosition) != this) return ItemStack.EMPTY;
+        if (oldDirection != null && oldToken != null) {
+            BlockPos fruitPos = worldPosition.relative(oldDirection);
+            if (server.hasChunkAt(fruitPos) && server.getBlockEntity(fruitPos) instanceof GeneticGourdFruitBlockEntity fruit)
+                fruit.detachIfOwnedBy(worldPosition, oldToken);
+        }
+        clearRejectedPlant();
+        server.sendBlockUpdated(worldPosition, empty, empty, 3);
+        return seed;
+    }
+
     /** Count mature gourd ticks before the environmental factor can reject a roll. */
     public void recordMatureFruitTick(boolean environmentEligible) {
         if (!(level instanceof ServerLevel) || genome == null) return;

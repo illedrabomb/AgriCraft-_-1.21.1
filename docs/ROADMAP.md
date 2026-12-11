@@ -187,3 +187,8 @@ Siehe [1.1-Entwicklungsstand und Restarbeiten](V1_1_READINESS.md). Historische E
 ## 1.1.1: Gießkanne und Kreuzungen
 
 - Nutzerwunsch: Gießen soll auch zusätzliche Kreuzungsversuche auf leeren doppelten Crop Sticks auslösen. Es gelten weiterhin vorhandene Wachstumsbedingungen, Wahrscheinlichkeiten und Wasserkosten. Der bestehende Drosselfaktor bleibt zunächst aktiv. Ein-Eltern-Ausbreitung ist Teil desselben normalen Ticks und kann ebenfalls beschleunigt werden. Praktisch mit/ohne Gießkanne, leeren einfachen Sticks, gültigen/ungültigen Eltern und reifen Pflanzen prüfen. Keine Erfolgswahrscheinlichkeit oder Dauer behaupten, bevor diese im Spiel gemessen wurde.
+
+## 1.1.1: Samenharke und Create
+
+- Harke in der Hauptmod zum Entnehmen des genetischen Samens bei erhaltenen Crop Sticks; Rezept und Haltbarkeit vorhanden. Spieltest und eigenes Harken-Icon offen.
+- Separates Create-Add-on für automatische Ernte vorbereitet; Create 6.0.10 und ein isolierter Serverstart überprüft. Echter Ernteversuch und Schutz vor Verlust/Duplikaten bei vollem Lager, unreifen Pflanzen, Saatdaten und Kürbissen noch offen. Keine Pflanzautomation behaupten.

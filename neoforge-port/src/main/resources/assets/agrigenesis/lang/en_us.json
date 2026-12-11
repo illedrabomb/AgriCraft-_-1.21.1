@@ -69,7 +69,7 @@
   "screen.agrigenesis.guide_0_0": "Place one Crop Stick on soil",
   "screen.agrigenesis.guide_0_1": "Plant a compatible seed",
   "screen.agrigenesis.guide_0_2": "The crop starts with 1/1/1",
-  "screen.agrigenesis.guide_0_3": "Break sticks for Gen Seed",
+  "screen.agrigenesis.guide_0_3": "Break Crop Sticks or use the Seed Rake to recover a genetic seed. The rake leaves the Crop Sticks in place.",
   "screen.agrigenesis.guide_0_4": "Use Analyzer to see stats",
   "screen.agrigenesis.guide_0_5": "Journal records species",
   "screen.agrigenesis.guide_1_0": "Growth: grow faster",
@@ -269,5 +269,6 @@
   "message.agrigenesis.experimental_analyzer.open_failed": "The experimental analyzer could not open its menu.",
   "screen.agrigenesis.research.empty_help": "Place this book and seeds in the analyzer to discover plants.",
   "jei.agrigenesis.water_pad_help": "Sneak and use a shovel on clear farmland to make a dry bed. Fill it with a water bucket or add wheat for straw. Drain water with an empty bucket; sneak with empty hands to remove straw. A filled water bed waters adjacent farmland. Crop Sticks need a plant suited to the bed; a plant may prevent an unsuitable change.",
-  "screen.agrigenesis.research.children_count": "Children: %s"
+  "screen.agrigenesis.research.children_count": "Children: %s",
+  "item.agrigenesis.seed_rake": "Seed Rake"
 }

@@ -6,3 +6,6 @@ rootProject.name = 'agrigenesis-neoforge'
 include ':pam-hc2', ':farmers-delight'
 project(':pam-hc2').projectDir = file('addons/pam-hc2')
 project(':farmers-delight').projectDir = file('addons/farmers-delight')
+
+include ':create-compat'
+project(':create-compat').projectDir = file('addons/create-compat')
